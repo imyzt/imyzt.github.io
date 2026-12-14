@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>Spring AI | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="Spring AI" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="前言 当一开始听说Spring-AI项目时是很懵的，什么？Spring开始训练模型了？不应该啊，Java还能卷模型赛道了吗？&amp;hellip; 打开官网了解了下，才知道原来是缝合怪： Spring AI is an application framework for AI engineering. Its goal is to apply to the AI domain Spring ecosyst&amp;hellip;">
 <link rel="canonical" href="https://imyzt.top/post/spring-ai/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Spring AI","url":"https://imyzt.top/post/spring-ai/","description":"前言 当一开始听说Spring-AI项目时是很懵的，什么？Spring开始训练模型了？不应该啊，Java还能卷模型赛道了吗？\u0026hellip; 打开官网了解了下，才知道原来是缝合怪： Spring AI is an application framework for AI engineering. Its goal is to apply to the AI domain Spring ecosyst\u0026hellip;","datePublished":"2024-06-19T23:17:18+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Spring AI","url":"https://imyzt.top/post/spring-ai/","description":"前言 当一开始听说Spring-AI项目时是很懵的，什么？Spring开始训练模型了？不应该啊，Java还能卷模型赛道了吗？\u0026hellip; 打开官网了解了下，才知道原来是缝合怪： Spring AI is an application framework for AI engineering. Its goal is to apply to the AI domain Spring ecosyst\u0026hellip;","datePublished":"2024-06-19T23:17:18+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/spring-ai/","name":"Spring AI","position":2}]}</script>
 <meta property="og:title" content="Spring AI">
 <meta property="og:description" content="前言 当一开始听说Spring-AI项目时是很懵的，什么？Spring开始训练模型了？不应该啊，Java还能卷模型赛道了吗？&amp;hellip; 打开官网了解了下，才知道原来是缝合怪： Spring AI is an application framework for AI engineering. Its goal is to apply to the AI domain Spring ecosyst&amp;hellip;">
 <meta property="og:url" content="https://imyzt.top/post/spring-ai/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/spring-ai/">
 <meta name="twitter:title" content="Spring AI">
 <meta name="twitter:description" content="前言 当一开始听说Spring-AI项目时是很懵的，什么？Spring开始训练模型了？不应该啊，Java还能卷模型赛道了吗？&amp;hellip; 打开官网了解了下，才知道原来是缝合怪： Spring AI is an application framework for AI engineering. Its goal is to apply to the AI domain Spring ecosyst&amp;hellip;">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -211,7 +211,7 @@
   
 
   <div class="article-content">
-    <h1 id="heading">前言</h1>
+    <h1 id="前言">前言</h1>
 <p>当一开始听说Spring-AI项目时是很懵的，什么？Spring开始训练模型了？不应该啊，Java还能卷模型赛道了吗？&hellip;<br />
 打开官网了解了下，才知道原来是缝合怪：</p>
 <blockquote>
@@ -241,7 +241,7 @@ OpenAI<br />
 &hellip; 数不胜数，更何况还有很多国内大厂开源的模型。</p>
 <p>所以Spring提供了一套统一的封装门面，其他的厂商也可以基于门面来实现自己的Client，比如Alibaba就接入了<code>com.alibaba.cloud.ai.tongyi.chat.TongYiChatClient</code>。</p>
 <p>这就引申出了本博客，记录了下我接入Spring-Ai（OpenAI）、Spring-Ai-Alibaba（TongYi）的过程。</p>
-<h1 id="spring-ai">接入Spring-Ai</h1>
+<h1 id="接入spring-ai">接入Spring-Ai</h1>
 <p>Spring-Ai的接入相对简单，因为最新的<code>start.spring.io</code>已经维护了<code>OpenAI</code>的依赖包，在IDEA使用<code>Spring-Initializr</code>即可完成初始化。<br />
 <img src="https://imyzt.github.io/post-images/1718893769472.png" alt="" /></p>
 <p>完成Gradle的初始化之后，得到了一个标准的Spring项目，只需要做一个简单的配置:</p>
@@ -282,11 +282,11 @@ public ChatClient chatClient(@Autowired OpenAiChatModel openAiChatModel) {
     return ChatClient.builder(openAiChatModel).build();
 }
 </code></pre>
-<h2 id="heading-1">代码</h2>
+<h2 id="代码">代码</h2>
 <p><a href="https://github.com/imyzt/learning-technology-code/tree/master/dive-in-springboot-projects/spring-ai-demo/spring-ai-demo">https://github.com/imyzt/learning-technology-code/tree/master/dive-in-springboot-projects/spring-ai-demo/spring-ai-demo</a></p>
 <h1 id="spring-ai-alibaba">Spring-Ai-Alibaba</h1>
 <p>OpenAI由于API-KEY的费用蛮高，虽然完成了代码的接入，但是最终我还是没有购买它的API&hellip;所以又看了国内的厂商，目前主要是Alibaba完成了Spring-Ai的接入，整体接入其实也很简单，建议首先看一遍<a href="https://sca.aliyun.com/docs/2023/user-guide/ai/quick-start/">官网的例子</a>，接下来可以跟着步骤走一下试试。</p>
-<h1 id="heading-2">创建项目，引入依赖</h1>
+<h1 id="创建项目引入依赖">创建项目，引入依赖</h1>
 <p>首先完成一个普通SpringBootWeb项目创建，然后引入Alibaba-Ai的依赖</p>
 <pre><code class="language-xml">&lt;dependencies&gt;
     &lt;dependency&gt;
@@ -320,7 +320,7 @@ public ChatClient chatClient(@Autowired OpenAiChatModel openAiChatModel) {
 &lt;/dependencyManagement&gt;
 </code></pre>
 <p>上面的内容，我把无关紧要的依赖去除了，只保留了核心部分，其中有一个关键点是<code>exclusions</code>了<code>spring-ai-core</code>，因为Alibaba引入的版本太老了。改为自己重新引入最新的版本，其他的和官方文档无差别。</p>
-<h2 id="heading-3">配置</h2>
+<h2 id="配置">配置</h2>
 <pre><code class="language-yml">spring:
   application:
     name: spring-ai-alibaba-demo
@@ -333,7 +333,7 @@ public ChatClient chatClient(@Autowired OpenAiChatModel openAiChatModel) {
         chat:
           enabled: true
 </code></pre>
-<h2 id="heading-4">编写控制器</h2>
+<h2 id="编写控制器">编写控制器</h2>
 <pre><code class="language-java">@Slf4j
 @RestController
 @RequestMapping
@@ -358,17 +358,17 @@ public class AiController {
 }
 </code></pre>
 <p>完成上面的步骤，基本就完成了接入，在<code>postman</code>上面输入地址，就可以进行测试了。因为通义不仅有chat，还可以文生图，所以我完成下演示：</p>
-<h3 id="heading-5">文生文</h3>
+<h3 id="文生文">文生文</h3>
 <p>（质量不予置评）<br />
 <img src="https://imyzt.github.io/post-images/1718894828906.png" alt="" /></p>
-<h3 id="heading-6">文生图</h3>
+<h3 id="文生图">文生图</h3>
 <p><img src="https://imyzt.github.io/post-images/1718894931102.png" alt="" /></p>
 <p>Spring-Ai-Alibaba还提供了一些示例，在他们的<a href="https://github.com/alibaba/spring-cloud-alibaba/tree/2023.x/spring-cloud-alibaba-examples/ai-example/spring-cloud-ai-example">官方Github</a>上，可以参考。<br />
 官方还提供了一个简单的HTML来进行页面展示，也可以自己跑一下看看，最终效果如下：<br />
 <img src="https://imyzt.github.io/post-images/1718895254096.png" alt="" /></p>
-<h2 id="heading-7">代码</h2>
+<h2 id="代码-1">代码</h2>
 <p><a href="https://github.com/imyzt/learning-technology-code/tree/master/dive-in-springboot-projects/spring-ai-alibaba-demo/spring-ai-alibaba-demo">https://github.com/imyzt/learning-technology-code/tree/master/dive-in-springboot-projects/spring-ai-alibaba-demo/spring-ai-alibaba-demo</a></p>
-<h1 id="heading-8">参考博客</h1>
+<h1 id="参考博客">参考博客</h1>
 <ul>
 <li><a href="https://www.cnblogs.com/xiezhr/p/18251683#!comments">阿里也出手了！Spring CloudAlibaba AI问世了 </a></li>
 <li><a href="https://www.cnblogs.com/jingzh/p/18235636">AI框架之Spring AI与Spring Cloud Alibaba AI使用讲解 </a></li>
@@ -505,6 +505,6 @@ public class AiController {
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

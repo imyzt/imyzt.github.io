@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>@Autowired, @Inject, @Resource 三个注解的作用和区别 | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="@Autowired, @Inject, @Resource 三个注解的作用和区别" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="前言 先说明一下, 这三个注解都可以用在注入对象时使用. 他们两个是javax包下自带的, 一个是由spring提供给我们的. @Autowired 先说Autowired, 因为他是我们大多数人经常使用到的, 它是由spring为我们提供的依赖注入的注解, 它可以用在变量, 构造器和setter方法上. 它是根据 类型 进行装配bean的, 提供一个 `&amp;hellip;">
 <link rel="canonical" href="https://imyzt.top/post/autowired-inject-resource-san-ge-zhu-jie-de-zuo-yong-he-qu-bie/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"@Autowired, @Inject, @Resource 三个注解的作用和区别","url":"https://imyzt.top/post/autowired-inject-resource-san-ge-zhu-jie-de-zuo-yong-he-qu-bie/","description":"前言 先说明一下, 这三个注解都可以用在注入对象时使用. 他们两个是javax包下自带的, 一个是由spring提供给我们的. @Autowired 先说Autowired, 因为他是我们大多数人经常使用到的, 它是由spring为我们提供的依赖注入的注解, 它可以用在变量, 构造器和setter方法上. 它是根据 类型 进行装配bean的, 提供一个 `\u0026hellip;","datePublished":"2019-05-25T15:34:17+08:00","dateModified":"2026-09-04T20:43:06+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"@Autowired, @Inject, @Resource 三个注解的作用和区别","url":"https://imyzt.top/post/autowired-inject-resource-san-ge-zhu-jie-de-zuo-yong-he-qu-bie/","description":"前言 先说明一下, 这三个注解都可以用在注入对象时使用. 他们两个是javax包下自带的, 一个是由spring提供给我们的. @Autowired 先说Autowired, 因为他是我们大多数人经常使用到的, 它是由spring为我们提供的依赖注入的注解, 它可以用在变量, 构造器和setter方法上. 它是根据 类型 进行装配bean的, 提供一个 `\u0026hellip;","datePublished":"2019-05-25T15:34:17+08:00","dateModified":"2026-09-04T20:43:06+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/autowired-inject-resource-san-ge-zhu-jie-de-zuo-yong-he-qu-bie/","name":"@Autowired, @Inject, @Resource 三个注解的作用和区别","position":2}]}</script>
 <meta property="og:title" content="@Autowired, @Inject, @Resource 三个注解的作用和区别">
 <meta property="og:description" content="前言 先说明一下, 这三个注解都可以用在注入对象时使用. 他们两个是javax包下自带的, 一个是由spring提供给我们的. @Autowired 先说Autowired, 因为他是我们大多数人经常使用到的, 它是由spring为我们提供的依赖注入的注解, 它可以用在变量, 构造器和setter方法上. 它是根据 类型 进行装配bean的, 提供一个 `&amp;hellip;">
 <meta property="og:url" content="https://imyzt.top/post/autowired-inject-resource-san-ge-zhu-jie-de-zuo-yong-he-qu-bie/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/autowired-inject-resource-san-ge-zhu-jie-de-zuo-yong-he-qu-bie/">
 <meta name="twitter:title" content="@Autowired, @Inject, @Resource 三个注解的作用和区别">
 <meta name="twitter:description" content="前言 先说明一下, 这三个注解都可以用在注入对象时使用. 他们两个是javax包下自带的, 一个是由spring提供给我们的. @Autowired 先说Autowired, 因为他是我们大多数人经常使用到的, 它是由spring为我们提供的依赖注入的注解, 它可以用在变量, 构造器和setter方法上. 它是根据 类型 进行装配bean的, 提供一个 `&amp;hellip;">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -211,7 +211,7 @@
   
 
   <div class="article-content">
-    <h1 id="heading">前言</h1>
+    <h1 id="前言">前言</h1>
 <p>先说明一下, 这三个注解都可以用在注入对象时使用. 他们两个是javax包下自带的, 一个是由spring提供给我们的.</p>
 <h1 id="autowired">@Autowired</h1>
 <p>先说Autowired, 因为他是我们大多数人经常使用到的, 它是由spring为我们提供的依赖注入的注解,</p>
@@ -231,7 +231,7 @@
 这个注解是遵循 JSR330 规范的, 是由javax包提供的. 这里简单讲解一下(其实就是@Autowired的翻版).<br />
 它可以作用在@Autowired能作用的地方, 并且默认也是根据类型装配, 通过 <code>@Named</code> 修改为根据 <strong>名称</strong> 装配.<br />
 它与Autowired不同点在于它没有 <code>required</code> 参数</p>
-<h1 id="heading-1">总结</h1>
+<h1 id="总结">总结</h1>
 <ol>
 <li>@Autowired是Spring提供给我们的, @Inject(遵循JSR330规范)和@Resource(遵循JSR250规范)是javax包提供给我们的.</li>
 <li>@Autowired和@Inject是根据<strong>类型</strong>装配, @Resource是根据<strong>名称</strong>装配.</li>
@@ -371,6 +371,6 @@
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

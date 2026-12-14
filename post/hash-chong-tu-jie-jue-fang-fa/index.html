@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>Hash冲突解决方法 | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="Hash冲突解决方法" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="什么是hash冲突？ hash冲突就是在操作哈希表（散列表）的时候，不同的key值经过hash函数（散列算法）之后得到相同的hash值，那么一个位置没法放置两份value，这种情况就是hash冲突。 Hash冲突常用解决方法 开放地址法（open addressing） 简单来说就是通过计算出来冲突的hash值进行再次的运算，直到得到可用的地址，主要有以下3种： 1&amp;hellip;">
 <link rel="canonical" href="https://imyzt.top/post/hash-chong-tu-jie-jue-fang-fa/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Hash冲突解决方法","url":"https://imyzt.top/post/hash-chong-tu-jie-jue-fang-fa/","description":"什么是hash冲突？ hash冲突就是在操作哈希表（散列表）的时候，不同的key值经过hash函数（散列算法）之后得到相同的hash值，那么一个位置没法放置两份value，这种情况就是hash冲突。 Hash冲突常用解决方法 开放地址法（open addressing） 简单来说就是通过计算出来冲突的hash值进行再次的运算，直到得到可用的地址，主要有以下3种： 1\u0026hellip;","datePublished":"2023-11-27T23:39:27+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Hash冲突解决方法","url":"https://imyzt.top/post/hash-chong-tu-jie-jue-fang-fa/","description":"什么是hash冲突？ hash冲突就是在操作哈希表（散列表）的时候，不同的key值经过hash函数（散列算法）之后得到相同的hash值，那么一个位置没法放置两份value，这种情况就是hash冲突。 Hash冲突常用解决方法 开放地址法（open addressing） 简单来说就是通过计算出来冲突的hash值进行再次的运算，直到得到可用的地址，主要有以下3种： 1\u0026hellip;","datePublished":"2023-11-27T23:39:27+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/hash-chong-tu-jie-jue-fang-fa/","name":"Hash冲突解决方法","position":2}]}</script>
 <meta property="og:title" content="Hash冲突解决方法">
 <meta property="og:description" content="什么是hash冲突？ hash冲突就是在操作哈希表（散列表）的时候，不同的key值经过hash函数（散列算法）之后得到相同的hash值，那么一个位置没法放置两份value，这种情况就是hash冲突。 Hash冲突常用解决方法 开放地址法（open addressing） 简单来说就是通过计算出来冲突的hash值进行再次的运算，直到得到可用的地址，主要有以下3种： 1&amp;hellip;">
 <meta property="og:url" content="https://imyzt.top/post/hash-chong-tu-jie-jue-fang-fa/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/hash-chong-tu-jie-jue-fang-fa/">
 <meta name="twitter:title" content="Hash冲突解决方法">
 <meta name="twitter:description" content="什么是hash冲突？ hash冲突就是在操作哈希表（散列表）的时候，不同的key值经过hash函数（散列算法）之后得到相同的hash值，那么一个位置没法放置两份value，这种情况就是hash冲突。 Hash冲突常用解决方法 开放地址法（open addressing） 简单来说就是通过计算出来冲突的hash值进行再次的运算，直到得到可用的地址，主要有以下3种： 1&amp;hellip;">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -217,25 +217,25 @@
   
 
   <div class="article-content">
-    <h1 id="hash">什么是hash冲突？</h1>
+    <h1 id="什么是hash冲突">什么是hash冲突？</h1>
 <blockquote>
 <p>hash冲突就是在操作哈希表（散列表）的时候，不同的key值经过hash函数（散列算法）之后得到相同的hash值，那么<strong>一个位置没法放置两份value</strong>，这种情况就是hash冲突。</p>
 </blockquote>
-<h1 id="hash-1">Hash冲突常用解决方法</h1>
-<h2 id="open-addressing">开放地址法（open addressing）</h2>
+<h1 id="hash冲突常用解决方法">Hash冲突常用解决方法</h1>
+<h2 id="开放地址法open-addressing">开放地址法（open addressing）</h2>
 <p>简单来说就是通过计算出来冲突的hash值进行再次的运算，直到得到可用的地址，主要有以下3种：</p>
 <ol>
 <li>线性探测再散列：发生冲突时，顺序查看哈希表下一单元是否可用，直到找到可用的单元</li>
 <li>二次探测再散列：发生冲突时，以冲突的位置为中心向左右探测是否有可用单元</li>
 <li>伪随机探测再散列：通过一组伪随机数列计算得到对应的单位位置</li>
 </ol>
-<h2 id="heading">单独链表法</h2>
+<h2 id="单独链表法">单独链表法</h2>
 <p>就是在哈希表中，针对相同的hash值使用链表的方式来存放</p>
-<h2 id="hash-2">再Hash</h2>
+<h2 id="再hash">再Hash</h2>
 <p>提供多个hash函数，冲突时使用其他的hash函数再次运算</p>
-<h2 id="heading-1">建立公共溢出区</h2>
+<h2 id="建立公共溢出区">建立公共溢出区</h2>
 <p>建立一个溢出表，hash冲突的时候放入溢出表</p>
-<h1 id="javahashmap">Java中HashMap如何解决冲突</h1>
+<h1 id="java中hashmap如何解决冲突">Java中HashMap如何解决冲突</h1>
 <p>其实，Java中的HashMap采用的hash冲突解决方案就是单独链表法，也就是在hash表节点使用链表存储hash值相同的值</p>
 <p>不过需要知道的是JDK8之后，如果链表长度超过8将会将链表转化为红黑树以便提高在hash冲突严重情况下的查询效率，也能够避免一定的hash碰撞攻击。</p>
 
@@ -370,6 +370,6 @@
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

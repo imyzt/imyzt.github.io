@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>docker 指定容器IP | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="docker 指定容器IP" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="docker的网络模式 docker 总共有四种网络模式, 分别是 host 模式 bridge 模式 none 模式 container 模式 关于docker的网络模式, 在这篇文章中有非常详尽的说明, 就不赘述了. [理解Docker的网络模式][1] 为什么需要指定容器IP 实际部署中, 我们需要指定IP, 避免IP混乱 如何实现指定容器IP &amp;hellip;">
 <link rel="canonical" href="https://imyzt.top/post/docker-zhi-ding-rong-qi-ip/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"docker 指定容器IP","url":"https://imyzt.top/post/docker-zhi-ding-rong-qi-ip/","description":"docker的网络模式 docker 总共有四种网络模式, 分别是 host 模式 bridge 模式 none 模式 container 模式 关于docker的网络模式, 在这篇文章中有非常详尽的说明, 就不赘述了. [理解Docker的网络模式][1] 为什么需要指定容器IP 实际部署中, 我们需要指定IP, 避免IP混乱 如何实现指定容器IP \u0026hellip;","datePublished":"2019-02-28T14:44:50+08:00","dateModified":"2026-09-04T20:43:07+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"docker 指定容器IP","url":"https://imyzt.top/post/docker-zhi-ding-rong-qi-ip/","description":"docker的网络模式 docker 总共有四种网络模式, 分别是 host 模式 bridge 模式 none 模式 container 模式 关于docker的网络模式, 在这篇文章中有非常详尽的说明, 就不赘述了. [理解Docker的网络模式][1] 为什么需要指定容器IP 实际部署中, 我们需要指定IP, 避免IP混乱 如何实现指定容器IP \u0026hellip;","datePublished":"2019-02-28T14:44:50+08:00","dateModified":"2026-09-04T20:43:07+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/docker-zhi-ding-rong-qi-ip/","name":"docker 指定容器IP","position":2}]}</script>
 <meta property="og:title" content="docker 指定容器IP">
 <meta property="og:description" content="docker的网络模式 docker 总共有四种网络模式, 分别是 host 模式 bridge 模式 none 模式 container 模式 关于docker的网络模式, 在这篇文章中有非常详尽的说明, 就不赘述了. [理解Docker的网络模式][1] 为什么需要指定容器IP 实际部署中, 我们需要指定IP, 避免IP混乱 如何实现指定容器IP &amp;hellip;">
 <meta property="og:url" content="https://imyzt.top/post/docker-zhi-ding-rong-qi-ip/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/docker-zhi-ding-rong-qi-ip/">
 <meta name="twitter:title" content="docker 指定容器IP">
 <meta name="twitter:description" content="docker的网络模式 docker 总共有四种网络模式, 分别是 host 模式 bridge 模式 none 模式 container 模式 关于docker的网络模式, 在这篇文章中有非常详尽的说明, 就不赘述了. [理解Docker的网络模式][1] 为什么需要指定容器IP 实际部署中, 我们需要指定IP, 避免IP混乱 如何实现指定容器IP &amp;hellip;">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -211,7 +211,7 @@
   
 
   <div class="article-content">
-    <h1 id="docker">docker的网络模式</h1>
+    <h1 id="docker的网络模式">docker的网络模式</h1>
 <p>docker 总共有四种网络模式, 分别是</p>
 <ol>
 <li>host 模式</li>
@@ -220,22 +220,22 @@
 <li>container 模式</li>
 </ol>
 <p>关于docker的网络模式, 在这篇文章中有非常详尽的说明, 就不赘述了. <a href="https://www.cnblogs.com/sammyliu/p/5894191.html">理解Docker的网络模式</a></p>
-<h1 id="ip">为什么需要指定容器IP</h1>
+<h1 id="为什么需要指定容器ip">为什么需要指定容器IP</h1>
 <p>实际部署中, 我们需要指定IP, 避免IP混乱</p>
-<h1 id="ip-1">如何实现指定容器IP</h1>
+<h1 id="如何实现指定容器ip">如何实现指定容器IP</h1>
 <p>docker的bridge(docker0)网络, 在docker安装时就已经创建好了, 不支持指定容器IP, 所以我们需要再创建一个docker的bridge网络(bridge1), 为其指定子网, 使其支持指定容器IP, 接下来将通过命令演示的方式创建一个支持指定IP的docker bridge网络.</p>
-<h2 id="bridge-newbridge">创建一个驱动为bridge的网络, 命名为newbridge</h2>
+<h2 id="创建一个驱动为bridge的网络-命名为newbridge">创建一个驱动为bridge的网络, 命名为newbridge</h2>
 <pre><code>docker network create --driver bridge --subnet 172.16.12.0/16 --gateway 172.16.1.1 newbridge
 </code></pre>
 <p><img src="http://blog.imyzt.top/upload/2019/02/qj8478qriagtjqrqhi7on1m71u.jpg" alt="创建网络" /></p>
-<h2 id="heading">查看刚刚创建的网络</h2>
+<h2 id="查看刚刚创建的网络">查看刚刚创建的网络</h2>
 <pre><code>docker network ls
 </code></pre>
 <p><img src="http://blog.imyzt.top/upload/2019/02/vf0178qo9ojnio23gtuqu7kuvi.jpg" alt="查看" /></p>
-<h2 id="heading-1">创建容器测试</h2>
+<h2 id="创建容器测试">创建容器测试</h2>
 <pre><code>docker run -itd -h test --name test --network newbridge --ip 172.16.12.3 ubuntu
 </code></pre>
-<h2 id="ip-2">验证容器的ip</h2>
+<h2 id="验证容器的ip">验证容器的ip</h2>
 <blockquote>
 <p>此命令为查看所有容器ip命令</p>
 </blockquote>
@@ -243,7 +243,7 @@
 </code></pre>
 <p><img src="http://blog.imyzt.top/upload/2019/02/s9r8oeavpsgmqr1gvpi2ev2sh4.jpg" alt="验证容器ip" /><br />
 可以看到容器的ip已经是刚才我们创建容器时指定的ip了. 大功告成.</p>
-<h1 id="heading-2">引用说明</h1>
+<h1 id="引用说明">引用说明</h1>
 <p>文中操作学习自 <a href="https://www.jianshu.com/p/b8625ccb5e9c">Docker 创建容器时指定容器ip</a></p>
 
   </div>
@@ -377,6 +377,6 @@
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

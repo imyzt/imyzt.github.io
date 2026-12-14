@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>Java 19 新特性 | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="Java 19 新特性" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="Java 19 最核心的特性就是虚拟线程（Virtual Threads） 简介 该特性在Java19中是预览特性，虚拟线程是用户态下的线程，和go语言中的goroutines，Erlang中的processes类似，虚拟线程并非比线程快，而是提高了应用的吞吐量，相比于传统的线程是由操作系统调度来看，虚拟线程是我们自己程序调度的线程。虚拟线程的出现并没有修改J&amp;hellip;">
 <link rel="canonical" href="https://imyzt.top/post/java-19-xin-te-xing/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Java 19 新特性","url":"https://imyzt.top/post/java-19-xin-te-xing/","description":"Java 19 最核心的特性就是虚拟线程（Virtual Threads） 简介 该特性在Java19中是预览特性，虚拟线程是用户态下的线程，和go语言中的goroutines，Erlang中的processes类似，虚拟线程并非比线程快，而是提高了应用的吞吐量，相比于传统的线程是由操作系统调度来看，虚拟线程是我们自己程序调度的线程。虚拟线程的出现并没有修改J\u0026hellip;","datePublished":"2023-12-18T21:46:24+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Java 19 新特性","url":"https://imyzt.top/post/java-19-xin-te-xing/","description":"Java 19 最核心的特性就是虚拟线程（Virtual Threads） 简介 该特性在Java19中是预览特性，虚拟线程是用户态下的线程，和go语言中的goroutines，Erlang中的processes类似，虚拟线程并非比线程快，而是提高了应用的吞吐量，相比于传统的线程是由操作系统调度来看，虚拟线程是我们自己程序调度的线程。虚拟线程的出现并没有修改J\u0026hellip;","datePublished":"2023-12-18T21:46:24+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/java-19-xin-te-xing/","name":"Java 19 新特性","position":2}]}</script>
 <meta property="og:title" content="Java 19 新特性">
 <meta property="og:description" content="Java 19 最核心的特性就是虚拟线程（Virtual Threads） 简介 该特性在Java19中是预览特性，虚拟线程是用户态下的线程，和go语言中的goroutines，Erlang中的processes类似，虚拟线程并非比线程快，而是提高了应用的吞吐量，相比于传统的线程是由操作系统调度来看，虚拟线程是我们自己程序调度的线程。虚拟线程的出现并没有修改J&amp;hellip;">
 <meta property="og:url" content="https://imyzt.top/post/java-19-xin-te-xing/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/java-19-xin-te-xing/">
 <meta name="twitter:title" content="Java 19 新特性">
 <meta name="twitter:description" content="Java 19 最核心的特性就是虚拟线程（Virtual Threads） 简介 该特性在Java19中是预览特性，虚拟线程是用户态下的线程，和go语言中的goroutines，Erlang中的processes类似，虚拟线程并非比线程快，而是提高了应用的吞吐量，相比于传统的线程是由操作系统调度来看，虚拟线程是我们自己程序调度的线程。虚拟线程的出现并没有修改J&amp;hellip;">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -220,9 +220,9 @@
     <blockquote>
 <p>Java 19 最核心的特性就是<strong>虚拟线程（Virtual Threads）</strong></p>
 </blockquote>
-<h1 id="heading">简介</h1>
+<h1 id="简介">简介</h1>
 <p>该特性在Java19中是预览特性，虚拟线程是用户态下的线程，和<code>go</code>语言中的<code>goroutines</code>，<code>Erlang</code>中的<code>processes</code>类似，虚拟线程并非比线程快，而是提高了应用的吞吐量，相比于传统的线程是由操作系统调度来看，虚拟线程是我们自己程序调度的线程。虚拟线程的出现并没有修改Java原有的并发模型，也不会替代原有的线程，<strong>虚拟线程主要作用是提高服务器端的吞吐量（主要解决IO密集型而非CPU密集型任务）</strong></p>
-<h1 id="heading-1">吞吐量的瓶颈</h1>
+<h1 id="吞吐量的瓶颈">吞吐量的瓶颈</h1>
 <p>服务器应用程序的伸缩性受<code>利特尔法则（Little's Law）</code>的制约，与下面三点有关：</p>
 <ul>
 <li>延迟：请求处理的耗时</li>
@@ -234,20 +234,20 @@
 <p><img src="https://imyzt.github.io/post-images/1702907700240.png" alt="os thread" /><br />
 <img src="https://imyzt.github.io/post-images/1702907767424.png" alt="virtual thread" /></p>
 <p>与虚拟地址可以映射到物理内存类似，Java将大量的虚拟线程映射到少量的操作系统线程上，虚拟线程的生命周期短暂，不会有很深的栈调用，一个虚拟线程的生命周期只运行一个任务，因此可以大量创建虚拟线程，<strong>且无需池化</strong>。</p>
-<h1 id="heading-2">虚拟线程的应用场景</h1>
+<h1 id="虚拟线程的应用场景">虚拟线程的应用场景</h1>
 <p>在服务器端的应用程序中，虚拟线程能够明显提高应用的吞吐量：</p>
 <ul>
 <li>至少几千的并发任务量</li>
 <li>任务是IO密集型</li>
 </ul>
-<h1 id="heading-3">平台线程和虚拟线程</h1>
+<h1 id="平台线程和虚拟线程">平台线程和虚拟线程</h1>
 <p>平台线程（platform thread）：指Java中的线程，比如通过<code>new Thread()</code>创建的线程。<br />
 虚拟线程并不会直接分配给CPU执行，而是通过<code>调度器</code>分配给平台线程，平台线程再被调度器管理。Java中的虚拟线程的调度器采用了工作窃取的模式进行FIFO的操作，调度器的并行书默认是jvm获取的处理器数量（<code>Runtime.getRuntime().availableProcessors()</code>），调度器并非分时（<code>time sharing</code>）的。在使用虚拟线程编写程序时，不能控制虚拟线程合适分配给平台线程，也不能控制平台线程合适分配给CPU。</p>
 <p>以前任务和平台线程的关系：<br />
 <img src="https://imyzt.github.io/post-images/1702908144716.png" alt="old mode" /><br />
 在使用虚拟线程之后，任务-虚拟线程-调度器-平台线程的关系，1个平台线程可以被调度器分配不同的虚拟线程：<br />
 <img src="https://imyzt.github.io/post-images/1702908151069.png" alt="new mode" /></p>
-<h1 id="heading-4">携带器</h1>
+<h1 id="携带器">携带器</h1>
 <p>调度器将虚拟线程挂载到平台线程之后，该平台线程叫做虚拟线程的携带器，调度器并不维护虚拟线程和携带器的关联关系，<span style="color: red"><strong>因此在一个虚拟线程的生命周期可以被分配到不同的携带器</strong></span>，即虚拟线程运行了一小段代码后，可能会脱离携带器，此时其他的虚拟线程会被分配到这个携带器上。</p>
 <p>携带器和虚拟线程是相互独立的，比如：</p>
 <ul>
@@ -261,7 +261,7 @@
 <li>执行<code>synchronized</code>同步代码（会导致携带器阻塞，所以建议使用<code>ReentrantLock</code>替换掉<code>Synchronized</code>）</li>
 <li>执行本地方法或外部函数</li>
 </ul>
-<h1 id="api">虚拟线程和平台线程api的区别</h1>
+<h1 id="虚拟线程和平台线程api的区别">虚拟线程和平台线程api的区别</h1>
 <p>从内存空间上来说，虚拟线程的栈空间可以看做是一个大块的站对象，他被存储在Java堆中，相比于单独存储对象，堆中存储虚拟线程会造成一些空间的浪费，这点在后续的Java版本中应该会得到改善，当然也有一些好处，就是可以重复利用这部分栈空间，不用多次申请开辟新的内存地址，虚拟线程的栈空间最大可以达到平台线程的栈空间容量。<br />
 <strong>虚拟线程并不是<code>GC root</code>，其中的引用不会出现<code>Stop World</code>，当虚拟线程阻塞之后比如<code>BlockingQueue.take()</code>，平台线程既不能获取到虚拟线程，也不能获取到<code>queue</code>队列，这样该平台线程可能被回收掉，虚拟线程在运行或阻塞时不会被GC</strong></p>
 <ul>
@@ -270,15 +270,15 @@
 <li>虚拟线程的优先级是默认的5，不能被修改，将来版本可能允许修改</li>
 <li>虚拟线程不支持<code>stop()</code>, <code>suspend()</code>,<code>resume()</code>方法</li>
 </ul>
-<h1 id="heading-5">创建虚拟线程的方式</h1>
+<h1 id="创建虚拟线程的方式">创建虚拟线程的方式</h1>
 <p>Java中创建的虚拟线程本质都是通过<code>Thread.Builder.OfVirtual</code>对象进行创建的，有如下三种方式：</p>
 <ul>
 <li><code>Thread.startVirtualThread()</code>直接创建一个虚拟线程</li>
 <li><code>Thread.ofVirtual().name(&quot;virtual-thread-&quot;).unstarted(r)</code></li>
 <li><code>ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor()</code></li>
 </ul>
-<h1 id="heading-6">示例代码</h1>
-<h2 id="heading-7">虚拟线程池</h2>
+<h1 id="示例代码">示例代码</h1>
+<h2 id="虚拟线程池">虚拟线程池</h2>
 <pre><code class="language-java">import java.time.Duration;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -312,7 +312,7 @@ public class VirtualThread {
 }
 
 </code></pre>
-<h2 id="heading-8">创建虚拟线程</h2>
+<h2 id="创建虚拟线程">创建虚拟线程</h2>
 <pre><code class="language-java">import java.util.concurrent.TimeUnit;
 
 /**
@@ -348,7 +348,7 @@ public class CreateVirtualThread {
 }
 
 </code></pre>
-<h1 id="heading-9">其它</h1>
+<h1 id="其它">其它</h1>
 <p>除了提出虚拟线程外，还提出来新的并发编程模型<strong>结构化并发</strong>，</p>
 
   </div>
@@ -482,6 +482,6 @@ public class CreateVirtualThread {
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>在IDEA中管理和监听arthas应用 | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="在IDEA中管理和监听arthas应用" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="近期和arthas-idea-plugin插件社区沟通，为插件贡献了部分功能，下文为全文转载： 原文链接：《在IDEA中管理和监听arthas应用》 arthas idea plugin 插件方便了我们使用 Arthas，对于命令不熟&amp;hellip;">
 <link rel="canonical" href="https://imyzt.top/post/zai-idea-zhong-guan-li-he-jian-ting-arthas-ying-yong/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"在IDEA中管理和监听arthas应用","url":"https://imyzt.top/post/zai-idea-zhong-guan-li-he-jian-ting-arthas-ying-yong/","description":"近期和arthas-idea-plugin插件社区沟通，为插件贡献了部分功能，下文为全文转载： 原文链接：《在IDEA中管理和监听arthas应用》 arthas idea plugin 插件方便了我们使用 Arthas，对于命令不熟\u0026hellip;","datePublished":"2024-10-13T17:53:32+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"在IDEA中管理和监听arthas应用","url":"https://imyzt.top/post/zai-idea-zhong-guan-li-he-jian-ting-arthas-ying-yong/","description":"近期和arthas-idea-plugin插件社区沟通，为插件贡献了部分功能，下文为全文转载： 原文链接：《在IDEA中管理和监听arthas应用》 arthas idea plugin 插件方便了我们使用 Arthas，对于命令不熟\u0026hellip;","datePublished":"2024-10-13T17:53:32+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/zai-idea-zhong-guan-li-he-jian-ting-arthas-ying-yong/","name":"在IDEA中管理和监听arthas应用","position":2}]}</script>
 <meta property="og:title" content="在IDEA中管理和监听arthas应用">
 <meta property="og:description" content="近期和arthas-idea-plugin插件社区沟通，为插件贡献了部分功能，下文为全文转载： 原文链接：《在IDEA中管理和监听arthas应用》 arthas idea plugin 插件方便了我们使用 Arthas，对于命令不熟&amp;hellip;">
 <meta property="og:url" content="https://imyzt.top/post/zai-idea-zhong-guan-li-he-jian-ting-arthas-ying-yong/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/zai-idea-zhong-guan-li-he-jian-ting-arthas-ying-yong/">
 <meta name="twitter:title" content="在IDEA中管理和监听arthas应用">
 <meta name="twitter:description" content="近期和arthas-idea-plugin插件社区沟通，为插件贡献了部分功能，下文为全文转载： 原文链接：《在IDEA中管理和监听arthas应用》 arthas idea plugin 插件方便了我们使用 Arthas，对于命令不熟&amp;hellip;">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -215,14 +215,14 @@
 原文链接：<a href="https://www.yuque.com/arthas-idea-plugin/help/oo75vhvqs6n9gof8?singleDoc#">《在IDEA中管理和监听arthas应用》</a></p>
 <p><code>arthas idea plugin</code> 插件方便了我们使用 <code>Arthas</code>，对于命令不熟悉同学也可以快速上手排查问题。但是当一个应用有多个实例时，为了监听某一个请求我们通常会打开多个浏览器窗口来启动监听，使用起来多少有点不方便。故扩展了在 <code>IDEA</code> 内部直接监听的功能。社区内相关 Issue：<a href="https://github.com/WangJi92/arthas-idea-plugin/issues/92">https://github.com/WangJi92/arthas-idea-plugin/issues/92</a></p>
 <p>如果团队的工作模式是进入宿主机手动启动<code>Arthas</code>命令来监听本机应用，那么该插件并不能帮助到这部分用户。插件适用的工作模式是使用<code>Tunnel-Server</code>和<code>arthas-spring-boot-starter</code>，将应用注册到<code>Tunnel-Server</code>且应用部署了多个实例，每次执行监听需要去多个机器监听的痛点场景。</p>
-<h2 id="heading">插件特性</h2>
+<h2 id="插件特性">插件特性</h2>
 <ol>
 <li>基于 <code>arthas idea plugin</code>，不打断原插件的使用流程，润物细无声。</li>
 <li>在 <code>IDEA</code> 内直连 <code>Tunnel-Server</code>，无需打开浏览器，代码异常可快速定位行号。</li>
 <li>同时连接单应用多实例，无需拷贝命令后打开多个浏览器窗口监听。</li>
 </ol>
-<h2 id="heading-1">配置插件</h2>
-<h3 id="arthas-tunnel-server">添加Arthas Tunnel-Server地址</h3>
+<h2 id="配置插件">配置插件</h2>
+<h3 id="添加arthas-tunnel-server地址">添加Arthas Tunnel-Server地址</h3>
 <p>点击Add按钮，添加<code>Tunnel-Server</code>(插件不校验地址的正确性，请保证填写的地址准确无误）。</p>
 <blockquote>
 <ol>
@@ -232,24 +232,24 @@
 </ol>
 </blockquote>
 <p><img src="https://imyzt.top/post-images/1728813373952.png" alt="" /></p>
-<h3 id="tunnel-server">从列表中删除Tunnel-Server</h3>
+<h3 id="从列表中删除tunnel-server">从列表中删除Tunnel-Server</h3>
 <blockquote>
 <p>选中待删除的行，点击删除即可</p>
 </blockquote>
 <p><img src="https://imyzt.top/post-images/1728813400527.png" alt="" /></p>
-<h3 id="heading-2">直接修改单元格配置</h3>
+<h3 id="直接修改单元格配置">直接修改单元格配置</h3>
 <blockquote>
 <p>点击Apply或OK后生效</p>
 </blockquote>
 <p><img src="https://imyzt.top/post-images/1728813427232.png" alt="" /></p>
-<h3 id="heading-3">命令窗口打开选择</h3>
+<h3 id="命令窗口打开选择">命令窗口打开选择</h3>
 <blockquote>
 <p>可选择弹出命令发送窗口，如果不勾选则此功能不会启用。</p>
 </blockquote>
 <p><img src="https://imyzt.top/post-images/1728813447318.png" alt="" /><br />
 <img src="https://imyzt.top/post-images/1728813466340.gif" alt="" /></p>
-<h2 id="heading-4">使用插件</h2>
-<h3 id="1-">1. 选择待监听的应用，执行监听</h3>
+<h2 id="使用插件">使用插件</h2>
+<h3 id="1-选择待监听的应用执行监听">1. 选择待监听的应用，执行监听</h3>
 <blockquote>
 <ol>
 <li>选择 NameServer 用以切换环境（Tunnel-Server）</li>
@@ -259,41 +259,41 @@
 </ol>
 </blockquote>
 <p><img src="https://imyzt.top/post-images/1728813504156.gif" alt="" /></p>
-<h3 id="heading-5">工具栏介绍</h3>
-<h4 id="rerun">重启（Rerun）</h4>
+<h3 id="工具栏介绍">工具栏介绍</h3>
+<h4 id="重启rerun">重启（Rerun）</h4>
 <blockquote>
 <p>类似于 watch、trace 等指令，一般通过 -n 指定了执行几次，如果执行完毕，可以通过此按钮重新开始一次监听。</p>
 </blockquote>
-<h4 id="modify">调整命令（Modify）</h4>
+<h4 id="调整命令modify">调整命令（Modify）</h4>
 <blockquote>
 <p>类似于 watch、trace 等指令，假如一开始 -x 的深度不够，需要调整时使用，或监听某些参数时，需要调整SpEL表达式时可以使用。<br />
 📢：如需要调整监听的方法或切换其它指令时，建议重新开始而非通过此按钮，操作会更顺畅。</p>
 </blockquote>
-<h4 id="stop">停止（Stop）</h4>
+<h4 id="停止stop">停止（Stop）</h4>
 <p>立即停止监听，类似于 Web UI 上面的 Ctrl+C。</p>
-<h4 id="clear-all">清空输出面板（Clear ALL）</h4>
+<h4 id="清空输出面板clear-all">清空输出面板（Clear ALL）</h4>
 <blockquote>
 <p>清空输出面板，不会停止监听。</p>
 </blockquote>
-<h4 id="heading-6">演示</h4>
+<h4 id="演示">演示</h4>
 <p><img src="https://imyzt.top/post-images/1728813572945.gif" alt="" /></p>
-<h3 id="heading-7">执行自定义指令</h3>
-<h4 id="heading-8">执行过程中调整其他指令</h4>
+<h3 id="执行自定义指令">执行自定义指令</h3>
+<h4 id="执行过程中调整其他指令">执行过程中调整其他指令</h4>
 <blockquote>
 <p>插件保留了用户自定义输入的入口，可以用于拷贝 Get All Available Command处拷贝的指令。<br />
 通过键盘 ↑ ↓键，可以快速切换历史已执行的指令。<br />
 回车或点击按钮 Exec 可执行指令。<br />
 <img src="https://imyzt.top/post-images/1728813603660.gif" alt="" /></p>
 </blockquote>
-<h4 id="heading-9">直接执行自定义指令</h4>
+<h4 id="直接执行自定义指令">直接执行自定义指令</h4>
 <blockquote>
 <p>为方便直接拷贝指令发送至多个实例执行，在右键菜单注册了 OpenArthasTerminal 用于打开一个空白的对话窗口。</p>
 </blockquote>
 <p><img src="https://imyzt.top/post-images/1728813642897.png" alt="" /><br />
 <img src="https://imyzt.top/post-images/1728813647297.png" alt="" /></p>
-<h3 id="heading-10">异常定位行号</h3>
+<h3 id="异常定位行号">异常定位行号</h3>
 <p><img src="https://imyzt.top/post-images/1728813654738.png" alt="" /></p>
-<h2 id="tunnel-server-1">部署Tunnel-Server</h2>
+<h2 id="部署tunnel-server">部署Tunnel-Server</h2>
 <p>在大部分单机的场景下，我们可能直接在机器上运行 java -jar arthas-boot.jar 来运行一个单机版的 Arthas 来监听应用，但在微服务架构下，一个服务可能部署了多个实例，分布在不同的机器上，再登录到机器上挨个运行单机版就较为不便了。<br />
 官方也考虑到了这种情况，所以也提供了对应的解决方案，那就是 Arthas Tunnel-Server，下文摘自官网：</p>
 <blockquote>
@@ -304,19 +304,19 @@
 ● 1: Web Console<br />
 ● 2: Arthas Spring Boot Starter</p>
 </blockquote>
-<h3 id="-tunnel-server">下载并部署 Tunnel-Server</h3>
+<h3 id="下载并部署-tunnel-server">下载并部署 Tunnel-Server</h3>
 <p>下载Tunnel-Server（https://github.com/alibaba/arthas/releases），因为Server本身也是一个 jar 包，所以可以直接通过命令启动。<br />
 具体细节见官方文档：<a href="https://arthas.aliyun.com/doc/tunnel.html#tunnel-server-%E7%9A%84%E7%AE%A1%E7%90%86%E9%A1%B5%E9%9D%A2">arthas 官网</a></p>
 <pre><code class="language-shell">java -Darthas.enable-detail-pages=true -jar ~/.arthas/arthas-tunnel-server.jar
 </code></pre>
 <p><img src="https://imyzt.top/post-images/1728813731283.png" alt="" /></p>
 <p>默认情况下，Arthas Tunnel-Server 的 web 端口是8080，arthas agent连接的端口是7777。</p>
-<h3 id="tunnel-server-2">启动应用并连接至Tunnel-Server</h3>
+<h3 id="启动应用并连接至tunnel-server">启动应用并连接至Tunnel-Server</h3>
 <p>通常情况下，我们是通过 <code> java -jar arthas-boot.jar</code> 启动一个 <code>Arthas</code> 应用来监听本机的 <code>Java</code> 应用。但如果我们是使用 <code>SpringBoot</code> 来构建应用，那么更推荐使用 <code>Arthas Spring Boot Starter</code>（只支持SpringBoot2.+） ，应用启动后，<code>Spring</code> 会启动 <code>Arthas</code>，并且 <code>Arrach</code> 自身的进程。</p>
-<h4 id="jar--jar--tunnel-server">jar -jar 连接 tunnel-server</h4>
+<h4 id="jar-jar-连接-tunnel-server">jar -jar 连接 tunnel-server</h4>
 <pre><code class="language-shell">java -jar arthas-boot.jar --tunnel-server 'ws://127.0.0.1:7777/ws'
 </code></pre>
-<h4 id="springboot-starter--tunnel-server">SpringBoot Starter 连接 tunnel-server</h4>
+<h4 id="springboot-starter-连接-tunnel-server">SpringBoot Starter 连接 tunnel-server</h4>
 <ol>
 <li>创建一个SpringBoot的Demo应用。</li>
 <li>引入 Starter 的依赖（当前最新版本 4.0.0）。</li>
@@ -340,17 +340,17 @@ arthas.tunnel-server=ws://127.0.0.1:7777/ws
 </ol>
 <pre><code class="language-log">2024-09-21T23:11:48.536+08:00  INFO 90583 --- [arthas-terminal-demo] [           main] c.a.arthas.spring.ArthasConfiguration    : Arthas agent start success.
 </code></pre>
-<h3 id="tunnel-server-3">Tunnel-Server的管理页面</h3>
+<h3 id="tunnel-server的管理页面">Tunnel-Server的管理页面</h3>
 <p>完成上面的两个步骤之后，打开浏览器访问 http://localhost:8080/apps.html，就可以看到下面的内容了，最终实现在浏览器中监听应用。<br />
 <img src="https://imyzt.top/post-images/1728813863049.png" alt="" /><br />
 <img src="https://imyzt.top/post-images/1728813866629.png" alt="" /><br />
 <img src="https://imyzt.top/post-images/1728813870329.png" alt="" /></p>
-<h3 id="heading-11">建议</h3>
+<h3 id="建议">建议</h3>
 <ol>
 <li>Tunnel-Server 具备较高权限，官方不建议部署到公网可访问的地址上。</li>
 <li>Tunnel-Server 为内部诊断工具，没有开发对应的权限控制能力，需注意风险。</li>
 </ol>
-<h2 id="heading-12">工作原理</h2>
+<h2 id="工作原理">工作原理</h2>
 <p>插件主要通过Tunnel-Server Web UI所使用的接口，将其利用起来在IDEA中使用，仅使用其三个接口：</p>
 <ul>
 <li><code>/api/tunnelApps</code> 获取所有App</li>
@@ -507,6 +507,6 @@ arthas.tunnel-server=ws://127.0.0.1:7777/ws
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

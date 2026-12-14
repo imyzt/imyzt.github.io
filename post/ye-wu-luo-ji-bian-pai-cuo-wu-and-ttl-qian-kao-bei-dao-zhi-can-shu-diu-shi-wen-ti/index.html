@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>业务逻辑编排错误 &amp; TTL浅拷贝导致参数丢失问题 | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="业务逻辑编排错误 &amp; TTL浅拷贝导致参数丢失问题" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="前言 在DDD项目中，为了方便参数的传递，通常会使用ThreadLocal来保存一个对象来实现对参数的跨方法传递，避免通过形参的形式传递。在内部项目中，有一个项目使用的是 alibaba开源的 transmittable-thread-local来存储参数，新建了一个上下文对象（AbilityContext.java），使用HashMap来临时存储和获取参数。 &amp;hellip;">
 <link rel="canonical" href="https://imyzt.top/post/ye-wu-luo-ji-bian-pai-cuo-wu-and-ttl-qian-kao-bei-dao-zhi-can-shu-diu-shi-wen-ti/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"业务逻辑编排错误 \u0026 TTL浅拷贝导致参数丢失问题","url":"https://imyzt.top/post/ye-wu-luo-ji-bian-pai-cuo-wu-and-ttl-qian-kao-bei-dao-zhi-can-shu-diu-shi-wen-ti/","description":"前言 在DDD项目中，为了方便参数的传递，通常会使用ThreadLocal来保存一个对象来实现对参数的跨方法传递，避免通过形参的形式传递。在内部项目中，有一个项目使用的是 alibaba开源的 transmittable-thread-local来存储参数，新建了一个上下文对象（AbilityContext.java），使用HashMap来临时存储和获取参数。 \u0026hellip;","datePublished":"2024-03-09T14:40:35+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"业务逻辑编排错误 \u0026 TTL浅拷贝导致参数丢失问题","url":"https://imyzt.top/post/ye-wu-luo-ji-bian-pai-cuo-wu-and-ttl-qian-kao-bei-dao-zhi-can-shu-diu-shi-wen-ti/","description":"前言 在DDD项目中，为了方便参数的传递，通常会使用ThreadLocal来保存一个对象来实现对参数的跨方法传递，避免通过形参的形式传递。在内部项目中，有一个项目使用的是 alibaba开源的 transmittable-thread-local来存储参数，新建了一个上下文对象（AbilityContext.java），使用HashMap来临时存储和获取参数。 \u0026hellip;","datePublished":"2024-03-09T14:40:35+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/ye-wu-luo-ji-bian-pai-cuo-wu-and-ttl-qian-kao-bei-dao-zhi-can-shu-diu-shi-wen-ti/","name":"业务逻辑编排错误 \u0026 TTL浅拷贝导致参数丢失问题","position":2}]}</script>
 <meta property="og:title" content="业务逻辑编排错误 &amp; TTL浅拷贝导致参数丢失问题">
 <meta property="og:description" content="前言 在DDD项目中，为了方便参数的传递，通常会使用ThreadLocal来保存一个对象来实现对参数的跨方法传递，避免通过形参的形式传递。在内部项目中，有一个项目使用的是 alibaba开源的 transmittable-thread-local来存储参数，新建了一个上下文对象（AbilityContext.java），使用HashMap来临时存储和获取参数。 &amp;hellip;">
 <meta property="og:url" content="https://imyzt.top/post/ye-wu-luo-ji-bian-pai-cuo-wu-and-ttl-qian-kao-bei-dao-zhi-can-shu-diu-shi-wen-ti/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/ye-wu-luo-ji-bian-pai-cuo-wu-and-ttl-qian-kao-bei-dao-zhi-can-shu-diu-shi-wen-ti/">
 <meta name="twitter:title" content="业务逻辑编排错误 &amp; TTL浅拷贝导致参数丢失问题">
 <meta name="twitter:description" content="前言 在DDD项目中，为了方便参数的传递，通常会使用ThreadLocal来保存一个对象来实现对参数的跨方法传递，避免通过形参的形式传递。在内部项目中，有一个项目使用的是 alibaba开源的 transmittable-thread-local来存储参数，新建了一个上下文对象（AbilityContext.java），使用HashMap来临时存储和获取参数。 &amp;hellip;">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -221,7 +221,7 @@
   
 
   <div class="article-content">
-    <h2 id="heading">前言</h2>
+    <h2 id="前言">前言</h2>
 <p>在DDD项目中，为了方便参数的传递，通常会使用<code>ThreadLocal</code>来保存一个<code>对象</code>来实现对参数的跨方法传递，避免通过形参的形式传递。在内部项目中，有一个项目使用的是 alibaba开源的 <code>transmittable-thread-local</code>来存储参数，新建了一个上下文对象（<code>AbilityContext.java</code>），使用<code>HashMap</code>来临时存储和获取参数。</p>
 <details>
 <summary>AbilityContext 示例</summary>
@@ -279,7 +279,7 @@
 }
 </code></pre>
 </details>
-<h2 id="heading-1">项目情况介绍</h2>
+<h2 id="项目情况介绍">项目情况介绍</h2>
 <p>通常来说，DDD项目的基本流程是由<code>interface-&gt;application</code>，中间封装一层来集中处理上下文的初始化和清空动作，如下图：<br />
 <img src="https://imyzt.github.io/post-images/1709967464622.png" alt="ddd" /></p>
 <p>在正常情况下，上述流程可以正确的完成参数的写入和获取，但是，在项目运行过程中遇到了一个bug，正常写入参数后，偶现性（低频）获取值为NULL，导致程序出错，示例代码如下（隐去业务代码，重新写的伪代码）：</p>
@@ -316,7 +316,7 @@ public class AlibabaTtlWrongUsageExampleApplication {
 }
 </code></pre>
 <p>上述代码运行设置了一个<code>key=main</code>，值为<code>mainValue</code>。在下方<code>AbilityContext.getValue(&quot;main&quot;)</code>偶现获取==NULL。</p>
-<h2 id="heading-2">展开分析</h2>
+<h2 id="展开分析">展开分析</h2>
 <p>当时在分析的开始有推测是业务代码中参数被重新赋值为NULL，但通过对后续业务代码逐行查看，并没有找到重新赋值的逻辑。<br />
 在深入业务代码分析的过程中，发现主流程中有一个异步方法调用（<code>ThreadUtil.execute()</code>），再次调用了另一个<strong>领域服务</strong>（这是不符合DDD规范的！），而<strong>领域服务的入口都会<code>AbilityContext.initContext()</code>的逻辑</strong>，通过这个线索 ，继续展开了深入分析。</p>
 <p><img src="https://imyzt.github.io/post-images/1709970122111.png" alt="ddd" /></p>
@@ -333,10 +333,10 @@ ThreadUtil.execute(() -&gt; {
 });
 14:42:28.198 [pool-1-thread-26] INFO top.imyzt.learning.caseanalysis.ttl.AlibabaTtlWrongUsageExampleApplication -- 25, ThreadUtil hashCode=true
 </code></pre>
-<h2 id="heading-3">持续分析</h2>
+<h2 id="持续分析">持续分析</h2>
 <p>有了上述的线索，基本把问题原因找到了，<strong>但是为什么是偶现的呢</strong>？<br />
 因为使用了异步线程，而线程的调度由操作系统的线程调度算法来决定，并不是一定保证顺序的，所以只要当操作系统优先调度异步线程，那么<code>HashMap</code>就被清空了，如果主线程优先往下走，那么就能够获取到完整的<code>HashMap</code>。</p>
-<h2 id="heading-4">后记</h2>
+<h2 id="后记">后记</h2>
 <p>至此，问题分析就告一段落了，整个过程中涉及到 TTL值的父子线程传递、对象浅拷贝、线程的调度，还涉及到了DDD的不规范逻辑编排，整个分析下来花费了一上午的时间，收获还是很大的。</p>
 <ol>
 <li><a href="https://github.com/alibaba/transmittable-thread-local">transmittable-thread-local</a></li>
@@ -476,6 +476,6 @@ ThreadUtil.execute(() -&gt; {
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

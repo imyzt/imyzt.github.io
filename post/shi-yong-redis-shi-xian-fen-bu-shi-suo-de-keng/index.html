@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>使用Redis实现分布式锁的坑 | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="使用Redis实现分布式锁的坑" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="分布式锁的关键在于对单一资源的竞争。获得资源的实例将继续执行，其余实例要么退出（互斥锁），要么等待（阻塞锁）。 实现分布式锁的方案有很多，既可以直接使用MySQL作为分布式锁（例如xxl-job），也可以利用ZooKeeper、Redis等。 在基于Spring Cloud的业务系统中，一般都会引入Redis作为分布式缓存中间件，因此更多的人会选择使用Redis来实现分&amp;hellip;">
 <link rel="canonical" href="https://imyzt.top/post/shi-yong-redis-shi-xian-fen-bu-shi-suo-de-keng/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"使用Redis实现分布式锁的坑","url":"https://imyzt.top/post/shi-yong-redis-shi-xian-fen-bu-shi-suo-de-keng/","description":"分布式锁的关键在于对单一资源的竞争。获得资源的实例将继续执行，其余实例要么退出（互斥锁），要么等待（阻塞锁）。 实现分布式锁的方案有很多，既可以直接使用MySQL作为分布式锁（例如xxl-job），也可以利用ZooKeeper、Redis等。 在基于Spring Cloud的业务系统中，一般都会引入Redis作为分布式缓存中间件，因此更多的人会选择使用Redis来实现分\u0026hellip;","datePublished":"2024-03-04T21:39:52+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"使用Redis实现分布式锁的坑","url":"https://imyzt.top/post/shi-yong-redis-shi-xian-fen-bu-shi-suo-de-keng/","description":"分布式锁的关键在于对单一资源的竞争。获得资源的实例将继续执行，其余实例要么退出（互斥锁），要么等待（阻塞锁）。 实现分布式锁的方案有很多，既可以直接使用MySQL作为分布式锁（例如xxl-job），也可以利用ZooKeeper、Redis等。 在基于Spring Cloud的业务系统中，一般都会引入Redis作为分布式缓存中间件，因此更多的人会选择使用Redis来实现分\u0026hellip;","datePublished":"2024-03-04T21:39:52+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/shi-yong-redis-shi-xian-fen-bu-shi-suo-de-keng/","name":"使用Redis实现分布式锁的坑","position":2}]}</script>
 <meta property="og:title" content="使用Redis实现分布式锁的坑">
 <meta property="og:description" content="分布式锁的关键在于对单一资源的竞争。获得资源的实例将继续执行，其余实例要么退出（互斥锁），要么等待（阻塞锁）。 实现分布式锁的方案有很多，既可以直接使用MySQL作为分布式锁（例如xxl-job），也可以利用ZooKeeper、Redis等。 在基于Spring Cloud的业务系统中，一般都会引入Redis作为分布式缓存中间件，因此更多的人会选择使用Redis来实现分&amp;hellip;">
 <meta property="og:url" content="https://imyzt.top/post/shi-yong-redis-shi-xian-fen-bu-shi-suo-de-keng/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/shi-yong-redis-shi-xian-fen-bu-shi-suo-de-keng/">
 <meta name="twitter:title" content="使用Redis实现分布式锁的坑">
 <meta name="twitter:description" content="分布式锁的关键在于对单一资源的竞争。获得资源的实例将继续执行，其余实例要么退出（互斥锁），要么等待（阻塞锁）。 实现分布式锁的方案有很多，既可以直接使用MySQL作为分布式锁（例如xxl-job），也可以利用ZooKeeper、Redis等。 在基于Spring Cloud的业务系统中，一般都会引入Redis作为分布式缓存中间件，因此更多的人会选择使用Redis来实现分&amp;hellip;">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -224,8 +224,8 @@
     <p>分布式锁的关键在于对单一资源的竞争。获得资源的实例将继续执行，其余实例要么退出（互斥锁），要么等待（阻塞锁）。<br />
 实现分布式锁的方案有很多，既可以直接使用<code>MySQL</code>作为分布式锁（例如<code>xxl-job</code>），也可以利用<code>ZooKeeper</code>、<code>Redis</code>等。<br />
 在基于<code>Spring Cloud</code>的业务系统中，一般都会引入<code>Redis</code>作为分布式缓存中间件，因此更多的人会选择使用<code>Redis</code>来实现分布式锁。本文将介绍使用<code>Redis</code>作为分布式锁时常见的问题和解决方法。</p>
-<h1 id="1-">1. 没有使用原子操作指令</h1>
-<h2 id="heading">错误写法</h2>
+<h1 id="1-没有使用原子操作指令">1. 没有使用原子操作指令</h1>
+<h2 id="错误写法">错误写法</h2>
 <pre><code class="language-java">    Boolean tryLock = stringRedisTemplate.opsForValue().setIfAbsent(lockKey, lockValue);
     stringRedisTemplate.expire(lockKey, Duration.ofSeconds(expireTime));
     if (!tryLock) {
@@ -238,11 +238,11 @@
 <li>NX: 当指定 NX 选项时，只有在 key 不存在的情况下才会设置 key 的值。如果 key 已经存在，则不进行任何操作。</li>
 <li>PX: PX 选项用于设置 key 的过期时间（以毫秒为单位）。例如，PX 10000 表示在 10 秒后将 key 设置为过期状态。</li>
 </ul>
-<h2 id="heading-1">正确写法：</h2>
+<h2 id="正确写法">正确写法：</h2>
 <pre><code class="language-java">Boolean tryLock = stringRedisTemplate.opsForValue().setIfAbsent(lockKey, lockValue, expireTime, TimeUnit.MILLISECONDS);
 </code></pre>
-<h1 id="2-">2. 释放了别人的锁</h1>
-<h2 id="heading-2">错误写法</h2>
+<h1 id="2-释放了别人的锁">2. 释放了别人的锁</h1>
+<h2 id="错误写法-1">错误写法</h2>
 <pre><code class="language-java">try {
     Boolean tryLock = stringRedisTemplate.opsForValue().setIfAbsent(lockKey, lockValue, expireTime, TimeUnit.MILLISECONDS);
     if (!tryLock) {
@@ -267,7 +267,7 @@
         return 0
 end
 </code></pre>
-<h2 id="heading-3">正确写法</h2>
+<h2 id="正确写法-1">正确写法</h2>
 <ol>
 <li>提前将LUA脚本载入到<code>Redis</code>服务端</li>
 </ol>
@@ -291,8 +291,8 @@ try {
     stringRedisTemplate.execute(this.script, keys, context.getLockValue());
 }
 </code></pre>
-<h1 id="3-">3. 事务未提交锁就释放了</h1>
-<h2 id="heading-4">错误代码</h2>
+<h1 id="3-事务未提交锁就释放了">3. 事务未提交锁就释放了</h1>
+<h2 id="错误代码">错误代码</h2>
 <pre><code class="language-java">/**
     * 事务内获取分布式锁
     */
@@ -316,11 +316,11 @@ public void saveUserWithDistributedLock(String name) {
     }
 }
 </code></pre>
-<p>MySQL常规情况下是<code>RR</code>的隔离级别，只有等到事务提交数据才对其他事务可见，存在**“读视图”<strong>，在上述的代码中，A请求拿到了锁执行了业务代码，执行到<code>redisLock.release</code>时将锁释放了，但Spring的<code>@Transactional</code>依赖的是AOP，其需要等到方法执行完毕才会提交事务，在这个临界点，B请求可以正常拿到锁，但是A请求的事务还未提交，B请求的</strong>读视图**中还未查询到A请求提交的数据，最终造成了数据的不一致性。</p>
-<h2 id="heading-5">正确代码</h2>
+<p>MySQL常规情况下是<code>RR</code>的隔离级别，只有等到事务提交数据才对其他事务可见，存在<strong>“读视图”</strong>，在上述的代码中，A请求拿到了锁执行了业务代码，执行到<code>redisLock.release</code>时将锁释放了，但Spring的<code>@Transactional</code>依赖的是AOP，其需要等到方法执行完毕才会提交事务，在这个临界点，B请求可以正常拿到锁，但是A请求的事务还未提交，B请求的<strong>读视图</strong>中还未查询到A请求提交的数据，最终造成了数据的不一致性。</p>
+<h2 id="正确代码">正确代码</h2>
 <p>正确的情况是在另一个方法中获取到锁之后，再调用包含事务的业务代码。此时需要注意SpringAOP在本方法内代理失效的问题，通常需要新建一个Service来处理。</p>
-<h1 id="heading-6">业务代码执行超过锁过期时间</h1>
-<h2 id="heading-7">错误代码</h2>
+<h1 id="业务代码执行超过锁过期时间">业务代码执行超过锁过期时间</h1>
+<h2 id="错误代码-1">错误代码</h2>
 <pre><code class="language-java">// Domain-Service
 public void save(String name) {
 
@@ -356,7 +356,7 @@ public void save(String name) {
 }
 </code></pre>
 <p>上述代码中，锁对象只有10s的时间，但是业务代码执行却需要70s，A请求虽然拿到了锁，此时后续10秒其他请求均无法获取锁，但是从第11秒开始的请求将可以拿到锁，而此时A请求还未执行完毕，此时开始出现错误的获取锁，最终造成数据的不一致。</p>
-<h2 id="heading-8">正确写法</h2>
+<h2 id="正确写法-2">正确写法</h2>
 <p>参考<code>Redisson</code>的<code>WatchDog</code>机制，另外开辟线程每隔 10s 就给还未执行完毕的 <code>Key</code> 自动续期 30s，保证业务代码能够安全的执行完毕再自行释放锁对象。</p>
 <p>示例代码：</p>
 <pre><code class="language-java">// watch dog
@@ -373,7 +373,7 @@ Executors.newScheduledThreadPool(1).scheduleAtFixedRate(() -&gt; {
         // 10秒检测一次
         10, TimeUnit.SECONDS);
 </code></pre>
-<h1 id="heading-9">后记</h1>
+<h1 id="后记">后记</h1>
 <p>分布式锁的错误还有很多，本篇主要是自己在工作过程中遇到的一些坑，着重介绍新手阶段在编写分布式锁时遇到的比较基础的问题，后面有空再进行其他场景的逐个介绍。</p>
 <p>本文参考：<a href="https://juejin.cn/post/7011503283768393736">聊聊redis分布式锁的8大坑</a><br />
 本文代码：<a href="https://github.com/imyzt/learning-technology-code/tree/master/in-action/redis-lua-distributed-lock">redis-lua-distributed-lock</a></p>
@@ -509,6 +509,6 @@ Executors.newScheduledThreadPool(1).scheduleAtFixedRate(() -&gt; {
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

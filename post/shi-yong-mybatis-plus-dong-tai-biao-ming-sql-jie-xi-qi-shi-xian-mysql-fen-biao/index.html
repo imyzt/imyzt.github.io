@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>使用Mybatis-Plus 动态表名 SQL 解析器实现MySQL分表 | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="使用Mybatis-Plus 动态表名 SQL 解析器实现MySQL分表" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="前言 随着业务发展，数据库单表量将会持续增长，当增长到一定大小，是需要对应的处理以解决数据查询越来越慢的问题的。 一般的扩展方案分为两种，一种是垂直扩展，即增大单机的配置。 另一种则是水平扩展，是将任务分配到多台计算机上。 我们的应用系统使用的是SpringBoot+Mybatis-Plus的搭配，由于分表业务比较简单，就没有使用插件，而是使用Mybatis-Plus&amp;hellip;">
 <link rel="canonical" href="https://imyzt.top/post/shi-yong-mybatis-plus-dong-tai-biao-ming-sql-jie-xi-qi-shi-xian-mysql-fen-biao/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"使用Mybatis-Plus 动态表名 SQL 解析器实现MySQL分表","url":"https://imyzt.top/post/shi-yong-mybatis-plus-dong-tai-biao-ming-sql-jie-xi-qi-shi-xian-mysql-fen-biao/","description":"前言 随着业务发展，数据库单表量将会持续增长，当增长到一定大小，是需要对应的处理以解决数据查询越来越慢的问题的。 一般的扩展方案分为两种，一种是垂直扩展，即增大单机的配置。 另一种则是水平扩展，是将任务分配到多台计算机上。 我们的应用系统使用的是SpringBoot+Mybatis-Plus的搭配，由于分表业务比较简单，就没有使用插件，而是使用Mybatis-Plus\u0026hellip;","datePublished":"2019-08-21T20:27:18+08:00","dateModified":"2026-09-04T20:43:06+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"使用Mybatis-Plus 动态表名 SQL 解析器实现MySQL分表","url":"https://imyzt.top/post/shi-yong-mybatis-plus-dong-tai-biao-ming-sql-jie-xi-qi-shi-xian-mysql-fen-biao/","description":"前言 随着业务发展，数据库单表量将会持续增长，当增长到一定大小，是需要对应的处理以解决数据查询越来越慢的问题的。 一般的扩展方案分为两种，一种是垂直扩展，即增大单机的配置。 另一种则是水平扩展，是将任务分配到多台计算机上。 我们的应用系统使用的是SpringBoot+Mybatis-Plus的搭配，由于分表业务比较简单，就没有使用插件，而是使用Mybatis-Plus\u0026hellip;","datePublished":"2019-08-21T20:27:18+08:00","dateModified":"2026-09-04T20:43:06+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/shi-yong-mybatis-plus-dong-tai-biao-ming-sql-jie-xi-qi-shi-xian-mysql-fen-biao/","name":"使用Mybatis-Plus 动态表名 SQL 解析器实现MySQL分表","position":2}]}</script>
 <meta property="og:title" content="使用Mybatis-Plus 动态表名 SQL 解析器实现MySQL分表">
 <meta property="og:description" content="前言 随着业务发展，数据库单表量将会持续增长，当增长到一定大小，是需要对应的处理以解决数据查询越来越慢的问题的。 一般的扩展方案分为两种，一种是垂直扩展，即增大单机的配置。 另一种则是水平扩展，是将任务分配到多台计算机上。 我们的应用系统使用的是SpringBoot+Mybatis-Plus的搭配，由于分表业务比较简单，就没有使用插件，而是使用Mybatis-Plus&amp;hellip;">
 <meta property="og:url" content="https://imyzt.top/post/shi-yong-mybatis-plus-dong-tai-biao-ming-sql-jie-xi-qi-shi-xian-mysql-fen-biao/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/shi-yong-mybatis-plus-dong-tai-biao-ming-sql-jie-xi-qi-shi-xian-mysql-fen-biao/">
 <meta name="twitter:title" content="使用Mybatis-Plus 动态表名 SQL 解析器实现MySQL分表">
 <meta name="twitter:description" content="前言 随着业务发展，数据库单表量将会持续增长，当增长到一定大小，是需要对应的处理以解决数据查询越来越慢的问题的。 一般的扩展方案分为两种，一种是垂直扩展，即增大单机的配置。 另一种则是水平扩展，是将任务分配到多台计算机上。 我们的应用系统使用的是SpringBoot+Mybatis-Plus的搭配，由于分表业务比较简单，就没有使用插件，而是使用Mybatis-Plus&amp;hellip;">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -211,14 +211,14 @@
   
 
   <div class="article-content">
-    <h1 id="heading">前言</h1>
+    <h1 id="前言">前言</h1>
 <p>随着业务发展，数据库单表量将会持续增长，当增长到一定大小，是需要对应的处理以解决数据查询越来越慢的问题的。<br />
 一般的扩展方案分为两种，一种是<strong>垂直扩展</strong>，即增大单机的配置。  另一种则是<strong>水平扩展</strong>，是将任务分配到多台计算机上。</p>
 <p>我们的应用系统使用的是SpringBoot+Mybatis-Plus的搭配，由于分表业务比较简单，就没有使用插件，而是使用Mybatis-Plus提供的 <code>DynamicTableNameParser </code> 处理器直接在程序中做动态路由。<br />
 由于官方文档在此处描述的并不是特别详细，所以写这篇博客作为记录。</p>
-<h1 id="heading-1">开发</h1>
+<h1 id="开发">开发</h1>
 <p>分表策略就不在此做说明了，网上已经有非常多不同的处理方式了，在这里主要阐述怎么样使用Mybatis-Plus提供的 <code>ITableNameHandler </code>  接口将不同表的做出不同处理。</p>
-<h2 id="-itablenamehandler-">实现 ITableNameHandler 接口</h2>
+<h2 id="实现-itablenamehandler-接口">实现 ITableNameHandler 接口</h2>
 <p>首先我们需要实现 <code>ITableNameHandler</code> 接口，该接口有两个方法(process, dynamicTableName)，process()方法是做表名SQL处理的，该方法有默认实现，它依赖于dynamicTableName()方法，所以我们需要重写的方法便是dynamicTableName()方法<br />
 dynamicTableName()方法有三个入参，metaObject包括了元数据对象，sql是我们即将要执行的SQL，tableName则是我们执行的SQL表名称。我们需要修改的便是tableName。<br />
 下方我的代码逻辑是从DaysContext上下文对象中拿到事先设置的表名动态规则生成的表后缀，拼接上tableName便是我们需要动态路由的表名称了。</p>
@@ -235,7 +235,7 @@ public class MyDynamicTableNameParser implements ITableNameHandler {
     }
 }
 </code></pre>
-<h2 id="mybatis-plus">将配置注入到Mybatis-Plus配置中</h2>
+<h2 id="将配置注入到mybatis-plus配置中">将配置注入到Mybatis-Plus配置中</h2>
 <p>接下来需要将我们的动态表名处理器 <code>MyDynamicTableNameParser</code> 配置到 <code>PaginationInterceptor</code> 对象中</p>
 <pre><code>@Configuration
 public class MybatisPlusConfig {
@@ -287,7 +287,7 @@ public class MybatisPlusConfig {
 第二个代码块中将我们添加的表名处理器设置到 Mybatis-Plus的 表名处理器 DynamicTableNameParser 中<br />
 第三个代码块将我们配置的表名处理器添加到Mybatis-Plus的处理器链中<br />
 通过上面的配置，我们就能够根据配置的路由规则，将配置的需要路由的表动态拼接上我们生成的后缀名了。</p>
-<h1 id="heading-2">总结</h1>
+<h1 id="总结">总结</h1>
 <p>框架做了很好的封装，整个过程还是非常顺利的，也顺利通过了测试。写这篇博客做个记录。</p>
 
   </div>
@@ -421,6 +421,6 @@ public class MybatisPlusConfig {
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

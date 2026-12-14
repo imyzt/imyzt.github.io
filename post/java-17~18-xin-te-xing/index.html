@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>Java 17~18 新特性 | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="Java 17~18 新特性" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="特性列表 版本 特性 Java 17（LTS） 1. switch 类型推断 2. 伪随机数变化 Java 18 1. 使用UTF-8编码 2. jwebserver 3. Object、Thread部分方法标记废弃 4. 增加@snippet注解 Jav&amp;hellip;">
 <link rel="canonical" href="https://imyzt.top/post/java-17~18-xin-te-xing/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Java 17~18 新特性","url":"https://imyzt.top/post/java-17~18-xin-te-xing/","description":"特性列表 版本 特性 Java 17（LTS） 1. switch 类型推断 2. 伪随机数变化 Java 18 1. 使用UTF-8编码 2. jwebserver 3. Object、Thread部分方法标记废弃 4. 增加@snippet注解 Jav\u0026hellip;","datePublished":"2023-12-17T10:31:55+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Java 17~18 新特性","url":"https://imyzt.top/post/java-17~18-xin-te-xing/","description":"特性列表 版本 特性 Java 17（LTS） 1. switch 类型推断 2. 伪随机数变化 Java 18 1. 使用UTF-8编码 2. jwebserver 3. Object、Thread部分方法标记废弃 4. 增加@snippet注解 Jav\u0026hellip;","datePublished":"2023-12-17T10:31:55+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/java-17~18-xin-te-xing/","name":"Java 17~18 新特性","position":2}]}</script>
 <meta property="og:title" content="Java 17~18 新特性">
 <meta property="og:description" content="特性列表 版本 特性 Java 17（LTS） 1. switch 类型推断 2. 伪随机数变化 Java 18 1. 使用UTF-8编码 2. jwebserver 3. Object、Thread部分方法标记废弃 4. 增加@snippet注解 Jav&amp;hellip;">
 <meta property="og:url" content="https://imyzt.top/post/java-17~18-xin-te-xing/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/java-17~18-xin-te-xing/">
 <meta name="twitter:title" content="Java 17~18 新特性">
 <meta name="twitter:description" content="特性列表 版本 特性 Java 17（LTS） 1. switch 类型推断 2. 伪随机数变化 Java 18 1. 使用UTF-8编码 2. jwebserver 3. Object、Thread部分方法标记废弃 4. 增加@snippet注解 Jav&amp;hellip;">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -217,7 +217,7 @@
   
 
   <div class="article-content">
-    <h1 id="heading">特性列表</h1>
+    <h1 id="特性列表">特性列表</h1>
 <table>
 <thead>
 <tr>
@@ -237,7 +237,7 @@
 </tbody>
 </table>
 <h1 id="java-17">Java 17</h1>
-<h2 id="switch-">switch 类型推断，伪随机数变化</h2>
+<h2 id="switch-类型推断伪随机数变化">switch 类型推断，伪随机数变化</h2>
 <pre><code>
 import java.util.random.RandomGenerator;
 import java.util.random.RandomGeneratorFactory;
@@ -300,9 +300,9 @@ class Dog extends Animal {
 }
 </code></pre>
 <h1 id="java-18">Java 18</h1>
-<h2 id="utf-8">默认使用UTF-8字符编码</h2>
+<h2 id="默认使用utf-8字符编码">默认使用UTF-8字符编码</h2>
 <p>从jdk18开始，默认使用UTF-8字符编码，如果需要修改为其他字符，可以使用命令 <code>-Dfile.encoding=UTF-8</code>来指定。</p>
-<h2 id="web">简单web服务器</h2>
+<h2 id="简单web服务器">简单web服务器</h2>
 <pre><code class="language-shell">➜  java17 git:(master) ✗ jwebserver            
 默认情况下绑定到环回。如果要表示所有接口，请使用 &quot;-b 0.0.0.0&quot; 或 &quot;-b ::&quot;。
 为 127.0.0.1 端口 8000 上的 /xxxxxxxxx目录/java17 及子目录提供服务
@@ -311,12 +311,12 @@ URL http://127.0.0.1:8000/
 127.0.0.1 - - [17/12月/2023:10:38:18 +0800] &quot;GET /favicon.ico HTTP/1.1&quot; 404 -
 127.0.0.1 - - [17/12月/2023:10:38:20 +0800] &quot;GET /SwitchFuture.java HTTP/1.1&quot; 200 -
 </code></pre>
-<h2 id="heading-1">将被废弃的方法</h2>
+<h2 id="将被废弃的方法">将被废弃的方法</h2>
 <ul>
 <li><code>java.lang.Object#finalize</code></li>
 <li><code>java.lang.Thread#stop</code></li>
 </ul>
-<h2 id="snippet">新增@snippet展示代码</h2>
+<h2 id="新增snippet展示代码">新增@snippet展示代码</h2>
 <p>之前需要用<code>&lt;code&gt;</code>标签框代码，不方便，现在通过<code>@snippet</code>还是框代码<br />
 <img src="https://imyzt.github.io/post-images/1702781281538.png" alt="snippet" /></p>
 
@@ -451,6 +451,6 @@ URL http://127.0.0.1:8000/
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>当Spring多层嵌套事务遇到Mybatis-Plus的saveBatch | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="当Spring多层嵌套事务遇到Mybatis-Plus的saveBatch" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="前言 事情的起因还要从 Transaction rolled back because it has been marked as rollback-only] with root cause 说起，公司的一个业务，Kafka Consumer消费了来自上游的消息处理并写入数据，整个逻辑很复杂，由最外层的方法注解 `@Transactional(rollbackFor = Exceptio&amp;hellip;">
 <link rel="canonical" href="https://imyzt.top/post/dang-spring-duo-ceng-qian-tao-shi-wu-yu-dao-mybatis-plus-de-savebatch/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"当Spring多层嵌套事务遇到Mybatis-Plus的saveBatch","url":"https://imyzt.top/post/dang-spring-duo-ceng-qian-tao-shi-wu-yu-dao-mybatis-plus-de-savebatch/","description":"前言 事情的起因还要从 Transaction rolled back because it has been marked as rollback-only] with root cause 说起，公司的一个业务，Kafka Consumer消费了来自上游的消息处理并写入数据，整个逻辑很复杂，由最外层的方法注解 `@Transactional(rollbackFor = Exceptio\u0026hellip;","datePublished":"2024-07-27T18:48:23+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"当Spring多层嵌套事务遇到Mybatis-Plus的saveBatch","url":"https://imyzt.top/post/dang-spring-duo-ceng-qian-tao-shi-wu-yu-dao-mybatis-plus-de-savebatch/","description":"前言 事情的起因还要从 Transaction rolled back because it has been marked as rollback-only] with root cause 说起，公司的一个业务，Kafka Consumer消费了来自上游的消息处理并写入数据，整个逻辑很复杂，由最外层的方法注解 `@Transactional(rollbackFor = Exceptio\u0026hellip;","datePublished":"2024-07-27T18:48:23+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/dang-spring-duo-ceng-qian-tao-shi-wu-yu-dao-mybatis-plus-de-savebatch/","name":"当Spring多层嵌套事务遇到Mybatis-Plus的saveBatch","position":2}]}</script>
 <meta property="og:title" content="当Spring多层嵌套事务遇到Mybatis-Plus的saveBatch">
 <meta property="og:description" content="前言 事情的起因还要从 Transaction rolled back because it has been marked as rollback-only] with root cause 说起，公司的一个业务，Kafka Consumer消费了来自上游的消息处理并写入数据，整个逻辑很复杂，由最外层的方法注解 `@Transactional(rollbackFor = Exceptio&amp;hellip;">
 <meta property="og:url" content="https://imyzt.top/post/dang-spring-duo-ceng-qian-tao-shi-wu-yu-dao-mybatis-plus-de-savebatch/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/dang-spring-duo-ceng-qian-tao-shi-wu-yu-dao-mybatis-plus-de-savebatch/">
 <meta name="twitter:title" content="当Spring多层嵌套事务遇到Mybatis-Plus的saveBatch">
 <meta name="twitter:description" content="前言 事情的起因还要从 Transaction rolled back because it has been marked as rollback-only] with root cause 说起，公司的一个业务，Kafka Consumer消费了来自上游的消息处理并写入数据，整个逻辑很复杂，由最外层的方法注解 `@Transactional(rollbackFor = Exceptio&amp;hellip;">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -217,7 +217,7 @@
   
 
   <div class="article-content">
-    <h1 id="heading">前言</h1>
+    <h1 id="前言">前言</h1>
 <p>事情的起因还要从 <code>Transaction rolled back because it has been marked as rollback-only] with root cause</code> 说起，公司的一个业务，Kafka Consumer消费了来自上游的消息处理并写入数据，整个逻辑很复杂，由最外层的方法注解 <code>@Transactional(rollbackFor = Exception.class)</code> 来保证整个过程数据的一致性，但其中有一个业务不需要事务保证，所以<strong>前人</strong>写了一个 <code>try catch</code> 来防止子业务流异常阻断全局事务的提交。简化后大概类似于这样：</p>
 <pre><code class="language-java">@Service
 public class ServiceA {
@@ -268,7 +268,7 @@ public class ServiceB {
 </code></pre>
 <p>上面的代码看起来平平无奇，按照“常规”理解，<strong>代码块4</strong>位置的流程异常，不会干扰<strong>代码块1、3</strong>处的事务提交，达到编写者的目的。</p>
 <p>但如果是这么简单，我也不会有这次问题的排查过程，也不会有这篇笔记了&hellip;</p>
-<h1 id="heading-1">现象</h1>
+<h1 id="现象">现象</h1>
 <p>我们从日志监控注意到，<strong>代码块5</strong>有频繁的异常，并且<strong>代码块1、3</strong>的数据最终并未写入成功，通过MySQL追踪事务发现，1、3处的语句执行后，均被<code>rollback</code>了。<br />
 这就引出了前言中的问题分析来了，在没有确认问题出现在<strong>代码块4</strong>时，还在找哪些地方有异常可能造成回滚，但通过跟踪程序日志发现，1、3处被回滚的数据，基本都发生在代码块5的日志打印出来之后，并且程序中也发现了下面的异常：</p>
 <pre><code class="language-java">
@@ -276,18 +276,18 @@ org.springframework.transaction.UnexpectedRollbackException: Transaction rolled 
 .......
 </code></pre>
 <p><strong>Transaction rolled back because it has been marked as rollback-only</strong>，说明事务被标记为只能回滚，并且根据行号（上述堆栈未标注业务行号）推断出，是发生代码块2处，调用<code>doBusiness</code>方法发生了回滚。</p>
-<h1 id="heading-2">分析</h1>
+<h1 id="分析">分析</h1>
 <p>我们都知道，Spring本身没有事务，只有数据库有事务，Spring提供<code>@Transactional</code>以及事务传播机制，只是利用数据库给我们提供的 <code>begin/commit/rollback</code> 来结合 Spring AOP 实现的<strong>统一事务管理</strong>，通过 <code>PlatformTransactionManager</code> 工具类来实现对事务的管理。（这方面网上优秀的博客太多了，就不细讲了，相信每一个Spring Boy都熟知）</p>
 <p>那么，结合对Spring事务管理器和AOP的理解，我们画一张图来理解上面这个“嵌套事务”的过程。<br />
 <img src="https://imyzt.top/post-images/1722091980572.png" alt="" /></p>
 <p>结合流程图来分析，按“常理”理解的话，<code>catch</code> 了 <code>userService.saveBatch</code>，内部的异常就不会造成外面的回滚，因为异常“被”吞了。</p>
 <p><strong>但实则不然</strong>，Spring事务管理器采用的是 <strong>标记位Savepoint</strong> 方法，只要被事务管理器感知到了异常出现，就会将当前线程的事务标记成为<code>rollbackOnly</code>状态，后面的事务再想提交就不行了。这也就导致了<code>ServiceB.doBusiness</code>方法在“想要”提交事务时，发现了事务已经被标记了，就抛出了<code>UnexpectedRollbackException</code>异常，该异常进一步的造成了<code>ServiceA.test</code>方法的代理类检测到了异常，<code>ServiceA.test</code>的代理类也开始处理回滚，进一步造成了整个 <code>Kafka Consumer</code>的事务造成了回滚。</p>
 <p><img src="https://imyzt.top/post-images/1722092797622.png" alt="" /></p>
-<h1 id="heading-3">源码</h1>
+<h1 id="源码">源码</h1>
 <p>通过搜索“Transaction rolled back because it has been marked as rollback-only”异常，可以很快定位到异常流程在源码中的位置，<code>org.springframework.transaction.support.AbstractPlatformTransactionManager#processRollback</code><br />
 而通过跟踪该方法的调用方，可以很快定位到<code>org.springframework.transaction.support.AbstractPlatformTransactionManager#commit</code>方法，该方法正印证我们上方的 <code>ServiceB.doBusiness</code>想要 <code>commit</code>的时候，<code>defStatus.isGlobalRollbackOnly()</code>检测到当前事务已经被标记了<code>rollbackOnly</code>(<code>org.springframework.transaction.support.ResourceHolderSupport#rollbackOnly</code>)</p>
 <p><img src="https://imyzt.top/post-images/1722094564627.png" alt="" /></p>
-<h1 id="heading-4">解决</h1>
+<h1 id="解决">解决</h1>
 <p>其实该问题在分析之初，大家并没有定位到是因为<code>userService.saveBatch()</code>上面有Mybatis-Plus加的<code>@Transactional</code>注解干扰到 <code>catch</code> 异常这么顺利，而是都在怀疑：为什么我catch了，还把我上层的事务给回滚了！后面虽然怀疑到<code>userService.saveBatch()</code>的事务注解了，又觉得 <code>try</code> 里面的事务，不会影响到外层（没有想到标记位rollbackOnly这里），后面又想到是不是可以在<code>ServiceB.doBusiness()</code>上调整事务传播机制为<code>Propagation.REQUIRES_NEW</code>，但其实都是徒劳，因为始终都已经被Mybatis-Plus的<code>@Transactional</code>标记为<code>rollbackOnly</code>了。</p>
 <p>解决方案：</p>
 <ol>
@@ -295,7 +295,7 @@ org.springframework.transaction.UnexpectedRollbackException: Transaction rolled 
 <li>改用<code>Db.saveBatch</code>方法</li>
 <li>改用异步线程（切换了事务管理器）处理 try 中的流程</li>
 </ol>
-<h1 id="heading-5">后记</h1>
+<h1 id="后记">后记</h1>
 <p>下面这篇文章，在我们排查问题的过程中，给了很大的帮助，帮我们确定了问题的方向：<br />
 <a href="https://blog.csdn.net/github_38592071/article/details/131950392">告警：MyBatis-Plus中慎用@Transactional注解，坑的差点被开了&hellip;</a></p>
 <p>关于是否可以取消<code>saveBatch</code>方法上事务注解的讨论，可以看Mybatis-Plus官方的issue区：<br />
@@ -438,6 +438,6 @@ org.springframework.transaction.UnexpectedRollbackException: Transaction rolled 
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

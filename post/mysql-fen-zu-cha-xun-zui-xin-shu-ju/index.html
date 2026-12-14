@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>MySQL 分组查询最新数据 | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="MySQL 分组查询最新数据" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="最近接到一个开发任务,有一个用户操作日志表, 里面包含用户id, 用户最近访问内容和时间. 需要查询到用户列表中每一个用户最近操作的内容 我开始想到的是使用 group by 分组, 然后 order by 时间字段. 但是由于MySQL的执行顺序是先执行 group 后执行 order, 经过group之后的内容已经丢失了时间, 所以无法使用该方法实现. 然后在网上找到&amp;hellip;">
 <link rel="canonical" href="https://imyzt.top/post/mysql-fen-zu-cha-xun-zui-xin-shu-ju/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"MySQL 分组查询最新数据","url":"https://imyzt.top/post/mysql-fen-zu-cha-xun-zui-xin-shu-ju/","description":"最近接到一个开发任务,有一个用户操作日志表, 里面包含用户id, 用户最近访问内容和时间. 需要查询到用户列表中每一个用户最近操作的内容 我开始想到的是使用 group by 分组, 然后 order by 时间字段. 但是由于MySQL的执行顺序是先执行 group 后执行 order, 经过group之后的内容已经丢失了时间, 所以无法使用该方法实现. 然后在网上找到\u0026hellip;","datePublished":"2019-07-23T21:29:02+08:00","dateModified":"2026-09-04T20:43:06+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"MySQL 分组查询最新数据","url":"https://imyzt.top/post/mysql-fen-zu-cha-xun-zui-xin-shu-ju/","description":"最近接到一个开发任务,有一个用户操作日志表, 里面包含用户id, 用户最近访问内容和时间. 需要查询到用户列表中每一个用户最近操作的内容 我开始想到的是使用 group by 分组, 然后 order by 时间字段. 但是由于MySQL的执行顺序是先执行 group 后执行 order, 经过group之后的内容已经丢失了时间, 所以无法使用该方法实现. 然后在网上找到\u0026hellip;","datePublished":"2019-07-23T21:29:02+08:00","dateModified":"2026-09-04T20:43:06+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/mysql-fen-zu-cha-xun-zui-xin-shu-ju/","name":"MySQL 分组查询最新数据","position":2}]}</script>
 <meta property="og:title" content="MySQL 分组查询最新数据">
 <meta property="og:description" content="最近接到一个开发任务,有一个用户操作日志表, 里面包含用户id, 用户最近访问内容和时间. 需要查询到用户列表中每一个用户最近操作的内容 我开始想到的是使用 group by 分组, 然后 order by 时间字段. 但是由于MySQL的执行顺序是先执行 group 后执行 order, 经过group之后的内容已经丢失了时间, 所以无法使用该方法实现. 然后在网上找到&amp;hellip;">
 <meta property="og:url" content="https://imyzt.top/post/mysql-fen-zu-cha-xun-zui-xin-shu-ju/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/mysql-fen-zu-cha-xun-zui-xin-shu-ju/">
 <meta name="twitter:title" content="MySQL 分组查询最新数据">
 <meta name="twitter:description" content="最近接到一个开发任务,有一个用户操作日志表, 里面包含用户id, 用户最近访问内容和时间. 需要查询到用户列表中每一个用户最近操作的内容 我开始想到的是使用 group by 分组, 然后 order by 时间字段. 但是由于MySQL的执行顺序是先执行 group 后执行 order, 经过group之后的内容已经丢失了时间, 所以无法使用该方法实现. 然后在网上找到&amp;hellip;">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -226,7 +226,7 @@ WHERE
 <img src="http://blog.imyzt.top/upload/2019/07/453uuuf45si59pvlsp81bb0a5p.png" alt="数据库表内容" /></p>
 <p>查询出来的结果如下:<br />
 <img src="http://blog.imyzt.top/upload/2019/07/272meb7mbgh6ir1sem51oi4ed2.png" alt="查询结果" /></p>
-<h1 id="heading">更新</h1>
+<h1 id="更新">更新</h1>
 <p>上面的那种方式有严重的性能问题， 执行一次查询竟然要0.4S， 后来在知乎找到了这篇问题，下面 有挺多方式解决这个问题的。  <a href="https://www.zhihu.com/question/20863388">知乎链接</a></p>
 
   </div>
@@ -360,6 +360,6 @@ WHERE
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

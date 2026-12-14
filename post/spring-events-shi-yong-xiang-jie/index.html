@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>Spring Events使用和问题分析 | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="Spring Events使用和问题分析" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="此篇文章主要用于讲解使用Spring进行编码时，核心与非核心代码解耦合常用的观察者模式@EventListener的使用方法，以及不常用的@TransactionalEventListener的使用场景和注意事项。 常规情况 在我们常规的业务开发中，有很多场景都会使用到观察者模式来解耦合，将非核心流程剥离到主流程之外，提高代码的可读性，举例：用户注册流程，当用户注册完成之后，需要给用&amp;hellip;">
 <link rel="canonical" href="https://imyzt.top/post/spring-events-shi-yong-xiang-jie/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Spring Events使用和问题分析","url":"https://imyzt.top/post/spring-events-shi-yong-xiang-jie/","description":"此篇文章主要用于讲解使用Spring进行编码时，核心与非核心代码解耦合常用的观察者模式@EventListener的使用方法，以及不常用的@TransactionalEventListener的使用场景和注意事项。 常规情况 在我们常规的业务开发中，有很多场景都会使用到观察者模式来解耦合，将非核心流程剥离到主流程之外，提高代码的可读性，举例：用户注册流程，当用户注册完成之后，需要给用\u0026hellip;","datePublished":"2024-08-04T16:16:39+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Spring Events使用和问题分析","url":"https://imyzt.top/post/spring-events-shi-yong-xiang-jie/","description":"此篇文章主要用于讲解使用Spring进行编码时，核心与非核心代码解耦合常用的观察者模式@EventListener的使用方法，以及不常用的@TransactionalEventListener的使用场景和注意事项。 常规情况 在我们常规的业务开发中，有很多场景都会使用到观察者模式来解耦合，将非核心流程剥离到主流程之外，提高代码的可读性，举例：用户注册流程，当用户注册完成之后，需要给用\u0026hellip;","datePublished":"2024-08-04T16:16:39+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/spring-events-shi-yong-xiang-jie/","name":"Spring Events使用和问题分析","position":2}]}</script>
 <meta property="og:title" content="Spring Events使用和问题分析">
 <meta property="og:description" content="此篇文章主要用于讲解使用Spring进行编码时，核心与非核心代码解耦合常用的观察者模式@EventListener的使用方法，以及不常用的@TransactionalEventListener的使用场景和注意事项。 常规情况 在我们常规的业务开发中，有很多场景都会使用到观察者模式来解耦合，将非核心流程剥离到主流程之外，提高代码的可读性，举例：用户注册流程，当用户注册完成之后，需要给用&amp;hellip;">
 <meta property="og:url" content="https://imyzt.top/post/spring-events-shi-yong-xiang-jie/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/spring-events-shi-yong-xiang-jie/">
 <meta name="twitter:title" content="Spring Events使用和问题分析">
 <meta name="twitter:description" content="此篇文章主要用于讲解使用Spring进行编码时，核心与非核心代码解耦合常用的观察者模式@EventListener的使用方法，以及不常用的@TransactionalEventListener的使用场景和注意事项。 常规情况 在我们常规的业务开发中，有很多场景都会使用到观察者模式来解耦合，将非核心流程剥离到主流程之外，提高代码的可读性，举例：用户注册流程，当用户注册完成之后，需要给用&amp;hellip;">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -212,7 +212,7 @@
 
   <div class="article-content">
     <p>此篇文章主要用于讲解使用Spring进行编码时，核心与非核心代码解耦合常用的观察者模式<code>@EventListener</code>的使用方法，以及不常用的<code>@TransactionalEventListener</code>的使用场景和注意事项。</p>
-<h1 id="heading">常规情况</h1>
+<h1 id="常规情况">常规情况</h1>
 <p>在我们常规的业务开发中，有很多场景都会使用到观察者模式来解耦合，将非核心流程剥离到主流程之外，提高代码的可读性，举例：用户注册流程，当用户注册完成之后，需要给用户发送一个注册成功的短信通知，核心流程是存储用户信息，次要流程是发送短信通知。<br />
 <img src="https://imyzt.top/post-images/1722759866465.png" alt="" /></p>
 <p>由于本文主要是用来介绍SpringEvent的使用，所以另外的方案就不做介绍了，接下来让我们来初始化一个项目来模拟这部分业务代码的实现：</p>
@@ -288,7 +288,7 @@ Transaction synchronization committing SqlSession [org.apache.ibatis.session.def
 Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6e3d4aa9]
 Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6e3d4aa9]
 </code></pre>
-<h3 id="heading-1">再次查看数据</h3>
+<h3 id="再次查看数据">再次查看数据</h3>
 <p>select * from user;</p>
 <table>
 <thead>
@@ -307,11 +307,11 @@ Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaul
 </tbody>
 </table>
 <p>(1 row, 2 ms)</p>
-<h3 id="heading-2">小结</h3>
+<h3 id="小结">小结</h3>
 <p>为了更好的呈现执行过程，上面的代码没有添加异步，通过上面的代码日志，可以看到整个过程大概如下图所示<br />
 <img src="https://imyzt.top/post-images/1722760898291.png" alt="" /></p>
 <p>一般我们的业务编码都是使用<code>@EventListener</code>来实现，在正常情况下不会有什么问题。但是在某些特殊场景下，可能会出现预期之外的结果。</p>
-<h1 id="2">场景2，事务异常</h1>
+<h1 id="场景2事务异常">场景2，事务异常</h1>
 <p>上面我们演示的更多是业务正常的情况，但通常情况下，添加用户不仅仅只有这么简单的业务，在存储之后，可能还有其他的业务，比如为邀请人结算奖励之类（举例），那么流程长了之后总会有异常的可能，比如我们用<code>address=shanghai</code>来模拟业务异常：</p>
 <pre><code class="language-java">public class UserServiceImpl extends ServiceImpl&lt;UserMapper, User&gt; implements UserService {
     private final ApplicationContext applicationContext;
@@ -395,7 +395,7 @@ java.lang.RuntimeException: rollback
     }
 }
 </code></pre>
-<h3 id="heading-3">执行一次成功的写入，看看日志。</h3>
+<h3 id="执行一次成功的写入看看日志">执行一次成功的写入，看看日志。</h3>
 <pre><code class="language-shell">2024-08-04 17:02:09.069  INFO 56859 --- [nio-8080-exec-4] t.i.l.s.d.service.impl.UserServiceImpl   : 添加用户开始
 Creating a new SqlSession
 Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3e9cf44b]
@@ -414,7 +414,7 @@ Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaul
 2024-08-04 17:02:09.072  INFO 56859 --- [nio-8080-exec-4] t.i.l.s.demos.listener.UserListener      : 接收到添加用户事件, 发送短信完成 AFTER_COMMIT, user=User(id=1820022399454720001, username=yzt1, address=shenzhen)
 2024-08-04 17:02:09.072  INFO 56859 --- [nio-8080-exec-4] t.i.l.s.demos.listener.UserListener      : 接收到添加用户事件, 发送短信完成 AFTER_COMPLETION, user=User(id=1820022399454720001, username=yzt1, address=shenzhen)
 </code></pre>
-<h3 id="heading-4">再执行一次失败的写入，看看日志：</h3>
+<h3 id="再执行一次失败的写入看看日志">再执行一次失败的写入，看看日志：</h3>
 <pre><code class="language-shell">2024-08-04 17:09:30.720  INFO 56859 --- [nio-8080-exec-7] t.i.l.s.d.service.impl.UserServiceImpl   : 添加用户开始
 Creating a new SqlSession
 Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4ef5b6da]
@@ -435,7 +435,7 @@ Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaul
 java.lang.RuntimeException: rollback
 
 </code></pre>
-<h3 id="heading-5">执行流程</h3>
+<h3 id="执行流程">执行流程</h3>
 <p>通过上面的日志可以看到整个执行过程如下图所示：<br />
 <img src="https://imyzt.top/post-images/1722762788539.png" alt="" /></p>
 <p>由此可知，有了<code>@TransactionalEventListener</code>，我们不用确定事务的提交时机以及是否成功，只需要编写对应的监听器处理器，并指定执行时事务的时机即可在正确的时间点被调用，这一切都是Spring的AOP在帮我们处理。</p>
@@ -478,7 +478,7 @@ private void triggerAfterCommit(DefaultTransactionStatus status) {
     }
 }
 </code></pre>
-<h1 id="heading-6">小结</h1>
+<h1 id="小结-1">小结</h1>
 <p>通过本篇文章，我们大致了解了<code>@TransactionalEventListener</code>注解的使用场景和注意事项，也了解了其大概的实现原理，其实SpringEvent的相关源码看起来非常容易，只要稍微看过Spring相关源码，并且对SpringAOP相关逻辑了解的，就可以很容易的看懂，因为他的调用过程没那么多弯弯绕绕，只要看着<code>applicationContext.publishEvent</code>方法一直往下盯，很快就能够看完整个的执行过程。</p>
 <p>本篇博客对应的源码，希望能对你有所帮助：<a href="https://github.com/imyzt/learning-technology-code/tree/master/dive-in-springboot-projects/spring-boot-events">spring-boot-events</a></p>
 
@@ -613,6 +613,6 @@ private void triggerAfterCommit(DefaultTransactionStatus status) {
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

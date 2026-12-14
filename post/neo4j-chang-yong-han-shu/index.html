@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>Neo4j常用函数 | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="Neo4j常用函数" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="字符串函数 match (n:Lianhuachi) where n.name = '去种田的向凹凸' return n.name,substring(n.name, 0,3) AGGREGATION聚合函数 和普通SQL一致的含义 m...">
 <link rel="canonical" href="https://imyzt.top/post/neo4j-chang-yong-han-shu/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Neo4j常用函数","url":"https://imyzt.top/post/neo4j-chang-yong-han-shu/","description":"字符串函数 match (n:Lianhuachi) where n.name = '去种田的向凹凸' return n.name,substring(n.name, 0,3) AGGREGATION聚合函数 和普通SQL一致的含义 m...","datePublished":"2024-06-26T23:05:34+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Neo4j常用函数","url":"https://imyzt.top/post/neo4j-chang-yong-han-shu/","description":"字符串函数 match (n:Lianhuachi) where n.name = '去种田的向凹凸' return n.name,substring(n.name, 0,3) AGGREGATION聚合函数 和普通SQL一致的含义 m...","datePublished":"2024-06-26T23:05:34+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/neo4j-chang-yong-han-shu/","name":"Neo4j常用函数","position":2}]}</script>
 <meta property="og:title" content="Neo4j常用函数">
 <meta property="og:description" content="字符串函数 match (n:Lianhuachi) where n.name = '去种田的向凹凸' return n.name,substring(n.name, 0,3) AGGREGATION聚合函数 和普通SQL一致的含义 m...">
 <meta property="og:url" content="https://imyzt.top/post/neo4j-chang-yong-han-shu/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/neo4j-chang-yong-han-shu/">
 <meta name="twitter:title" content="Neo4j常用函数">
 <meta name="twitter:description" content="字符串函数 match (n:Lianhuachi) where n.name = '去种田的向凹凸' return n.name,substring(n.name, 0,3) AGGREGATION聚合函数 和普通SQL一致的含义 m...">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -217,20 +217,20 @@
   
 
   <div class="article-content">
-    <h1 id="heading">字符串函数</h1>
+    <h1 id="字符串函数">字符串函数</h1>
 <pre><code class="language-cql">match (n:Lianhuachi) where n.name = '去种田的向凹凸' return n.name,substring(n.name, 0,3)
 </code></pre>
 <p><img src="https://imyzt.github.io/post-images/1719414420545.png" alt="" /></p>
-<h1 id="aggregation">AGGREGATION聚合函数</h1>
+<h1 id="aggregation聚合函数">AGGREGATION聚合函数</h1>
 <p>和普通SQL一致的含义</p>
 <pre><code class="language-cql">match (n:Lianhuachi) return count(n),max(n.age),min(n.age),avg(n.age),sum(n.age)
 </code></pre>
 <p><img src="https://imyzt.github.io/post-images/1719414601279.png" alt="" /></p>
-<h1 id="heading-1">关系函数</h1>
+<h1 id="关系函数">关系函数</h1>
 <pre><code class="language-cql">match (x)-[n:`莲花池人物关系`]-&gt;(y) return id(n),n
 </code></pre>
 <p><img src="https://imyzt.github.io/post-images/1719414748513.png" alt="" /></p>
-<h1 id="heading-2">备份</h1>
+<h1 id="备份">备份</h1>
 <p>Neo4j 官方文档： <a href="https://neo4j.com/docs/operations-manual/current/backup-restore/modes/">Backup modes</a></p>
 <pre><code class="language-cql">➜  bin ./neo4j-admin database dump neo4j --to-path=/tmp
 2024-06-26 15:24:15.414+0000 INFO  [o.n.c.d.DumpCommand] Starting dump of database 'neo4j'
@@ -242,7 +242,7 @@ Done: 37 files, 2.993MiB processed.
 -rw-r--r--  1 imyzt   wheel   305K Jun 26 23:24 neo4j.dump
 
 </code></pre>
-<h1 id="heading-3">恢复</h1>
+<h1 id="恢复">恢复</h1>
 <p>Neo4j 官方文档： <a href="https://neo4j.com/docs/operations-manual/current/backup-restore/restore-dump/">Restore a database dump</a></p>
 <pre><code>➜  bin ./neo4j-admin database load --from-path=/tmp/ neo4j --overwrite-destination=true
 Done: 37 files, 2.993MiB processed.
@@ -381,6 +381,6 @@ Done: 37 files, 2.993MiB processed.
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

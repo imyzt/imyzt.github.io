@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>updated_time 一样排序不一样：PolarDB 与 SelectDB 排查记录 | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="updated_time 一样排序不一样：PolarDB 与 SelectDB 排查记录" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="前言 同一条 ORDER BY updated_time DESC，PolarDB 和 SelectDB 打出来的时间一模一样，前两行的先后是反的。第三行两边都在最后。 一开始怀疑同步把小数秒吃了，或者两个库的字段精度不一样。把类型和原始值对完，时间就是同一个秒。顺序不同，是相等键没有次序，两边打破平局的方式不一样。 问题现象 下面用一张订单表来说明。PolarDB 是 MyS&amp;hellip;">
 <link rel="canonical" href="https://imyzt.top/post/updatedtime-yi-yang-pai-xu-bu-yi-yangpolardb-yu-selectdb-pai-cha-ji-lu/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"updated_time 一样排序不一样：PolarDB 与 SelectDB 排查记录","url":"https://imyzt.top/post/updatedtime-yi-yang-pai-xu-bu-yi-yangpolardb-yu-selectdb-pai-cha-ji-lu/","description":"前言 同一条 ORDER BY updated_time DESC，PolarDB 和 SelectDB 打出来的时间一模一样，前两行的先后是反的。第三行两边都在最后。 一开始怀疑同步把小数秒吃了，或者两个库的字段精度不一样。把类型和原始值对完，时间就是同一个秒。顺序不同，是相等键没有次序，两边打破平局的方式不一样。 问题现象 下面用一张订单表来说明。PolarDB 是 MyS\u0026hellip;","datePublished":"2026-10-22T21:20:07+08:00","dateModified":"2026-10-22T21:20:48+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"updated_time 一样排序不一样：PolarDB 与 SelectDB 排查记录","url":"https://imyzt.top/post/updatedtime-yi-yang-pai-xu-bu-yi-yangpolardb-yu-selectdb-pai-cha-ji-lu/","description":"前言 同一条 ORDER BY updated_time DESC，PolarDB 和 SelectDB 打出来的时间一模一样，前两行的先后是反的。第三行两边都在最后。 一开始怀疑同步把小数秒吃了，或者两个库的字段精度不一样。把类型和原始值对完，时间就是同一个秒。顺序不同，是相等键没有次序，两边打破平局的方式不一样。 问题现象 下面用一张订单表来说明。PolarDB 是 MyS\u0026hellip;","datePublished":"2026-10-22T21:20:07+08:00","dateModified":"2026-10-22T21:20:48+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/updatedtime-yi-yang-pai-xu-bu-yi-yangpolardb-yu-selectdb-pai-cha-ji-lu/","name":"updated_time 一样排序不一样：PolarDB 与 SelectDB 排查记录","position":2}]}</script>
 <meta property="og:title" content="updated_time 一样排序不一样：PolarDB 与 SelectDB 排查记录">
 <meta property="og:description" content="前言 同一条 ORDER BY updated_time DESC，PolarDB 和 SelectDB 打出来的时间一模一样，前两行的先后是反的。第三行两边都在最后。 一开始怀疑同步把小数秒吃了，或者两个库的字段精度不一样。把类型和原始值对完，时间就是同一个秒。顺序不同，是相等键没有次序，两边打破平局的方式不一样。 问题现象 下面用一张订单表来说明。PolarDB 是 MyS&amp;hellip;">
 <meta property="og:url" content="https://imyzt.top/post/updatedtime-yi-yang-pai-xu-bu-yi-yangpolardb-yu-selectdb-pai-cha-ji-lu/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/updatedtime-yi-yang-pai-xu-bu-yi-yangpolardb-yu-selectdb-pai-cha-ji-lu/">
 <meta name="twitter:title" content="updated_time 一样排序不一样：PolarDB 与 SelectDB 排查记录">
 <meta name="twitter:description" content="前言 同一条 ORDER BY updated_time DESC，PolarDB 和 SelectDB 打出来的时间一模一样，前两行的先后是反的。第三行两边都在最后。 一开始怀疑同步把小数秒吃了，或者两个库的字段精度不一样。把类型和原始值对完，时间就是同一个秒。顺序不同，是相等键没有次序，两边打破平局的方式不一样。 问题现象 下面用一张订单表来说明。PolarDB 是 MyS&amp;hellip;">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -223,10 +223,10 @@
   
 
   <div class="article-content">
-    <h1 id="heading">前言</h1>
+    <h1 id="前言">前言</h1>
 <p>同一条 <code>ORDER BY updated_time DESC</code>，PolarDB 和 SelectDB 打出来的时间一模一样，前两行的先后是反的。第三行两边都在最后。</p>
 <p>一开始怀疑同步把小数秒吃了，或者两个库的字段精度不一样。把类型和原始值对完，时间就是同一个秒。顺序不同，是相等键没有次序，两边打破平局的方式不一样。</p>
-<h1 id="heading-1">问题现象</h1>
+<h1 id="问题现象">问题现象</h1>
 <p>下面用一张订单表来说明。PolarDB 是 MySQL 8.0.18，SelectDB 的引擎是 Doris。<code>select version()</code> 在 SelectDB 上返回 <code>5.7.99</code>，这是它对外的 MySQL 协议版本，不是真的跑在 5.7 上。</p>
 <pre><code class="language-sql">select id, order_no, updated_time
 from order_bill
@@ -244,7 +244,7 @@ order by updated_time desc;
 1001  SO-1001  2026-10-22 15:42:27
 </code></pre>
 <p><code>1002 &lt; 1003</code>。分歧只在 <code>15:44:31</code> 那两行。再查一次 SelectDB，顺序不变。</p>
-<h1 id="heading-2">时间是同一个值</h1>
+<h1 id="时间是同一个值">时间是同一个值</h1>
 <p><code>information_schema.COLUMNS</code> 里，两边的 <code>updated_time</code> 都是 <code>datetime</code>，<code>DATETIME_PRECISION = 0</code>。</p>
 <pre><code class="language-sql">select id,
        date_format(updated_time, '%Y-%m-%d %H:%i:%s.%f') as updated_us,
@@ -255,7 +255,7 @@ where id in (1002, 1003);
 </code></pre>
 <p><code>%f</code> 是 <code>000000</code>，<code>unix_timestamp</code> 相同，<code>hex(updated_time)</code> 也相同，就是秒级字符串 <code>2026-10-22 15:44:31</code>。秒以下没有被客户端藏起来的小数。SelectDB 上同样。</p>
 <p>这两行的创建时间、更新时间、审核时间都是 <code>15:44:31</code>。另一个业务时间差了 2 秒，写进秒级字段之后收成了同一个值。SQL 也没有按那个字段排。</p>
-<h1 id="heading-3">换索引，顺序就翻了</h1>
+<h1 id="换索引顺序就翻了">换索引，顺序就翻了</h1>
 <p>过滤列 <code>biz_no</code> 上有二级索引 <code>idx_biz_no</code>，<code>updated_time</code> 上有二级索引 <code>idx_updated_time</code>。不加 hint 时，<code>EXPLAIN</code> 走 <code>idx_biz_no</code>，不走 <code>idx_updated_time</code>。</p>
 <pre><code class="language-sql">select id, order_no, updated_time
 from order_bill force index (idx_updated_time)
@@ -264,7 +264,7 @@ order by updated_time desc;
 </code></pre>
 <p>强制走 <code>idx_updated_time</code> 之后，PolarDB 也变成大 id 在前，和 SelectDB 一致。</p>
 <p>时间没有高低。变的是平局交给谁来打破。</p>
-<h1 id="heading-4">二级索引的叶子顺序</h1>
+<h1 id="二级索引的叶子顺序">二级索引的叶子顺序</h1>
 <p>InnoDB 的二级索引叶子会带上主键。建表语句里只有一列，叶子上实际是两列。</p>
 <p><code>idx_biz_no</code> 的叶子顺序是 <code>(biz_no, id)</code>。按这个条件读出来是 id 升序：</p>
 <pre><code class="language-text">1001  2026-10-22 15:42:27
@@ -274,7 +274,7 @@ order by updated_time desc;
 <p>原 SQL 要按 <code>updated_time</code> 排序，这列不在 <code>idx_biz_no</code> 里，所以还会 filesort。两行 <code>updated_time</code> 完全相等，filesort 把进入排序前的相对顺序留了下来。进入排序前就是上面这个 id 升序，所以默认结果是小 id 在前。</p>
 <p>这个 id 升序是扫描顺序留下来的，不是 <code>ORDER BY</code> 的第二排序键。</p>
 <p><code>idx_updated_time</code> 的叶子顺序是 <code>(updated_time, id)</code>。同一秒里面，叶子上仍然是 id 升序。<code>ORDER BY updated_time DESC</code> 可以倒着扫这棵索引。MySQL 8.0.13 之后，<code>EXPLAIN</code> 的 <code>Extra</code> 里会看到 <code>Backward index scan</code>，并且没有 <code>Using filesort</code>。倒扫把索引里的两列一起倒过来，同一秒内大 id 在前。<code>FORCE INDEX (idx_updated_time)</code> 之后顺序翻过来，就是这个原因。</p>
-<h1 id="heading-5">怎么看到叶子里的顺序</h1>
+<h1 id="怎么看到叶子里的顺序">怎么看到叶子里的顺序</h1>
 <p>云上的 PolarDB 拿不到 <code>.ibd</code>，<code>innodb_ruby</code>、<code>innblock</code> 这种拆页工具用不上。<code>optimizer_trace</code> 也只看得到选了哪个 range，看不到这三行谁在前。</p>
 <p>服务器自己顺着索引读，就是叶子顺序。条件是 <code>EXPLAIN</code> 的 <code>Extra</code> 里没有 <code>Using filesort</code>。</p>
 <p>看 <code>idx_biz_no</code>，不要再写一个会触发 filesort 的 <code>ORDER BY</code>：</p>
@@ -300,11 +300,11 @@ handler order_bill read idx_biz_no next;
 handler order_bill close;
 </code></pre>
 <p><code>READ index = (值)</code> 落在第一条匹配记录上，后面每次 <code>NEXT</code> 都是叶子的下一条。<code>idx_updated_time</code> 把等号换成 <code>('2026-10-22 15:44:31')</code>，<code>PREV</code> 就是反方向。</p>
-<h1 id="selectdb--id-">SelectDB 为什么是大 id 在前</h1>
+<h1 id="selectdb-为什么是大-id-在前">SelectDB 为什么是大 id 在前</h1>
 <p>SelectDB 这张表 <code>id</code> 是唯一键，<code>updated_time</code> 和 <code>biz_no</code> 都不是键。没有 <code>(biz_no, id)</code> 这种扫描序可以留下来。</p>
 <p>Doris 的排序用的是 pdqsort。比较结果相等时，不保留输入顺序。谁在前，取决于进排序算子之前的 tablet 扫描顺序，以及这次划分。当前数据上，结果是大 id 在前。数据不变时再查一次还是这个顺序，因为输入序列没变。</p>
 <p>这不是 <code>ORDER BY id DESC</code>。compaction、均衡或者并行扫描顺序变了，平局可以变。</p>
-<h1 id="heading-6">总结</h1>
+<h1 id="总结">总结</h1>
 <p><code>ORDER BY updated_time DESC</code> 只比较这一列。两行相等，SQL 不规定谁先谁后。</p>
 <p>PolarDB 上现在看到的小 id 在前，是 <code>idx_biz_no</code> 的叶子顺序被 filesort 留下来的。优化器改走 <code>idx_updated_time</code> 的反向扫描，顺序就翻。<code>FORCE INDEX</code> 已经翻过一次。</p>
 <p>SelectDB 这次大 id 在前，同样只是当前扫描加不稳定排序的结果。</p>
@@ -443,6 +443,6 @@ handler order_bill close;
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

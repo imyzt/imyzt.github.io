@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>MySQL 8.0 window functions（二） | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="MySQL 8.0 window functions（二）" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="接上一篇的内容，继续讲一下窗口函数和分析函数结合的使用。 lag与lead函数是跟偏移量相关的两个分析函数，通过这两个函数可以在一次查询中取出同一字段的前N行的数据(lag)和后N行的数据(lead)作为独立的列,从而更方便地进行进行数据过滤。这种操作可以代替表的自联接，并且LAG和LEAD有更高的效率。 [htt&amp;hellip;">
 <link rel="canonical" href="https://imyzt.top/post/mysql-80-window-functionser/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"MySQL 8.0 window functions（二）","url":"https://imyzt.top/post/mysql-80-window-functionser/","description":"接上一篇的内容，继续讲一下窗口函数和分析函数结合的使用。 lag与lead函数是跟偏移量相关的两个分析函数，通过这两个函数可以在一次查询中取出同一字段的前N行的数据(lag)和后N行的数据(lead)作为独立的列,从而更方便地进行进行数据过滤。这种操作可以代替表的自联接，并且LAG和LEAD有更高的效率。 [htt\u0026hellip;","datePublished":"2020-11-30T21:48:22+08:00","dateModified":"2026-09-04T20:43:06+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"MySQL 8.0 window functions（二）","url":"https://imyzt.top/post/mysql-80-window-functionser/","description":"接上一篇的内容，继续讲一下窗口函数和分析函数结合的使用。 lag与lead函数是跟偏移量相关的两个分析函数，通过这两个函数可以在一次查询中取出同一字段的前N行的数据(lag)和后N行的数据(lead)作为独立的列,从而更方便地进行进行数据过滤。这种操作可以代替表的自联接，并且LAG和LEAD有更高的效率。 [htt\u0026hellip;","datePublished":"2020-11-30T21:48:22+08:00","dateModified":"2026-09-04T20:43:06+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/mysql-80-window-functionser/","name":"MySQL 8.0 window functions（二）","position":2}]}</script>
 <meta property="og:title" content="MySQL 8.0 window functions（二）">
 <meta property="og:description" content="接上一篇的内容，继续讲一下窗口函数和分析函数结合的使用。 lag与lead函数是跟偏移量相关的两个分析函数，通过这两个函数可以在一次查询中取出同一字段的前N行的数据(lag)和后N行的数据(lead)作为独立的列,从而更方便地进行进行数据过滤。这种操作可以代替表的自联接，并且LAG和LEAD有更高的效率。 [htt&amp;hellip;">
 <meta property="og:url" content="https://imyzt.top/post/mysql-80-window-functionser/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/mysql-80-window-functionser/">
 <meta name="twitter:title" content="MySQL 8.0 window functions（二）">
 <meta name="twitter:description" content="接上一篇的内容，继续讲一下窗口函数和分析函数结合的使用。 lag与lead函数是跟偏移量相关的两个分析函数，通过这两个函数可以在一次查询中取出同一字段的前N行的数据(lag)和后N行的数据(lead)作为独立的列,从而更方便地进行进行数据过滤。这种操作可以代替表的自联接，并且LAG和LEAD有更高的效率。 [htt&amp;hellip;">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -214,16 +214,16 @@
     <p>接<a href="http://blog.imyzt.top/article/118">上一篇</a>的内容，继续讲一下窗口函数和分析函数结合的使用。</p>
 <p>lag与lead函数是跟偏移量相关的两个分析函数，通过这两个函数可以在一次查询中取出同一字段的前N行的数据(lag)和后N行的数据(lead)作为独立的列,从而更方便地进行进行数据过滤。<strong>这种操作可以代替表的自联接，并且LAG和LEAD有更高的效率。</strong><br />
 <a href="https://my.oschina.net/u/2338224/blog/3112042">https://my.oschina.net/u/2338224/blog/3112042</a></p>
-<h1 id="lagexpression-offset-default-value">lag(expression, offset, default_value)</h1>
+<h1 id="lagexpression-offset-default_value">lag(expression, offset, default_value)</h1>
 <p><strong>取出同一字段的前N行的数据。</strong></p>
-<h2 id="heading">语法</h2>
+<h2 id="语法">语法</h2>
 <p>lag(expression, offset, default_value)</p>
 <ul>
 <li>expression: 表达式，需要处理的结果列。</li>
 <li>offset: 偏移量，必须&gt;=0，=0时返回当前行自己。&gt;0返回当前行的前几行</li>
 <li>default_value: 默认值，第一行没有值时显示。</li>
 </ul>
-<h2 id="heading-1">示例</h2>
+<h2 id="示例">示例</h2>
 <pre><code>select
 name, dept,
        salary,
@@ -238,9 +238,9 @@ from t_window_func
 <li>defaultValue展示了默认值</li>
 <li>员工2的上一个人工资=员工1的10000，员工3的上一个人工资=员工2的10000，以此类推</li>
 </ol>
-<h1 id="leadexpression-offset-default-value">lead(expression, offset, default_value)</h1>
+<h1 id="leadexpression-offset-default_value">lead(expression, offset, default_value)</h1>
 <p><strong>取出同一字段的后N行的数据</strong>，语法与lag的相同。</p>
-<h2 id="heading-2">示例</h2>
+<h2 id="示例-1">示例</h2>
 <pre><code>select
 name, dept,
        salary,
@@ -380,6 +380,6 @@ from t_window_func
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

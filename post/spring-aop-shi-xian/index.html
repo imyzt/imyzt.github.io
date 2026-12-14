@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>Spring AOP 实现 | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="Spring AOP 实现" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="常用AOP代理形式 AOP常见有静态代理和动态代理 静态代理代表为AspectJ； 动态代理有jdk动态代理， cglib动态代理。 静态代理 AspectJ是静态代理的增强， 即编译时生成代理类， 也成为编译时增强。性能较好。 不过由于需要特定的编译器进行处理。 动态代理 动态代理是每次运行的时候生成代理AOP代理类，不会修改字节码文件。代理对象创建在内存中。 &amp;hellip;">
 <link rel="canonical" href="https://imyzt.top/post/spring-aop-shi-xian/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Spring AOP 实现","url":"https://imyzt.top/post/spring-aop-shi-xian/","description":"常用AOP代理形式 AOP常见有静态代理和动态代理 静态代理代表为AspectJ； 动态代理有jdk动态代理， cglib动态代理。 静态代理 AspectJ是静态代理的增强， 即编译时生成代理类， 也成为编译时增强。性能较好。 不过由于需要特定的编译器进行处理。 动态代理 动态代理是每次运行的时候生成代理AOP代理类，不会修改字节码文件。代理对象创建在内存中。 \u0026hellip;","datePublished":"2019-01-17T10:39:02+08:00","dateModified":"2026-09-04T20:43:07+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Spring AOP 实现","url":"https://imyzt.top/post/spring-aop-shi-xian/","description":"常用AOP代理形式 AOP常见有静态代理和动态代理 静态代理代表为AspectJ； 动态代理有jdk动态代理， cglib动态代理。 静态代理 AspectJ是静态代理的增强， 即编译时生成代理类， 也成为编译时增强。性能较好。 不过由于需要特定的编译器进行处理。 动态代理 动态代理是每次运行的时候生成代理AOP代理类，不会修改字节码文件。代理对象创建在内存中。 \u0026hellip;","datePublished":"2019-01-17T10:39:02+08:00","dateModified":"2026-09-04T20:43:07+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/spring-aop-shi-xian/","name":"Spring AOP 实现","position":2}]}</script>
 <meta property="og:title" content="Spring AOP 实现">
 <meta property="og:description" content="常用AOP代理形式 AOP常见有静态代理和动态代理 静态代理代表为AspectJ； 动态代理有jdk动态代理， cglib动态代理。 静态代理 AspectJ是静态代理的增强， 即编译时生成代理类， 也成为编译时增强。性能较好。 不过由于需要特定的编译器进行处理。 动态代理 动态代理是每次运行的时候生成代理AOP代理类，不会修改字节码文件。代理对象创建在内存中。 &amp;hellip;">
 <meta property="og:url" content="https://imyzt.top/post/spring-aop-shi-xian/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/spring-aop-shi-xian/">
 <meta name="twitter:title" content="Spring AOP 实现">
 <meta name="twitter:description" content="常用AOP代理形式 AOP常见有静态代理和动态代理 静态代理代表为AspectJ； 动态代理有jdk动态代理， cglib动态代理。 静态代理 AspectJ是静态代理的增强， 即编译时生成代理类， 也成为编译时增强。性能较好。 不过由于需要特定的编译器进行处理。 动态代理 动态代理是每次运行的时候生成代理AOP代理类，不会修改字节码文件。代理对象创建在内存中。 &amp;hellip;">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -211,16 +211,16 @@
   
 
   <div class="article-content">
-    <h1 id="aop">常用AOP代理形式</h1>
+    <h1 id="常用aop代理形式">常用AOP代理形式</h1>
 <p>AOP常见有静态代理和动态代理  <br />
 静态代理代表为AspectJ；<br />
 动态代理有jdk动态代理， cglib动态代理。</p>
-<h1 id="heading">静态代理</h1>
+<h1 id="静态代理">静态代理</h1>
 <p>AspectJ是静态代理的增强， 即编译时生成代理类， 也成为编译时增强。性能较好。 不过由于需要特定的编译器进行处理。</p>
-<h1 id="heading-1">动态代理</h1>
+<h1 id="动态代理">动态代理</h1>
 <p>动态代理是每次运行的时候生成代理AOP代理类，不会修改字节码文件。代理对象创建在内存中。<br />
 由于是在运行的时候生成代理，故性能稍差一点。</p>
-<h1 id="jdk">JDK动态代理实例</h1>
+<h1 id="jdk动态代理实例">JDK动态代理实例</h1>
 <pre><code>import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
@@ -288,7 +288,7 @@ class JdkDynamicProxyInvocationHandler implements InvocationHandler {
 </code></pre>
 <p>运行结果展示<br />
 <img src="http://blog.imyzt.top/upload/2019/01/snshnohgkuidrpn93pkdtlpeji.jpg" alt="JDK动态代理" /></p>
-<h1 id="cglib-">CGLIB 动态代理</h1>
+<h1 id="cglib-动态代理">CGLIB 动态代理</h1>
 <pre><code>/**
  * @author imyzt
  * @date 2019/1/17 10:05
@@ -476,6 +476,6 @@ class CglibDynamicProxy implements MethodInterceptor {
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>Go 切片数组 | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="Go 切片数组" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="数组 数组只能存储同一种数据类型的数据 数组长度一经初始化，不能够修改 数组的声明 var 数组名称 [长度]数据类型 获取数组的长度使用内置函数len(arr) 获取数组的容量使用内置函数cap(arr) func main() { // var 数组名词 [长度]数据类型 var arr [5]int arr[0] = 1 arr[1] = 2 // 没有赋值...">
 <link rel="canonical" href="https://imyzt.top/post/go-qie-pian-shu-zu/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Go 切片数组","url":"https://imyzt.top/post/go-qie-pian-shu-zu/","description":"数组 数组只能存储同一种数据类型的数据 数组长度一经初始化，不能够修改 数组的声明 var 数组名称 [长度]数据类型 获取数组的长度使用内置函数len(arr) 获取数组的容量使用内置函数cap(arr) func main() { // var 数组名词 [长度]数据类型 var arr [5]int arr[0] = 1 arr[1] = 2 // 没有赋值...","datePublished":"2020-08-23T17:20:44+08:00","dateModified":"2026-09-04T20:43:06+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Go 切片数组","url":"https://imyzt.top/post/go-qie-pian-shu-zu/","description":"数组 数组只能存储同一种数据类型的数据 数组长度一经初始化，不能够修改 数组的声明 var 数组名称 [长度]数据类型 获取数组的长度使用内置函数len(arr) 获取数组的容量使用内置函数cap(arr) func main() { // var 数组名词 [长度]数据类型 var arr [5]int arr[0] = 1 arr[1] = 2 // 没有赋值...","datePublished":"2020-08-23T17:20:44+08:00","dateModified":"2026-09-04T20:43:06+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/go-qie-pian-shu-zu/","name":"Go 切片数组","position":2}]}</script>
 <meta property="og:title" content="Go 切片数组">
 <meta property="og:description" content="数组 数组只能存储同一种数据类型的数据 数组长度一经初始化，不能够修改 数组的声明 var 数组名称 [长度]数据类型 获取数组的长度使用内置函数len(arr) 获取数组的容量使用内置函数cap(arr) func main() { // var 数组名词 [长度]数据类型 var arr [5]int arr[0] = 1 arr[1] = 2 // 没有赋值...">
 <meta property="og:url" content="https://imyzt.top/post/go-qie-pian-shu-zu/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/go-qie-pian-shu-zu/">
 <meta name="twitter:title" content="Go 切片数组">
 <meta name="twitter:description" content="数组 数组只能存储同一种数据类型的数据 数组长度一经初始化，不能够修改 数组的声明 var 数组名称 [长度]数据类型 获取数组的长度使用内置函数len(arr) 获取数组的容量使用内置函数cap(arr) func main() { // var 数组名词 [长度]数据类型 var arr [5]int arr[0] = 1 arr[1] = 2 // 没有赋值...">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -211,10 +211,10 @@
   
 
   <div class="article-content">
-    <h1 id="heading">数组</h1>
+    <h1 id="数组">数组</h1>
 <p>数组只能存储同一种数据类型的数据<br />
 数组长度一经初始化，不能够修改</p>
-<h2 id="heading-1">数组的声明</h2>
+<h2 id="数组的声明">数组的声明</h2>
 <p>var 数组名称 [长度]数据类型</p>
 <p>获取数组的长度使用内置函数len(arr)<br />
 获取数组的容量使用内置函数cap(arr)</p>
@@ -231,7 +231,7 @@ fmt.Println(&quot;数组的长度为:&quot;, len(arr))	// 5
 fmt.Println(&quot;数组的容量为:&quot;, cap(arr))	// 3
 </code></pre>
 <p>}</p>
-<h2 id="heading-2">数组的创建</h2>
+<h2 id="数组的创建">数组的创建</h2>
 <p>数组创建有四种方式</p>
 <p>func main() {</p>
 <pre><code>// 0. 创建时制定长度, 不赋值
@@ -253,7 +253,7 @@ fmt.Println(&quot;arr2 len: &quot;, len(arr2))	// 5
 fmt.Println(&quot;arr2 cap: &quot;, cap(arr2))	// 5
 </code></pre>
 <p>}</p>
-<h2 id="heading-3">数组的遍历</h2>
+<h2 id="数组的遍历">数组的遍历</h2>
 <p>func main() {</p>
 <pre><code>arr := [...]int{1,2,3,4,5}
 
@@ -270,7 +270,7 @@ for idx, a := range arr {
 }
 </code></pre>
 <p>}</p>
-<h2 id="heading-4">二维数组</h2>
+<h2 id="二维数组">二维数组</h2>
 <p>func main() {</p>
 <pre><code>// 定义, 后赋值
 // arr1 := [2][3]int
@@ -305,12 +305,12 @@ printArr(arr)
 <p>func printArr(arr [2][3]int) {<br />
 for one, ints := range arr {<br />
 for two, i2 := range ints {<br />
-fmt.Println(fmt.Sprintf(&quot;[%v][%v]=%v&quot;, one, two, i2))<br />
+fmt.Println(fmt.Sprintf(“[%v][%v]=%v”, one, two, i2))<br />
 }<br />
 }<br />
 }</p>
-<h1 id="slice">切片Slice</h1>
-<h2 id="heading-5">切片的声明</h2>
+<h1 id="切片slice">切片Slice</h1>
+<h2 id="切片的声明">切片的声明</h2>
 <p>它与数组的唯一区别，就是[]中不指定长度</p>
 <p>var 切片名称 []数据类型<br />
 切片名称 := make([]数据类型, 初始数据, 初始容量)</p>
@@ -318,7 +318,7 @@ fmt.Println(fmt.Sprintf(&quot;[%v][%v]=%v&quot;, one, two, i2))<br />
 var slice []int<br />
 // 初始化一个长度为2, 容量为5的切片<br />
 slice := make([]int, 2, 5)</p>
-<h2 id="heading-6">切片的创建与扩容</h2>
+<h2 id="切片的创建与扩容">切片的创建与扩容</h2>
 <p>通过make函数创建切片<br />
 通过append添加元素<br />
 切片的扩容是成倍的,扩容后内存地址改变</p>
@@ -361,7 +361,7 @@ fmt.Printf(&quot;地址%p,长度%d,容量%d\n&quot;, s1, len(s1), cap(s1))
 //地址0xc00001c180,长度5,容量6
 </code></pre>
 <p>}</p>
-<h2 id="makenew-">make()与new() 的区别</h2>
+<h2 id="make与new-的区别">make()与new() 的区别</h2>
 <p>make()是Go语言中的内置函数，主要用于创建并初始化slice切片类型，或者map字典类型，或者channel通道类型数据。他与new方法的区别是。new用于各种数据类型的内存分配，在Go语言中认为他返回的是一个指针。指向的是一个某种类型的零值。make 返回的是一个有着初始值的非零值。</p>
 <p>func main() {</p>
 <pre><code>slice1 := new([]int)
@@ -508,6 +508,6 @@ fmt.Println(slice2[0])
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

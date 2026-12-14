@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>RocketMQ消息存储过程 | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="RocketMQ消息存储过程" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="讲完了消息的生产过程，接下来记录一下消息发送到Broker后如何存储和分发。 前言 首先看下RocketMQ Broker的消息存储目录结构，RocketMQ的消息存储在本地文件系统中，默认在当前用户主目录下的store目录中： abort：该文件在Bro&amp;hellip;">
 <link rel="canonical" href="https://imyzt.top/post/rocketmq-xiao-xi-cun-chu-guo-cheng/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"RocketMQ消息存储过程","url":"https://imyzt.top/post/rocketmq-xiao-xi-cun-chu-guo-cheng/","description":"讲完了消息的生产过程，接下来记录一下消息发送到Broker后如何存储和分发。 前言 首先看下RocketMQ Broker的消息存储目录结构，RocketMQ的消息存储在本地文件系统中，默认在当前用户主目录下的store目录中： abort：该文件在Bro\u0026hellip;","datePublished":"2023-11-15T22:21:17+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"RocketMQ消息存储过程","url":"https://imyzt.top/post/rocketmq-xiao-xi-cun-chu-guo-cheng/","description":"讲完了消息的生产过程，接下来记录一下消息发送到Broker后如何存储和分发。 前言 首先看下RocketMQ Broker的消息存储目录结构，RocketMQ的消息存储在本地文件系统中，默认在当前用户主目录下的store目录中： abort：该文件在Bro\u0026hellip;","datePublished":"2023-11-15T22:21:17+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/rocketmq-xiao-xi-cun-chu-guo-cheng/","name":"RocketMQ消息存储过程","position":2}]}</script>
 <meta property="og:title" content="RocketMQ消息存储过程">
 <meta property="og:description" content="讲完了消息的生产过程，接下来记录一下消息发送到Broker后如何存储和分发。 前言 首先看下RocketMQ Broker的消息存储目录结构，RocketMQ的消息存储在本地文件系统中，默认在当前用户主目录下的store目录中： abort：该文件在Bro&amp;hellip;">
 <meta property="og:url" content="https://imyzt.top/post/rocketmq-xiao-xi-cun-chu-guo-cheng/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/rocketmq-xiao-xi-cun-chu-guo-cheng/">
 <meta name="twitter:title" content="RocketMQ消息存储过程">
 <meta name="twitter:description" content="讲完了消息的生产过程，接下来记录一下消息发送到Broker后如何存储和分发。 前言 首先看下RocketMQ Broker的消息存储目录结构，RocketMQ的消息存储在本地文件系统中，默认在当前用户主目录下的store目录中： abort：该文件在Bro&amp;hellip;">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -220,7 +220,7 @@
     <blockquote>
 <p>讲完了消息的生产过程，接下来记录一下消息发送到<code>Broker</code>后如何存储和分发。</p>
 </blockquote>
-<h1 id="heading">前言</h1>
+<h1 id="前言">前言</h1>
 <p>首先看下RocketMQ Broker的消息存储目录结构，RocketMQ的消息存储在本地文件系统中，默认在当前用户主目录下的<code>store</code>目录中：<br />
 <img src="https://imyzt.github.io/post-images/1700059028911.png" alt="" /></p>
 <ul>
@@ -231,11 +231,11 @@
 <li>index：存放消息索引文件，支持根据<code>key</code>查询的依据</li>
 <li>lock：运行期间使用到的全局资源锁</li>
 </ul>
-<h1 id="heading-1">消息存储</h1>
-<h2 id="heading-2">如何保证高性能读写</h2>
+<h1 id="消息存储">消息存储</h1>
+<h2 id="如何保证高性能读写">如何保证高性能读写</h2>
 <p>传统的IO读写方式，存在多次上下文切换和多次数据的拷贝，在并发极高的MQ场景下，会严重影响读写效率。所以为了减少内核态&lt;=&gt;用户态切换，减少数据拷贝次数，引入了<strong>零拷贝</strong>技术。</p>
 <p><img src="https://imyzt.github.io/post-images/1699977065073.png" alt="" /></p>
-<h2 id="heading-3">零拷贝</h2>
+<h2 id="零拷贝">零拷贝</h2>
 <p>零拷贝是一种思想，指的是CPU不需要先将数据从某处内存复制到另一个特定区域，实现零拷贝的方式有以下几种方式：</p>
 <ul>
 <li>mmap()</li>
@@ -271,7 +271,7 @@ FileChannel channel = FileChannel.open(Paths.get(&quot;./test.txt&quot;),
 channel.transferTo(position, len, target);
 </code></pre>
 <h1 id="commitlogmappedfile">commitlog（mappedFile）</h1>
-<h2 id="heading-4">目录与文件</h2>
+<h2 id="目录与文件">目录与文件</h2>
 <blockquote>
 <p>真正存储消息，<strong>一个Broker只有一个<code>commitlog</code>目录，所有Topic的消息都存放于此。</strong></p>
 </blockquote>
@@ -280,7 +280,7 @@ channel.transferTo(position, len, target);
 <li>第一个文件名一定是20位0构成，第一条消息的偏移量commitlog offset为0.</li>
 <li>当第一个文件放满时，会自动生成第二个文件继续存放消息，假设第一个<code>1073741820</code>字节（1G=1073741824字节），最后只剩4字节不够存放下一条数据。则下一个文件名为<code>00000000001073741824</code></li>
 </ul>
-<h2 id="heading-5">消息单元</h2>
+<h2 id="消息单元">消息单元</h2>
 <p><img src="https://imyzt.github.io/post-images/1700059080546.png" alt="" /></p>
 <h1 id="consumequeue">consumequeue</h1>
 <p><strong>存储topic消息在commitlog的位置索引。</strong></p>
@@ -295,9 +295,9 @@ channel.transferTo(position, len, target);
 </ul>
 <p><img src="https://imyzt.github.io/post-images/1700059143933.png" alt="" /><br />
 <img src="https://imyzt.github.io/post-images/1700059149125.png" alt="" /></p>
-<h1 id="heading-6">对文件的读写</h1>
+<h1 id="对文件的读写">对文件的读写</h1>
 <p><img src="https://imyzt.github.io/post-images/1700059156240.png" alt="" /></p>
-<h2 id="heading-7">消息写入</h2>
+<h2 id="消息写入">消息写入</h2>
 <p>一条消息进入到Broker后经历了以下几个过程才最终被持久化：</p>
 <ul>
 <li>Broker根据queueId，获取到该消息对应索引条目要在consumequeue目录中的写入偏移量，即QueueOffset</li>
@@ -306,7 +306,7 @@ channel.transferTo(position, len, target);
 <li>形成消息索引条目</li>
 <li>将消息索引条目分发到相应的consumequeue</li>
 </ul>
-<h2 id="heading-8">消息拉取</h2>
+<h2 id="消息拉取">消息拉取</h2>
 <p>当Consumer来拉取消息时会经历以下几个步骤：</p>
 <ul>
 <li>Consumer获取到其要消费消息所在Queue的<code>消费偏移量offset</code>，计算出其要消费消息的<code>消费offset</code></li>
@@ -327,17 +327,17 @@ channel.transferTo(position, len, target);
 <li>解析该索引条目的<code>前8个字节</code>，即可定位到该消息在commitlog中的commitlog offset</li>
 <li>从对应commitlog offset中读取消息单元，并发送给Consumer</li>
 </ul>
-<h1 id="heading-9">刷盘机制</h1>
+<h1 id="刷盘机制">刷盘机制</h1>
 <p>RocketMQ消息写入到Commitlog文件中时并不是直接写入到文件，而是先写到PageCache中，也就是前面IO图中的内核缓冲区，所以RocketMQ也和MySQL等类似的log刷盘机制</p>
-<h2 id="heading-10">异步刷盘</h2>
+<h2 id="异步刷盘">异步刷盘</h2>
 <p>写入到PageCache后直接返回生产者消息存储成功，另外的后台线程在将消息刷到磁盘。其提供了2套刷盘机制：</p>
 <ul>
 <li>固定时间，默认每隔0.5s会刷一次【默认方式】</li>
 <li>每存一次会通知刷盘，但不会等待结果，同时如果0.5s没有收到通知，也会主动刷盘。</li>
 </ul>
-<h2 id="heading-11">同步刷盘</h2>
+<h2 id="同步刷盘">同步刷盘</h2>
 <p>同步刷盘机制很好理解，即每次一定等写入成功磁盘才会返回生产者写入成功，此方式可靠性更高，但会一定程度上影响系统吞吐量。</p>
-<h1 id="heading-12">后记</h1>
+<h1 id="后记">后记</h1>
 <p>本文参考：<br />
 <a href="https://juejin.cn/post/7186880907582636069">https://juejin.cn/post/7186880907582636069</a></p>
 
@@ -472,6 +472,6 @@ channel.transferTo(position, len, target);
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

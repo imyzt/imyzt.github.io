@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>Spring Boot Cors | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="Spring Boot Cors" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="问题的起因 今天公司的一个小项目需要跑到Android上面，本身是通过token鉴权的，所以移植比较简单。但是在处理 跨域 问题的时候着实给踩了个大坑。 网上说的重写 addCorsMapping等方法在一般处理上没有大问题. 但是在统一异常拦截器上面有很大的问题. spring提供的跨域, 只是在响应是Controller时生效, 而统一异常拦截器`ControllerAd&amp;hellip;">
 <link rel="canonical" href="https://imyzt.top/post/spring-boot-cors/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Spring Boot Cors","url":"https://imyzt.top/post/spring-boot-cors/","description":"问题的起因 今天公司的一个小项目需要跑到Android上面，本身是通过token鉴权的，所以移植比较简单。但是在处理 跨域 问题的时候着实给踩了个大坑。 网上说的重写 addCorsMapping等方法在一般处理上没有大问题. 但是在统一异常拦截器上面有很大的问题. spring提供的跨域, 只是在响应是Controller时生效, 而统一异常拦截器`ControllerAd\u0026hellip;","datePublished":"2019-04-16T20:07:41+08:00","dateModified":"2026-09-04T20:43:06+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Spring Boot Cors","url":"https://imyzt.top/post/spring-boot-cors/","description":"问题的起因 今天公司的一个小项目需要跑到Android上面，本身是通过token鉴权的，所以移植比较简单。但是在处理 跨域 问题的时候着实给踩了个大坑。 网上说的重写 addCorsMapping等方法在一般处理上没有大问题. 但是在统一异常拦截器上面有很大的问题. spring提供的跨域, 只是在响应是Controller时生效, 而统一异常拦截器`ControllerAd\u0026hellip;","datePublished":"2019-04-16T20:07:41+08:00","dateModified":"2026-09-04T20:43:06+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/spring-boot-cors/","name":"Spring Boot Cors","position":2}]}</script>
 <meta property="og:title" content="Spring Boot Cors">
 <meta property="og:description" content="问题的起因 今天公司的一个小项目需要跑到Android上面，本身是通过token鉴权的，所以移植比较简单。但是在处理 跨域 问题的时候着实给踩了个大坑。 网上说的重写 addCorsMapping等方法在一般处理上没有大问题. 但是在统一异常拦截器上面有很大的问题. spring提供的跨域, 只是在响应是Controller时生效, 而统一异常拦截器`ControllerAd&amp;hellip;">
 <meta property="og:url" content="https://imyzt.top/post/spring-boot-cors/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/spring-boot-cors/">
 <meta name="twitter:title" content="Spring Boot Cors">
 <meta name="twitter:description" content="问题的起因 今天公司的一个小项目需要跑到Android上面，本身是通过token鉴权的，所以移植比较简单。但是在处理 跨域 问题的时候着实给踩了个大坑。 网上说的重写 addCorsMapping等方法在一般处理上没有大问题. 但是在统一异常拦截器上面有很大的问题. spring提供的跨域, 只是在响应是Controller时生效, 而统一异常拦截器`ControllerAd&amp;hellip;">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -211,7 +211,7 @@
   
 
   <div class="article-content">
-    <h1 id="heading">问题的起因</h1>
+    <h1 id="问题的起因">问题的起因</h1>
 <p>今天公司的一个小项目需要跑到Android上面，本身是通过token鉴权的，所以移植比较简单。但是在处理 跨域 问题的时候着实给踩了个大坑。<br />
 网上说的重写 <code>addCorsMapping</code>等方法在一般处理上没有大问题. 但是在统一异常拦截器上面有很大的问题.<br />
 spring提供的跨域, 只是在响应是<code>Controller</code>时生效, 而统一异常拦截器<code>ControllerAdvice</code>是通过AOP处理的. 并且我们在很多时候需要通过自己的拦截器, 过滤器处理内容. 所以spring提供的跨域封装, 并不能很好的解决问题. 最后通过自己编写Filter解决了这个问题. 在此做一个小记录, 以后遇到需要跨域的问题时,直接使用此方法, 比使用spring封装的内容要好很多.</p>
@@ -221,7 +221,7 @@ spring提供的跨域, 只是在响应是<code>Controller</code>时生效, 而�
 <pre><code>@CrossOrigin
 response.setHeader(&quot;Access-Control-Allow-Origin&quot;, &quot;*&quot;);
 </code></pre>
-<h1 id="heading-1">代码</h1>
+<h1 id="代码">代码</h1>
 <pre><code>@WebFilter
 public class CorsFilter extends OncePerRequestFilter {
     private static final String ORIGIN = &quot;Origin&quot;;
@@ -406,6 +406,6 @@ public class PutFilter extends HttpPutFormContentFilter {
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

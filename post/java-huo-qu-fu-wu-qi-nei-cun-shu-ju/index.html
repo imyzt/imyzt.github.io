@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>java获取服务器内存数据 | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="java获取服务器内存数据" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="导包 &amp;lt;dependency&amp;gt; &amp;lt;groupId&amp;gt;org.fusesource&amp;lt;/groupId&amp;gt; &amp;lt;artifactId&amp;gt;sigar&amp;lt;/artifactId&amp;gt; &amp;lt;version&amp;gt;1.6.4&amp;lt;/version&amp;gt; &amp;lt;/dependency&amp;gt; 使用 伪代码 Sigar sigar = new Sigar(); Mem mem = sigar.getMem(...">
 <link rel="canonical" href="https://imyzt.top/post/java-huo-qu-fu-wu-qi-nei-cun-shu-ju/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"java获取服务器内存数据","url":"https://imyzt.top/post/java-huo-qu-fu-wu-qi-nei-cun-shu-ju/","description":"导包 \u0026lt;dependency\u0026gt; \u0026lt;groupId\u0026gt;org.fusesource\u0026lt;/groupId\u0026gt; \u0026lt;artifactId\u0026gt;sigar\u0026lt;/artifactId\u0026gt; \u0026lt;version\u0026gt;1.6.4\u0026lt;/version\u0026gt; \u0026lt;/dependency\u0026gt; 使用 伪代码 Sigar sigar = new Sigar(); Mem mem = sigar.getMem(...","datePublished":"2019-03-05T16:45:02+08:00","dateModified":"2026-09-04T20:43:07+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"java获取服务器内存数据","url":"https://imyzt.top/post/java-huo-qu-fu-wu-qi-nei-cun-shu-ju/","description":"导包 \u0026lt;dependency\u0026gt; \u0026lt;groupId\u0026gt;org.fusesource\u0026lt;/groupId\u0026gt; \u0026lt;artifactId\u0026gt;sigar\u0026lt;/artifactId\u0026gt; \u0026lt;version\u0026gt;1.6.4\u0026lt;/version\u0026gt; \u0026lt;/dependency\u0026gt; 使用 伪代码 Sigar sigar = new Sigar(); Mem mem = sigar.getMem(...","datePublished":"2019-03-05T16:45:02+08:00","dateModified":"2026-09-04T20:43:07+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/java-huo-qu-fu-wu-qi-nei-cun-shu-ju/","name":"java获取服务器内存数据","position":2}]}</script>
 <meta property="og:title" content="java获取服务器内存数据">
 <meta property="og:description" content="导包 &amp;lt;dependency&amp;gt; &amp;lt;groupId&amp;gt;org.fusesource&amp;lt;/groupId&amp;gt; &amp;lt;artifactId&amp;gt;sigar&amp;lt;/artifactId&amp;gt; &amp;lt;version&amp;gt;1.6.4&amp;lt;/version&amp;gt; &amp;lt;/dependency&amp;gt; 使用 伪代码 Sigar sigar = new Sigar(); Mem mem = sigar.getMem(...">
 <meta property="og:url" content="https://imyzt.top/post/java-huo-qu-fu-wu-qi-nei-cun-shu-ju/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/java-huo-qu-fu-wu-qi-nei-cun-shu-ju/">
 <meta name="twitter:title" content="java获取服务器内存数据">
 <meta name="twitter:description" content="导包 &amp;lt;dependency&amp;gt; &amp;lt;groupId&amp;gt;org.fusesource&amp;lt;/groupId&amp;gt; &amp;lt;artifactId&amp;gt;sigar&amp;lt;/artifactId&amp;gt; &amp;lt;version&amp;gt;1.6.4&amp;lt;/version&amp;gt; &amp;lt;/dependency&amp;gt; 使用 伪代码 Sigar sigar = new Sigar(); Mem mem = sigar.getMem(...">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -211,14 +211,14 @@
   
 
   <div class="article-content">
-    <h1 id="heading">导包</h1>
+    <h1 id="导包">导包</h1>
 <pre><code>&lt;dependency&gt;
 	&lt;groupId&gt;org.fusesource&lt;/groupId&gt;
 	&lt;artifactId&gt;sigar&lt;/artifactId&gt;
 	&lt;version&gt;1.6.4&lt;/version&gt;
 &lt;/dependency&gt;
 </code></pre>
-<h1 id="heading-1">使用</h1>
+<h1 id="使用">使用</h1>
 <blockquote>
 <p>伪代码</p>
 </blockquote>
@@ -362,6 +362,6 @@ Long freeMemory = mem.getFree() / 1024L;
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>Redis LUA RateLimiter | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="Redis LUA RateLimiter" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="参考文章：基于Redis的限流系统的设计 本文作为总结和回顾 限流脚本 首先需要引入的是redis的LUA脚本. --- 判断source_str 中是否contains pattern_str --- @param source_str --- @param patter...">
 <link rel="canonical" href="https://imyzt.top/post/redis-lua-ratelimiter/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Redis LUA RateLimiter","url":"https://imyzt.top/post/redis-lua-ratelimiter/","description":"参考文章：基于Redis的限流系统的设计 本文作为总结和回顾 限流脚本 首先需要引入的是redis的LUA脚本. --- 判断source_str 中是否contains pattern_str --- @param source_str --- @param patter...","datePublished":"2021-01-13T15:29:12+08:00","dateModified":"2026-09-04T20:43:06+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Redis LUA RateLimiter","url":"https://imyzt.top/post/redis-lua-ratelimiter/","description":"参考文章：基于Redis的限流系统的设计 本文作为总结和回顾 限流脚本 首先需要引入的是redis的LUA脚本. --- 判断source_str 中是否contains pattern_str --- @param source_str --- @param patter...","datePublished":"2021-01-13T15:29:12+08:00","dateModified":"2026-09-04T20:43:06+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/redis-lua-ratelimiter/","name":"Redis LUA RateLimiter","position":2}]}</script>
 <meta property="og:title" content="Redis LUA RateLimiter">
 <meta property="og:description" content="参考文章：基于Redis的限流系统的设计 本文作为总结和回顾 限流脚本 首先需要引入的是redis的LUA脚本. --- 判断source_str 中是否contains pattern_str --- @param source_str --- @param patter...">
 <meta property="og:url" content="https://imyzt.top/post/redis-lua-ratelimiter/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/redis-lua-ratelimiter/">
 <meta name="twitter:title" content="Redis LUA RateLimiter">
 <meta name="twitter:description" content="参考文章：基于Redis的限流系统的设计 本文作为总结和回顾 限流脚本 首先需要引入的是redis的LUA脚本. --- 判断source_str 中是否contains pattern_str --- @param source_str --- @param patter...">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -213,7 +213,7 @@
   <div class="article-content">
     <p>参考文章：<a href="https://mp.weixin.qq.com/s/ewjGZCgc_TUhiZIINCLfbg">基于Redis的限流系统的设计</a><br />
 本文作为总结和回顾</p>
-<h1 id="heading">限流脚本</h1>
+<h1 id="限流脚本">限流脚本</h1>
 <p>首先需要引入的是redis的LUA脚本.</p>
 <pre><code>
 --- 判断source_str 中是否contains pattern_str
@@ -346,7 +346,7 @@ end
 
 
 </code></pre>
-<h2 id="heading-1">概览</h2>
+<h2 id="概览">概览</h2>
 <ol>
 <li>LUA的下标是从1开始的</li>
 <li>LUA的KEYS是调用方逗号分割前一部分，ARGV是后一部分。</li>
@@ -441,8 +441,8 @@ local function acquire(key, permits, curr_mill_second, context)
 end
 
 </code></pre>
-<h1 id="java">Java客户端编写</h1>
-<h2 id="heading-2">载入脚本</h2>
+<h1 id="java客户端编写">Java客户端编写</h1>
+<h2 id="载入脚本">载入脚本</h2>
 <p>整个脚本较大，可以事先载入到redis服务器，采用SHA1串访问。<br />
 多个实例创建多份rateLimiterLua也无妨，因为是同一个脚本文件内容，创建出来的sha1串也是一致的。</p>
 <pre><code>@Bean
@@ -453,7 +453,7 @@ public DefaultRedisScript&lt;Long&gt; rateLimiterLua() {
     return redisScript;
 }
 </code></pre>
-<h2 id="java-1">编写Java访问客户端</h2>
+<h2 id="编写java访问客户端">编写Java访问客户端</h2>
 <ol>
 <li>init() - 初始化访问策略</li>
 <li>acquire() - 获取令牌</li>
@@ -657,6 +657,6 @@ public DefaultRedisScript&lt;Long&gt; rateLimiterLua() {
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

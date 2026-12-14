@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>SpringBoot2 编写自定义AutoConfig | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="SpringBoot2 编写自定义AutoConfig" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="什么是Spring AutoConfig Spring Boot auto-configuration attempts to automatically configure your Spring application based on the jar dependencies that you have added. For example, if HSQLDB is on you&amp;hellip;">
 <link rel="canonical" href="https://imyzt.top/post/springboot2-bian-xie-zi-ding-yi-autoconfig/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"SpringBoot2 编写自定义AutoConfig","url":"https://imyzt.top/post/springboot2-bian-xie-zi-ding-yi-autoconfig/","description":"什么是Spring AutoConfig Spring Boot auto-configuration attempts to automatically configure your Spring application based on the jar dependencies that you have added. For example, if HSQLDB is on you\u0026hellip;","datePublished":"2019-01-31T10:29:18+08:00","dateModified":"2026-09-04T20:43:07+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"SpringBoot2 编写自定义AutoConfig","url":"https://imyzt.top/post/springboot2-bian-xie-zi-ding-yi-autoconfig/","description":"什么是Spring AutoConfig Spring Boot auto-configuration attempts to automatically configure your Spring application based on the jar dependencies that you have added. For example, if HSQLDB is on you\u0026hellip;","datePublished":"2019-01-31T10:29:18+08:00","dateModified":"2026-09-04T20:43:07+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/springboot2-bian-xie-zi-ding-yi-autoconfig/","name":"SpringBoot2 编写自定义AutoConfig","position":2}]}</script>
 <meta property="og:title" content="SpringBoot2 编写自定义AutoConfig">
 <meta property="og:description" content="什么是Spring AutoConfig Spring Boot auto-configuration attempts to automatically configure your Spring application based on the jar dependencies that you have added. For example, if HSQLDB is on you&amp;hellip;">
 <meta property="og:url" content="https://imyzt.top/post/springboot2-bian-xie-zi-ding-yi-autoconfig/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/springboot2-bian-xie-zi-ding-yi-autoconfig/">
 <meta name="twitter:title" content="SpringBoot2 编写自定义AutoConfig">
 <meta name="twitter:description" content="什么是Spring AutoConfig Spring Boot auto-configuration attempts to automatically configure your Spring application based on the jar dependencies that you have added. For example, if HSQLDB is on you&amp;hellip;">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -211,15 +211,15 @@
   
 
   <div class="article-content">
-    <h1 id="spring-autoconfig">什么是Spring AutoConfig</h1>
+    <h1 id="什么是spring-autoconfig">什么是Spring AutoConfig</h1>
 <blockquote>
 <p>Spring Boot auto-configuration attempts to automatically configure your Spring application based on the jar dependencies that you have added. For example, if HSQLDB is on your classpath, and you have not manually configured any database connection beans, then Spring Boot auto-configures an in-memory database.<br />
 You need to opt-in to auto-configuration by adding the <code>@EnableAutoConfiguration </code> or <code>@SpringBootApplication</code> annotations to one of your <code>@Configuration</code> classes.<br />
 引用自: <a href="https://docs.spring.io/spring-boot/docs/current/reference/html/using-boot-auto-configuration.html">https://docs.spring.io/spring-boot/docs/current/reference/html/using-boot-auto-configuration.html</a></p>
 </blockquote>
-<h1 id="springboot2-autoconfig">怎样编写SpringBoot2 AutoConfig</h1>
+<h1 id="怎样编写springboot2-autoconfig">怎样编写SpringBoot2 AutoConfig</h1>
 <p>使用自动配置<code>HttpClient</code>作为例子.</p>
-<h2 id="heading">编写一个属性配置类</h2>
+<h2 id="编写一个属性配置类">编写一个属性配置类</h2>
 <pre><code>@ConfigurationProperties(prefix = &quot;spring.httpclient&quot;)
 @Data
 public class HttpClientProperties {
@@ -232,7 +232,7 @@ public class HttpClientProperties {
 </code></pre>
 <p><code>@ConfigurationProperties</code> 的 <code>prefix</code> 提示Spring在启动时将配置文件中 <code>spring.httpclient</code> 的与本类属性相对应的属性自动加载进来.<br />
 <code>@Data</code> 是lombok的注解.</p>
-<h2 id="heading-1">编写自动配置核心类</h2>
+<h2 id="编写自动配置核心类">编写自动配置核心类</h2>
 <pre><code>@Configuration
 @ConditionalOnClass({HttpClient.class})
 @EnableConfigurationProperties(HttpClientProperties.class)
@@ -275,11 +275,11 @@ public class HttpClientAutoConfiguration {
 <li>@EnableConfigurationProperties(HttpClientProperties.class)：本类加载时注入 <code>HttpClientProperties</code> 属性配置的bean</li>
 <li>httpClient()的@ConditionalOnMissingBean(HttpClient.class)：只有当没有创建HttpClient bean的时候，才会执行 httpClient()方法创建一个HttpClient bean</li>
 </ul>
-<h1 id="spring">使Spring感知自动配置类.</h1>
+<h1 id="使spring感知自动配置类">使Spring感知自动配置类.</h1>
 <blockquote>
 <p>在 <code>spring-boot-autoconfigure</code> 的 <code>META-INF/spring.factories</code> 中, 编写了非常多的开源软件的自动配置类. 而如果我们自己编写自动配置类. 有以下几种方式：</p>
 </blockquote>
-<h2 id="heading-2">方式一</h2>
+<h2 id="方式一">方式一</h2>
 <p>autoconfig在本项目的 <code>@SpringBootApplication</code> 目录下，不需要其他配置, 可以直接通过 <code>@AutoWired</code> 注入 <code>HttpClient</code>，如：<br />
 ···<br />
 @RunWith(SpringRunner.class)<br />
@@ -296,7 +296,7 @@ public void contextLoads() throws IOException {
 </code></pre>
 <p>}<br />
 ···</p>
-<h2 id="heading-3">方式二</h2>
+<h2 id="方式二">方式二</h2>
 <p>autoconfig不在本项目的 <code>@SpringBootApplication</code> 目录下，可以有两种方式自动配置：</p>
 <ol>
 <li>在本项目的resources下编写 <code>META-INF/spring.factories</code> 文件.</li>
@@ -314,7 +314,7 @@ public @interface EnableHttpClient {
 }
 </code></pre>
 <p>在启动类上加上注解, 即可开启HttpClient配置.</p>
-<h1 id="heading-4">总结</h1>
+<h1 id="总结">总结</h1>
 <p>教程是在学习慕课网上的 <a href="https://coding.imooc.com/class/174.html">Java从单体到微服务打造房产销售平台</a> 时学习到的, 在此博客做一个总结, 以便后面复习.</p>
 <p>上述代码在我的 <a href="https://github.com/imyzt/houses">Github</a> 上可以找到.</p>
 
@@ -449,6 +449,6 @@ public @interface EnableHttpClient {
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

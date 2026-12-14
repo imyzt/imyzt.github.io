@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>Java 20~21 新特性 | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="Java 20~21 新特性" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="Java 20没有发布重要的新特性，本文以Java21版本为主。 Java 21 是新的LTS版本，其中发布了众多新的特性。 字符串模板（预览版） 使用官方的STR、FMT 支持通过STR、FMT来实现字符串拼接，可以自定义模板处理器组织字符串输出形式。 import java.time.LocalDate; import java.time.forma...">
 <link rel="canonical" href="https://imyzt.top/post/java-20~21-xin-te-xing/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Java 20~21 新特性","url":"https://imyzt.top/post/java-20~21-xin-te-xing/","description":"Java 20没有发布重要的新特性，本文以Java21版本为主。 Java 21 是新的LTS版本，其中发布了众多新的特性。 字符串模板（预览版） 使用官方的STR、FMT 支持通过STR、FMT来实现字符串拼接，可以自定义模板处理器组织字符串输出形式。 import java.time.LocalDate; import java.time.forma...","datePublished":"2023-12-19T23:34:39+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Java 20~21 新特性","url":"https://imyzt.top/post/java-20~21-xin-te-xing/","description":"Java 20没有发布重要的新特性，本文以Java21版本为主。 Java 21 是新的LTS版本，其中发布了众多新的特性。 字符串模板（预览版） 使用官方的STR、FMT 支持通过STR、FMT来实现字符串拼接，可以自定义模板处理器组织字符串输出形式。 import java.time.LocalDate; import java.time.forma...","datePublished":"2023-12-19T23:34:39+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/java-20~21-xin-te-xing/","name":"Java 20~21 新特性","position":2}]}</script>
 <meta property="og:title" content="Java 20~21 新特性">
 <meta property="og:description" content="Java 20没有发布重要的新特性，本文以Java21版本为主。 Java 21 是新的LTS版本，其中发布了众多新的特性。 字符串模板（预览版） 使用官方的STR、FMT 支持通过STR、FMT来实现字符串拼接，可以自定义模板处理器组织字符串输出形式。 import java.time.LocalDate; import java.time.forma...">
 <meta property="og:url" content="https://imyzt.top/post/java-20~21-xin-te-xing/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/java-20~21-xin-te-xing/">
 <meta name="twitter:title" content="Java 20~21 新特性">
 <meta name="twitter:description" content="Java 20没有发布重要的新特性，本文以Java21版本为主。 Java 21 是新的LTS版本，其中发布了众多新的特性。 字符串模板（预览版） 使用官方的STR、FMT 支持通过STR、FMT来实现字符串拼接，可以自定义模板处理器组织字符串输出形式。 import java.time.LocalDate; import java.time.forma...">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -221,8 +221,8 @@
 <p>Java 20没有发布重要的新特性，本文以Java21版本为主。<br />
 Java 21 是新的LTS版本，其中发布了众多新的特性。</p>
 </blockquote>
-<h1 id="heading">字符串模板（预览版）</h1>
-<h2 id="strfmt">使用官方的STR、FMT</h2>
+<h1 id="字符串模板预览版">字符串模板（预览版）</h1>
+<h2 id="使用官方的strfmt">使用官方的STR、FMT</h2>
 <p>支持通过<code>STR</code>、<code>FMT</code>来实现字符串拼接，可以自定义模板处理器组织字符串输出形式。</p>
 <pre><code class="language-java">import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -265,7 +265,7 @@ public class TemplateString {
     }
 }
 </code></pre>
-<h2 id="stringtemplate">自定义StringTemplate</h2>
+<h2 id="自定义stringtemplate">自定义StringTemplate</h2>
 <pre><code class="language-java">
 import java.util.Iterator;
 
@@ -333,7 +333,7 @@ record Window(Point p, int z) {}
 </code></pre>
 <h1 id="scopedvalue">ScopedValue</h1>
 <p><code>ScopedValue</code>是一个隐藏的方法参数，只有方法可以访问<code>ScopedValue</code>，它可以让两个方法传递参数时<strong>无需声明形参</strong>（对于Web项目中传递用户信息是非常场景的操作）</p>
-<h2 id="threadlocal">ThreadLocal的问题</h2>
+<h2 id="threadlocal的问题">ThreadLocal的问题</h2>
 <p>通常对于上述场景，都会采用<code>ThreadLocal</code>来解决，但是由于<code>ThreadLocal</code>在设计上的瑕疵，导致一直有以下问题：</p>
 <ol>
 <li>内存泄露，在使用完<code>ThreadLocal</code>之后，若没有调用<code>remove</code>方法，会出现内存泄漏。</li>
@@ -342,7 +342,7 @@ record Window(Point p, int z) {}
 </ol>
 <p>随着虚拟线程的到来，内存泄漏问题不用担心了，因为虚拟线程会很快的终止，此时会自动删除<code>ThreadLocal</code>中的数据，这样就不用调用<code>remove</code>方法了。<br />
 但是虚拟线程的数量是非常多的，假如有上百万个虚拟线程都要拷贝一份<code>ThreadLocal</code>中的变量（问题2），<span style="color: red">内存将会被严重的浪费掉</span>。</p>
-<h2 id="heading-1">示例</h2>
+<h2 id="示例">示例</h2>
 <p>示例代码中通过模拟一个“送礼物”的场景，来演示<code>ScopedValue</code>。</p>
 <ol>
 <li>在 <code>giveGift</code> 方法中，将礼物送出，是500元</li>
@@ -384,7 +384,7 @@ public class ScopedValueTest {
 }
 
 </code></pre>
-<h1 id="switch-when">Switch 又升级了，支持when关键字了</h1>
+<h1 id="switch-又升级了支持when关键字了">Switch 又升级了，支持when关键字了</h1>
 <p>switch 可谓是升级升级再升级，我还是在用 if/else 啊。<br />
 从12开始，一路升级。</p>
 <ol>
@@ -429,13 +429,13 @@ public class SwitchFuture {
 }
 
 </code></pre>
-<h1 id="mainmain">简化了main方法（注意看上一个章节的main方法）</h1>
+<h1 id="简化了main方法注意看上一个章节的main方法">简化了main方法（注意看上一个章节的main方法）</h1>
 <ul>
 <li>Class声明和强制的public访问修饰符是必须的。当用在外部组件定义良好的接口封装代码单元时，它们很有用。但在这个小例子中，它们毫无意义。</li>
 <li>String[]参数主要用于将代码与外部组件（在本例中为操作系统的shell，接收命令传入的参数）连接。它在这里很神秘且无用，尤其是它从未被使用过。</li>
 <li>static修饰符是Java类和对象模型的一部分。对于新手来说，这不仅是神秘的，而且是有害的：要添加更多可以调用和使用的方法或字段，学​​生必须要么将它们全部声明（传播一种既不常见也不是好习惯的用法），或者就要面对是否有static修饰的区别问题，并学习如何实例化对象。</li>
 </ul>
-<h1 id="go">未命名模式和变量（Go：和我有点像）</h1>
+<h1 id="未命名模式和变量go和我有点像">未命名模式和变量（Go：和我有点像）</h1>
 <pre><code class="language-java">/**
  * @author imyzt
  * @date 2023/12/21
@@ -459,7 +459,7 @@ public class UnnamedVariable {
     }
 }
 </code></pre>
-<h1 id="heading-2">有序集合</h1>
+<h1 id="有序集合">有序集合</h1>
 <h2 id="sequenced-collections">Sequenced Collections</h2>
 <p>Sequenced Collections引入了三个新接口：</p>
 <ul>
@@ -468,14 +468,14 @@ public class UnnamedVariable {
 <li>SequencedSet<br />
 接口都附带了一些新方法，可以提高操作集合的效率。比如：<code>java.util.SequencedCollection#reversed</code>等等。</li>
 </ul>
-<h2 id="hutool">集合补充了获取收尾元素的方法（hutool：当我不存在？）</h2>
+<h2 id="集合补充了获取收尾元素的方法hutool当我不存在">集合补充了获取收尾元素的方法（hutool：当我不存在？）</h2>
 <pre><code class="language-java">List&lt;String&gt; list = new ArrayList&lt;&gt;();
 list.add(&quot;first&quot;);
 list.add(&quot;last&quot;);
 System.out.println(STR.&quot;first -&gt; \{list.getFirst()}&quot;);
 System.out.println(STR.&quot;last -&gt; \{list.getLast()}&quot;);
 </code></pre>
-<h1 id="heading-3">加了一些工具类</h1>
+<h1 id="加了一些工具类">加了一些工具类</h1>
 <ol>
 <li>StringBuilder中的repeat方法</li>
 <li>补充<code>java.lang.Character#isEmoji</code></li>
@@ -631,6 +631,6 @@ public class SomethingExample {
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

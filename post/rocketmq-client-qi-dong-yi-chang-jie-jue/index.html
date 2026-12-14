@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>RocketMQ Client 启动异常解决 | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="RocketMQ Client 启动异常解决" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="现象 rocketmq-common-4.9.3 版本作为客户端消费数据时，从MessageExt.getMsgId()获取消息ID时，会存在一个潜在的依赖冲突问题，最终导致方法执行失败，如下图： 从现象来看，`Could not initialize class &amp;hellip;">
 <link rel="canonical" href="https://imyzt.top/post/rocketmq-client-qi-dong-yi-chang-jie-jue/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"RocketMQ Client 启动异常解决","url":"https://imyzt.top/post/rocketmq-client-qi-dong-yi-chang-jie-jue/","description":"现象 rocketmq-common-4.9.3 版本作为客户端消费数据时，从MessageExt.getMsgId()获取消息ID时，会存在一个潜在的依赖冲突问题，最终导致方法执行失败，如下图： 从现象来看，`Could not initialize class \u0026hellip;","datePublished":"2023-11-28T20:39:57+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"RocketMQ Client 启动异常解决","url":"https://imyzt.top/post/rocketmq-client-qi-dong-yi-chang-jie-jue/","description":"现象 rocketmq-common-4.9.3 版本作为客户端消费数据时，从MessageExt.getMsgId()获取消息ID时，会存在一个潜在的依赖冲突问题，最终导致方法执行失败，如下图： 从现象来看，`Could not initialize class \u0026hellip;","datePublished":"2023-11-28T20:39:57+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/rocketmq-client-qi-dong-yi-chang-jie-jue/","name":"RocketMQ Client 启动异常解决","position":2}]}</script>
 <meta property="og:title" content="RocketMQ Client 启动异常解决">
 <meta property="og:description" content="现象 rocketmq-common-4.9.3 版本作为客户端消费数据时，从MessageExt.getMsgId()获取消息ID时，会存在一个潜在的依赖冲突问题，最终导致方法执行失败，如下图： 从现象来看，`Could not initialize class &amp;hellip;">
 <meta property="og:url" content="https://imyzt.top/post/rocketmq-client-qi-dong-yi-chang-jie-jue/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/rocketmq-client-qi-dong-yi-chang-jie-jue/">
 <meta name="twitter:title" content="RocketMQ Client 启动异常解决">
 <meta name="twitter:description" content="现象 rocketmq-common-4.9.3 版本作为客户端消费数据时，从MessageExt.getMsgId()获取消息ID时，会存在一个潜在的依赖冲突问题，最终导致方法执行失败，如下图： 从现象来看，`Could not initialize class &amp;hellip;">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -219,7 +219,7 @@
   
 
   <div class="article-content">
-    <h2 id="heading">现象</h2>
+    <h2 id="现象">现象</h2>
 <p><code>rocketmq-common-4.9.3</code> 版本作为客户端消费数据时，从<code>MessageExt.getMsgId()</code>获取消息ID时，会存在一个潜在的依赖冲突问题，最终导致方法执行失败，如下图：<br />
 <img src="https://imyzt.github.io/post-images/1701179903562.png" alt="" /></p>
 <p>从现象来看，<code>Could not initialize class org.apache.rocketmq.common.message.MessageClientIDSetter</code> 表示 <code>MessageClientIDSetter</code>类为正确被加载，通过搜索类似的资料找到了以下文章：</p>
@@ -246,7 +246,7 @@
         COUNTER = new AtomicInteger(0);
     }
 </code></pre>
-<h2 id="heading-1">分析</h2>
+<h2 id="分析">分析</h2>
 <p>从上面的博客中已经可以得到结论是依赖冲突造成的，但问题是部分服务会出现，大多数服务不会出现，<strong>通过往深层次分析得出结论</strong>：<br />
 <code>rocketmq-acl</code> <code>rocketmq-client</code> 均依赖于 <code>commons-validator-1.7</code> 版本，而项目中如果有类似于 <code>aliyun-log-appender</code> 老版本的依赖，会传递依赖于旧版本的 <code> commons-validator</code> ，如下图所示：<br />
 <img src="https://imyzt.github.io/post-images/1701179052568.png" alt="" /></p>
@@ -385,6 +385,6 @@
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

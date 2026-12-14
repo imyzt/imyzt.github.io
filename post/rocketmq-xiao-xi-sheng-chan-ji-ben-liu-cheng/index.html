@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>RocketMQ消息生产基本流程 | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="RocketMQ消息生产基本流程" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="RocketMQ 相较于 RabbitMQ、Kafka 能够集成两者的不少优点（原生的延迟消息、支持事务消息、能够支撑较大流量），加之Java技术架构，所以已作为目前队列选型调研时的第一选择，本文主要以图解形式讲明白RocketMQ一条消息的基本流程。 核心概念 NameServer：注册中心，用于保存Topic的路由信息、管理Broker的存活状态；NameServer一般是多节点部&amp;hellip;">
 <link rel="canonical" href="https://imyzt.top/post/rocketmq-xiao-xi-sheng-chan-ji-ben-liu-cheng/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"RocketMQ消息生产基本流程","url":"https://imyzt.top/post/rocketmq-xiao-xi-sheng-chan-ji-ben-liu-cheng/","description":"RocketMQ 相较于 RabbitMQ、Kafka 能够集成两者的不少优点（原生的延迟消息、支持事务消息、能够支撑较大流量），加之Java技术架构，所以已作为目前队列选型调研时的第一选择，本文主要以图解形式讲明白RocketMQ一条消息的基本流程。 核心概念 NameServer：注册中心，用于保存Topic的路由信息、管理Broker的存活状态；NameServer一般是多节点部\u0026hellip;","datePublished":"2023-11-12T16:19:24+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"RocketMQ消息生产基本流程","url":"https://imyzt.top/post/rocketmq-xiao-xi-sheng-chan-ji-ben-liu-cheng/","description":"RocketMQ 相较于 RabbitMQ、Kafka 能够集成两者的不少优点（原生的延迟消息、支持事务消息、能够支撑较大流量），加之Java技术架构，所以已作为目前队列选型调研时的第一选择，本文主要以图解形式讲明白RocketMQ一条消息的基本流程。 核心概念 NameServer：注册中心，用于保存Topic的路由信息、管理Broker的存活状态；NameServer一般是多节点部\u0026hellip;","datePublished":"2023-11-12T16:19:24+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/rocketmq-xiao-xi-sheng-chan-ji-ben-liu-cheng/","name":"RocketMQ消息生产基本流程","position":2}]}</script>
 <meta property="og:title" content="RocketMQ消息生产基本流程">
 <meta property="og:description" content="RocketMQ 相较于 RabbitMQ、Kafka 能够集成两者的不少优点（原生的延迟消息、支持事务消息、能够支撑较大流量），加之Java技术架构，所以已作为目前队列选型调研时的第一选择，本文主要以图解形式讲明白RocketMQ一条消息的基本流程。 核心概念 NameServer：注册中心，用于保存Topic的路由信息、管理Broker的存活状态；NameServer一般是多节点部&amp;hellip;">
 <meta property="og:url" content="https://imyzt.top/post/rocketmq-xiao-xi-sheng-chan-ji-ben-liu-cheng/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/rocketmq-xiao-xi-sheng-chan-ji-ben-liu-cheng/">
 <meta name="twitter:title" content="RocketMQ消息生产基本流程">
 <meta name="twitter:description" content="RocketMQ 相较于 RabbitMQ、Kafka 能够集成两者的不少优点（原生的延迟消息、支持事务消息、能够支撑较大流量），加之Java技术架构，所以已作为目前队列选型调研时的第一选择，本文主要以图解形式讲明白RocketMQ一条消息的基本流程。 核心概念 NameServer：注册中心，用于保存Topic的路由信息、管理Broker的存活状态；NameServer一般是多节点部&amp;hellip;">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -218,7 +218,7 @@
 
   <div class="article-content">
     <p>RocketMQ 相较于 RabbitMQ、Kafka 能够集成两者的不少优点（原生的延迟消息、支持事务消息、能够支撑较大流量），加之Java技术架构，所以已作为目前队列选型调研时的第一选择，本文主要以图解形式讲明白RocketMQ一条消息的基本流程。</p>
-<h2 id="heading">核心概念</h2>
+<h2 id="核心概念">核心概念</h2>
 <ul>
 <li>NameServer：注册中心，用于保存Topic的路由信息、管理Broker的存活状态；NameServer一般是多节点部署的，多个NameServer之间互不通信。</li>
 <li>Broker：用于存储消息，在启动时会向NameServer注册自己的地址信息，启动后每30s向NameServer心跳报告健康状态；Broker实例可以有多个，相同的BrokerName为一组Broker，每个Broker组只保存一部分信息。</li>
@@ -283,7 +283,7 @@ Broker节点集群是主从集群，Broker集群是主备集群。</p>
 <li>HA Service： 高可用服务，提供<code>Master Broker</code>和<code>Slave Broker</code>之间的数据同步功能。</li>
 <li>Index Service: 索引服务，根据特定的<code>Message Key</code>，对投递到Broker的消息进行索引服务，同时提供根据 <code>Message Key</code> 对消息进行快速查询的功能。</li>
 </ul>
-<h2 id="heading-1">消息的生产和发送</h2>
+<h2 id="消息的生产和发送">消息的生产和发送</h2>
 <p>通过上面的流程，我们知道了NameServer和Broker的交互流程，Producer启动时，只指向了NameServer，并不知道Broker的信息。那么一条消息从Producer生产后，是如何投递到哪个Broker的哪个Queue上面的呢？</p>
 <p><img src="https://imyzt.github.io/post-images/1699778590005.png" alt="queue select" /></p>
 <p>针对这种情况，RocketMQ采用了2种Queue选择算法：</p>
@@ -458,6 +458,6 @@ BrokerData中包含一个Map，key为brokerId，value为该broker对应的地址
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

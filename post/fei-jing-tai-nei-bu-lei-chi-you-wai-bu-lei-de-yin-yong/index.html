@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>非静态内部类持有外部类的引用 | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="非静态内部类持有外部类的引用" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="在分析内存泄漏领域的问题时，时常会提到的就是非静态内部类持有外部类的引用导致的内存泄漏，因为内部类持有了外部类的引用，导致垃圾回收器无法回收外部类对象，久而久之就会存在内存泄漏的隐患。 我们在使用非静态内部类的时候，并不是说我们不手动编码引用外部类对象属性就不存在引用关系，实际上这层关系是通过隐式引用来实现的。 静态内部类持有外部类的引用 我们写一个非静态内部类对象示例： &amp;hellip;">
 <link rel="canonical" href="https://imyzt.top/post/fei-jing-tai-nei-bu-lei-chi-you-wai-bu-lei-de-yin-yong/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"非静态内部类持有外部类的引用","url":"https://imyzt.top/post/fei-jing-tai-nei-bu-lei-chi-you-wai-bu-lei-de-yin-yong/","description":"在分析内存泄漏领域的问题时，时常会提到的就是非静态内部类持有外部类的引用导致的内存泄漏，因为内部类持有了外部类的引用，导致垃圾回收器无法回收外部类对象，久而久之就会存在内存泄漏的隐患。 我们在使用非静态内部类的时候，并不是说我们不手动编码引用外部类对象属性就不存在引用关系，实际上这层关系是通过隐式引用来实现的。 静态内部类持有外部类的引用 我们写一个非静态内部类对象示例： \u0026hellip;","datePublished":"2024-05-13T21:16:11+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"非静态内部类持有外部类的引用","url":"https://imyzt.top/post/fei-jing-tai-nei-bu-lei-chi-you-wai-bu-lei-de-yin-yong/","description":"在分析内存泄漏领域的问题时，时常会提到的就是非静态内部类持有外部类的引用导致的内存泄漏，因为内部类持有了外部类的引用，导致垃圾回收器无法回收外部类对象，久而久之就会存在内存泄漏的隐患。 我们在使用非静态内部类的时候，并不是说我们不手动编码引用外部类对象属性就不存在引用关系，实际上这层关系是通过隐式引用来实现的。 静态内部类持有外部类的引用 我们写一个非静态内部类对象示例： \u0026hellip;","datePublished":"2024-05-13T21:16:11+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/fei-jing-tai-nei-bu-lei-chi-you-wai-bu-lei-de-yin-yong/","name":"非静态内部类持有外部类的引用","position":2}]}</script>
 <meta property="og:title" content="非静态内部类持有外部类的引用">
 <meta property="og:description" content="在分析内存泄漏领域的问题时，时常会提到的就是非静态内部类持有外部类的引用导致的内存泄漏，因为内部类持有了外部类的引用，导致垃圾回收器无法回收外部类对象，久而久之就会存在内存泄漏的隐患。 我们在使用非静态内部类的时候，并不是说我们不手动编码引用外部类对象属性就不存在引用关系，实际上这层关系是通过隐式引用来实现的。 静态内部类持有外部类的引用 我们写一个非静态内部类对象示例： &amp;hellip;">
 <meta property="og:url" content="https://imyzt.top/post/fei-jing-tai-nei-bu-lei-chi-you-wai-bu-lei-de-yin-yong/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/fei-jing-tai-nei-bu-lei-chi-you-wai-bu-lei-de-yin-yong/">
 <meta name="twitter:title" content="非静态内部类持有外部类的引用">
 <meta name="twitter:description" content="在分析内存泄漏领域的问题时，时常会提到的就是非静态内部类持有外部类的引用导致的内存泄漏，因为内部类持有了外部类的引用，导致垃圾回收器无法回收外部类对象，久而久之就会存在内存泄漏的隐患。 我们在使用非静态内部类的时候，并不是说我们不手动编码引用外部类对象属性就不存在引用关系，实际上这层关系是通过隐式引用来实现的。 静态内部类持有外部类的引用 我们写一个非静态内部类对象示例： &amp;hellip;">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -213,7 +213,7 @@
   <div class="article-content">
     <p>在分析<code>内存泄漏</code>领域的问题时，时常会提到的就是<strong>非静态内部类持有外部类的引用</strong>导致的内存泄漏，因为内部类持有了外部类的引用，导致垃圾回收器无法回收外部类对象，久而久之就会存在内存泄漏的隐患。</p>
 <p>我们在使用非静态内部类的时候，并不是说我们不手动编码引用外部类对象属性就不存在引用关系，实际上这层关系是通过隐式引用来实现的。</p>
-<h1 id="heading">静态内部类持有外部类的引用</h1>
+<h1 id="静态内部类持有外部类的引用">静态内部类持有外部类的引用</h1>
 <p>我们写一个非静态内部类对象示例：</p>
 <pre><code class="language-java">/**
  * @author imyzt
@@ -234,7 +234,7 @@ public class NonStaticInnerClazz {
 </code></pre>
 <p>可以看到javac之后的代码中，第九行方法形参将外部类<code>NonStaticInnerClazz</code>传入给了内部类的<code>this.this$0</code>属性进行引用。<br />
 <img src="https://imyzt.github.io/post-images/1715606537329.png" alt="" /></p>
-<h1 id="heading-1">非静态内部类无法引用外部类的属性</h1>
+<h1 id="非静态内部类无法引用外部类的属性">非静态内部类无法引用外部类的属性</h1>
 <p>而非静态内部类则没有这种情况。</p>
 <pre><code class="language-java">/**
  * @author imyzt
@@ -255,7 +255,7 @@ public class StaticInnerClazz {
 }
 </code></pre>
 <p><img src="https://imyzt.github.io/post-images/1715606551056.png" alt="" /></p>
-<h1 id="heading-2">其他非静态内部类引用的情况</h1>
+<h1 id="其他非静态内部类引用的情况">其他非静态内部类引用的情况</h1>
 <p>而其他非静态内部类的情况也有类似的问题：<br />
 编写测试类：</p>
 <pre><code class="language-java">/**
@@ -282,7 +282,7 @@ public class NonStaticFieldClazz {
     }
 }
 </code></pre>
-<h2 id="1--static">1. 成员变量-匿名内部类的非static实例</h2>
+<h2 id="1-成员变量-匿名内部类的非static实例">1. 成员变量-匿名内部类的非static实例</h2>
 <pre><code class="language-java">class NonStaticFieldClazz$1 extends NonStaticFieldClazz.Inner3 {
     private Integer field_111;
     NonStaticFieldClazz$1(NonStaticFieldClazz var1) {
@@ -291,7 +291,7 @@ public class NonStaticFieldClazz {
     }
 }
 </code></pre>
-<h2 id="2--static">2. 局部变量-匿名内部类的非static实例</h2>
+<h2 id="2-局部变量-匿名内部类的非static实例">2. 局部变量-匿名内部类的非static实例</h2>
 <pre><code class="language-java">class NonStaticFieldClazz$2 extends NonStaticFieldClazz.Inner3 {
     private Integer field_333;
     NonStaticFieldClazz$2(NonStaticFieldClazz var1) {
@@ -300,14 +300,14 @@ public class NonStaticFieldClazz {
     }
 }
 </code></pre>
-<h2 id="3-staticstatic">3. 局部变量和成员变量的非static内部类的非static实例</h2>
+<h2 id="3-局部变量和成员变量的非static内部类的非static实例">3. 局部变量和成员变量的非static内部类的非static实例</h2>
 <pre><code class="language-java">public class NonStaticFieldClazz$Inner3 {
     public NonStaticFieldClazz$Inner3(NonStaticFieldClazz var1) {
         this.this$0 = var1;
     }
 }
 </code></pre>
-<h1 id="heading-3">参考：</h1>
+<h1 id="参考">参考：</h1>
 <ul>
 <li><a href="https://blog.csdn.net/whurs/article/details/103231427">内存泄漏-内部类持有外部类引用</a></li>
 </ul>
@@ -443,6 +443,6 @@ public class NonStaticFieldClazz {
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

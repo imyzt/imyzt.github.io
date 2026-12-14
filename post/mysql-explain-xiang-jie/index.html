@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>MySQL Explain 详解 | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="MySQL Explain 详解" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="详细讲解每一列的作用，当做字典查看。 前置知识 半连接 子查询物化 索引合并 table 无论查询语句中包含多少张表，最终都会转换为对单表的访问，所以EXPLAIN语句输出的每条记录都对应着对单表的访问方法，也即table列代表着表名。 普通单表 mysql&amp;gt; explain select * from s1; +----+------...">
 <link rel="canonical" href="https://imyzt.top/post/mysql-explain-xiang-jie/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"MySQL Explain 详解","url":"https://imyzt.top/post/mysql-explain-xiang-jie/","description":"详细讲解每一列的作用，当做字典查看。 前置知识 半连接 子查询物化 索引合并 table 无论查询语句中包含多少张表，最终都会转换为对单表的访问，所以EXPLAIN语句输出的每条记录都对应着对单表的访问方法，也即table列代表着表名。 普通单表 mysql\u0026gt; explain select * from s1; +----+------...","datePublished":"2022-02-27T15:50:25+08:00","dateModified":"2026-09-04T20:43:06+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"MySQL Explain 详解","url":"https://imyzt.top/post/mysql-explain-xiang-jie/","description":"详细讲解每一列的作用，当做字典查看。 前置知识 半连接 子查询物化 索引合并 table 无论查询语句中包含多少张表，最终都会转换为对单表的访问，所以EXPLAIN语句输出的每条记录都对应着对单表的访问方法，也即table列代表着表名。 普通单表 mysql\u0026gt; explain select * from s1; +----+------...","datePublished":"2022-02-27T15:50:25+08:00","dateModified":"2026-09-04T20:43:06+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/mysql-explain-xiang-jie/","name":"MySQL Explain 详解","position":2}]}</script>
 <meta property="og:title" content="MySQL Explain 详解">
 <meta property="og:description" content="详细讲解每一列的作用，当做字典查看。 前置知识 半连接 子查询物化 索引合并 table 无论查询语句中包含多少张表，最终都会转换为对单表的访问，所以EXPLAIN语句输出的每条记录都对应着对单表的访问方法，也即table列代表着表名。 普通单表 mysql&amp;gt; explain select * from s1; +----+------...">
 <meta property="og:url" content="https://imyzt.top/post/mysql-explain-xiang-jie/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/mysql-explain-xiang-jie/">
 <meta name="twitter:title" content="MySQL Explain 详解">
 <meta name="twitter:description" content="详细讲解每一列的作用，当做字典查看。 前置知识 半连接 子查询物化 索引合并 table 无论查询语句中包含多少张表，最终都会转换为对单表的访问，所以EXPLAIN语句输出的每条记录都对应着对单表的访问方法，也即table列代表着表名。 普通单表 mysql&amp;gt; explain select * from s1; +----+------...">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -212,13 +212,13 @@
 
   <div class="article-content">
     <p>详细讲解每一列的作用，当做字典查看。</p>
-<h1 id="heading">前置知识</h1>
-<h2 id="heading-1">半连接</h2>
-<h2 id="heading-2">子查询物化</h2>
-<h2 id="heading-3">索引合并</h2>
+<h1 id="前置知识">前置知识</h1>
+<h2 id="半连接">半连接</h2>
+<h2 id="子查询物化">子查询物化</h2>
+<h2 id="索引合并">索引合并</h2>
 <h1 id="table">table</h1>
 <p>无论查询语句中包含多少张表，最终都会转换为对单表的访问，所以EXPLAIN语句输出的每条记录都对应着对单表的访问方法，<strong>也即table列代表着表名</strong>。</p>
-<h2 id="heading-4">普通单表</h2>
+<h2 id="普通单表">普通单表</h2>
 <pre><code>mysql&gt; explain select * from s1;
 +----+-------------+-------+------------+------+---------------+------+---------+------+-------+----------+-------+
 | id | select_type | table | partitions | type | possible_keys | key  | key_len | ref  | rows  | filtered | Extra |
@@ -227,7 +227,7 @@
 +----+-------------+-------+------------+------+---------------+------+---------+------+-------+----------+-------+
 1 row in set, 1 warning (0.00 sec)
 </code></pre>
-<h2 id="heading-5">普通连接查询</h2>
+<h2 id="普通连接查询">普通连接查询</h2>
 <pre><code>mysql&gt; explain select * from s1 join s2;
 +----+-------------+-------+------------+------+---------------+------+---------+------+-------+----------+---------------------------------------+
 | id | select_type | table | partitions | type | possible_keys | key  | key_len | ref  | rows  | filtered | Extra                                 |
@@ -240,7 +240,7 @@
 <h1 id="id">id</h1>
 <p>查询语句中，为每个select分配一个唯一id，当语句中包含多个select时（union、子查询），id的大小表示不同select的查询先后顺序。<br />
 当id相同table不同时（一般出现在连接语句），在前面的表示驱动表，在后面的是被驱动表。</p>
-<h2 id="id-1">普通单id</h2>
+<h2 id="普通单id">普通单id</h2>
 <pre><code>mysql&gt; explain select * from s1 where key1 = 'a';
 +----+-------------+-------+------------+------+---------------+----------+---------+-------+------+----------+-------+
 | id | select_type | table | partitions | type | possible_keys | key      | key_len | ref   | rows | filtered | Extra |
@@ -249,7 +249,7 @@
 +----+-------------+-------+------------+------+---------------+----------+---------+-------+------+----------+-------+
 1 row in set, 1 warning (0.00 sec)
 </code></pre>
-<h2 id="heading-6">复杂连接语句</h2>
+<h2 id="复杂连接语句">复杂连接语句</h2>
 <p>语句中，id相同，s1是驱动表，s2是被驱动表。</p>
 <pre><code>mysql&gt; explain select * from s1 join s2;
 +----+-------------+-------+------------+------+---------------+------+---------+------+-------+----------+---------------------------------------+
@@ -270,7 +270,7 @@
 +----+-------------+-------+------------+-------+---------------+----------+---------+------+-------+----------+-------------+
 2 rows in set, 2 warnings (0.01 sec)
 </code></pre>
-<h2 id="heading-7">语句优化（子查询转连接）</h2>
+<h2 id="语句优化子查询转连接">语句优化（子查询转连接）</h2>
 <p>虽然语句属于子查询，理应分配2个id，但是执行计划看出来只有id=1，因为在MySQL优化器将这种明显可以转换为连接查询优化速度的语句改写为连接查询了。<br />
 可以通过后面的<code>show warnings ;</code>语句查看code=1003的优化过程。</p>
 <pre><code>mysql&gt; explain select * from s1 where key1 in (select id from s2 where key1 = 'b');
@@ -287,7 +287,7 @@ mysql&gt; show warnings ;
 | Note    | 1003 | select 此处省略一堆查询列节省篇幅 from `xiaohaizi`.`s2` join `xiaohaizi`.`s1` where ((`xiaohaizi`.`s2`.`key1` = 'b') and (`xiaohaizi`.`s1`.`key1` = `xiaohaizi`.`s2`.`id`)) |
 3 rows in set (0.00 sec)
 </code></pre>
-<h2 id="heading-8">去重临时表</h2>
+<h2 id="去重临时表">去重临时表</h2>
 <p>当语句使用union对结果进行合并时，会使用临时表对结果进行去重。所以生成一个id=null的结果集。<br />
 当使用union all时，因为不需要对结果进行去重，故不会产生NULL记录。</p>
 <pre><code>mysql&gt; explain select * from s1 union select * from s2;
@@ -309,7 +309,7 @@ mysql&gt; mysql&gt; explain select * from s1 union all select * from s2;
 +----+-------------+-------+------------+------+---------------+------+---------+------+-------+----------+-------+
 2 rows in set, 1 warning (0.01 sec)
 </code></pre>
-<h1 id="select-type">select_type</h1>
+<h1 id="select_type">select_type</h1>
 <p>MySQL为每个select关键字代表的小查询都定义了一个名为select_type的属性，只要知道了小查询的select_type属性，也就知道了这个小查询在大查询中的角色。</p>
 <h2 id="simple">SIMPLE</h2>
 <p>查询语句中不包含union或者子查询，就是简单的查询就是<code>SIMPLE</code>。</p>
@@ -420,7 +420,7 @@ select_type=<code>DEPENDENT SUBQUERY</code>的子查询可能会被执行多次�
 <p>当表只有一条记录且该表的存储引擎为MyISAM、MEMORY时，为<code>SYSTEM</code>。</p>
 <h2 id="const">const</h2>
 <p>根据主键或者唯一二级索引列与常数进行等值匹配时，对单表的访问方法为<code>const</code>。</p>
-<h2 id="eq-ref">eq_ref</h2>
+<h2 id="eq_ref">eq_ref</h2>
 <p>执行连接查询时，如果<strong>被驱动表</strong>是通过主键或者不允许存储NULL值的唯一二级索引列等值匹配的方式进行访问的（如果该主键或者不允许存储NULL值的唯一二级索引是联合索引，则所有的索引列都必须进行等值比较），则对该被驱动表的访问方法就是eq_ref。</p>
 <pre><code>mysql&gt; explain select * from s1 join s2 where s1.id = s2.id; --通过主键索引访问s2
 +----+-------------+-------+------------+--------+---------------+---------+---------+-----------------+-------+----------+-------+
@@ -462,7 +462,7 @@ mysql&gt; explain select * from s1 join s2 on s1.key2 = s2.key3; --通过唯一�
 </code></pre>
 <h2 id="fulltext">fulltext</h2>
 <p>全文索引。</p>
-<h2 id="ref-or-null">ref_or_null</h2>
+<h2 id="ref_or_null">ref_or_null</h2>
 <p>当对普通二级索引列进行等值匹配<strong>且该索引列的值也可以是NULL值</strong>时，记为ref_or_null。</p>
 <pre><code>mysql&gt; explain select * from s1 where key1 = 'a' or key1 is null;
 +----+-------------+-------+------------+-------------+---------------+----------+---------+-------+------+----------+-----------------------+
@@ -472,7 +472,7 @@ mysql&gt; explain select * from s1 join s2 on s1.key2 = s2.key3; --通过唯一�
 +----+-------------+-------+------------+-------------+---------------+----------+---------+-------+------+----------+-----------------------+
 1 row in set, 1 warning (0.01 sec)
 </code></pre>
-<h2 id="index-merge">index_merge</h2>
+<h2 id="index_merge">index_merge</h2>
 <p>一般情况下只会为单个索引生成扫描区间，但当在某些场景下可以使用Intersection、union、sort-union进行索引合并。</p>
 <pre><code>mysql&gt; explain select * from s1 where key1 = 'a' or key3 = 'b';
 +----+-------------+-------+------------+-------------+-------------------+-------------------+---------+------+------+----------+---------------------------------------------+
@@ -482,7 +482,7 @@ mysql&gt; explain select * from s1 join s2 on s1.key2 = s2.key3; --通过唯一�
 +----+-------------+-------+------------+-------------+-------------------+-------------------+---------+------+------+----------+---------------------------------------------+
 1 row in set, 1 warning (0.01 sec)
 </code></pre>
-<h2 id="unique-subquery">unique_subquery</h2>
+<h2 id="unique_subquery">unique_subquery</h2>
 <p>类似于两表连接中被驱动表的eq_ref访问方法。针对一些包含in子查询的查询语句。如果查询优化器决定将in子查询转换为exists子查询，而且子查询<strong>在转换后可以使用主键或唯一二级索引进行等值匹配</strong>，记为<code>unique_subquery</code>。</p>
 <pre><code>mysql&gt; explain select * from s1 where common_field in (select id「这里主键/唯一二级索引是核心」 from s2 where s1.common_field = s2.common_field ) or key3 = 'b';
 +----+--------------------+-------+------------+-----------------+---------------+---------+---------+------+-------+----------+-------------+
@@ -493,7 +493,7 @@ mysql&gt; explain select * from s1 join s2 on s1.key2 = s2.key3; --通过唯一�
 +----+--------------------+-------+------------+-----------------+---------------+---------+---------+------+-------+----------+-------------+
 2 rows in set, 2 warnings (0.01 sec)
 </code></pre>
-<h2 id="index-subquery">index_subquery</h2>
+<h2 id="index_subquery">index_subquery</h2>
 <p>类似于unique_subquery，只不过在访问子查询中的表时使用的是普通的索引。</p>
 <pre><code>mysql&gt; explain select * from s1 where common_field in (select key3「这里是普通索引」 from s2 where s1.common_field = s2.common_field ) or key3 = 'b';
 +----+--------------------+-------+------------+----------------+---------------+----------+---------+------+-------+----------+-------------+
@@ -529,7 +529,7 @@ mysql&gt; explain select * from s1 join s2 on s1.key2 = s2.key3; --通过唯一�
 </code></pre>
 <h2 id="all">all</h2>
 <p>全表扫描。</p>
-<h1 id="possible-keyskey">possible_keys、key</h1>
+<h1 id="possible_keyskey">possible_keys、key</h1>
 <ul>
 <li>possible_keys：可能使用的索引。</li>
 <li>key：实际用到的索引。</li>
@@ -539,7 +539,7 @@ mysql&gt; explain select * from s1 join s2 on s1.key2 = s2.key3; --通过唯一�
 <li>possible_keys当type=index时显示为空，此时key展示的是实际使用的索引。</li>
 <li>possible_keys不是越多越好，越多查询优化器在计算查询成本时花费的时间就越长，尽可能删除用不到的索引。</li>
 </ul>
-<h1 id="key-len">key_len</h1>
+<h1 id="key_len">key_len</h1>
 <p>表示索引中使用的字节数，可通过该列计算查询中使用的索引长度。<strong>在不损失精确性的情况下，长度越短越好</strong>。key_len 显示的值为索引字段的最大可能长度，并非实际使用长度，<strong>即key_len是根据表定义计算而得</strong>，不是通过表内检索出来的。</p>
 <h1 id="ref-1">ref</h1>
 <p>当访问方法是const、eq_ref、ref、ref_or_null、unique_subquery、index_subquery中的其中一个时，<strong>ref列展示的就是与索引列进行等值匹配的东西是什么</strong>。</p>
@@ -628,13 +628,13 @@ mysql&gt; explain select * from s1 join s2 on s1.key2 = s2.key3; --通过唯一�
 <code>SELECT * FROM s1 WHERE key1 = 'a' AND common_field = 'a'</code>，由于comon_field无法在引擎层判断，只能通过key1形成扫描区间后，在server层判断。</p>
 <h2 id="using-join-bufferblock-nested-loop">Using join buffer（Block Nested Loop）</h2>
 <p>在连接过程中，当被驱动表不能有效的利用索引加快访问速度时，MySQL会分配一块JoinBuffer内存块来加快查询速度，基于块的嵌套循环算法执行连接查询。</p>
-<h2 id="using-intersectusing-unionusing-sort-union">Using intersect(&hellip;)、Using union(&hellip;)和Using sort_union(&hellip;)</h2>
+<h2 id="using-intersectusing-union和using-sort_union">Using intersect(&hellip;)、Using union(&hellip;)和Using sort_union(&hellip;)</h2>
 <ul>
 <li>intersect：准备使用Intersection索引合并的方式执行查询，括号中包含需要合并的索引名称。</li>
 <li>union：准备使用union索引合并方式执行查询。</li>
 <li>sort_union：准备使用Sort-Union索引合并的方式执行查询。</li>
 </ul>
-<h2 id="zero-limit">zero_limit</h2>
+<h2 id="zero_limit">zero_limit</h2>
 <p>当Limit子句参数为0时，会提示。</p>
 <h2 id="using-filesort">Using filesort</h2>
 <p>对结果集中记录进行排序时，使用索引则不会出现，但很多情况无法使用索引进行排序，则会出现filesort。</p>
@@ -645,10 +645,10 @@ mysql&gt; explain select * from s1 join s2 on s1.key2 = s2.key3; --通过唯一�
 <p>子查询时，查询优化器会优先尝试将IN子查询转换为半连接。半连接有很多种策略，当选择Duplicate Weedout时，也就是通过建立临时表来为外城查询中的记录进行去重操作时，驱动表查询执行计划的Extra列将显示Start temporary，被驱动表则会显示End temporary。</p>
 <h2 id="loosescan">LooseScan</h2>
 <p>在将IN子查询转换为半连接时，如果采用的是LooseScan执行策略，则驱动表执行计划的Extra列就显示LooseScan提示。</p>
-<h2 id="firstmatchtable-name">FirstMatch(table_name)</h2>
+<h2 id="firstmatchtable_name">FirstMatch(table_name)</h2>
 <p>在将IN子查询转换为半连接时，如果采用的是FirstMatch执行策略，则被驱动表执行计划的Extra列就显示FirstMatch提示。</p>
-<h1 id="1w">建表和1w条数据</h1>
-<h2 id="heading-9">表</h2>
+<h1 id="建表和1w条数据">建表和1w条数据</h1>
+<h2 id="表">表</h2>
 <pre><code>CREATE TABLE s1 (
     id INT NOT NULL AUTO_INCREMENT,
     key1 VARCHAR(100),
@@ -681,7 +681,7 @@ CREATE TABLE s2 (
     KEY idx_key_part(key_part1, key_part2, key_part3)
 ) Engine=InnoDB CHARSET=utf8;
 </code></pre>
-<h2 id="heading-10">插入数据</h2>
+<h2 id="插入数据">插入数据</h2>
 <pre><code>
 delimiter $
 create procedure insertNData(n int)
@@ -840,6 +840,6 @@ call insertNData(10000) $
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

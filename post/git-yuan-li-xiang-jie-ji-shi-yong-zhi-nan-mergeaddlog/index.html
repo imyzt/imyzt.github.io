@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>Git 原理详解及实用指南 - merge，add，log | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="Git 原理详解及实用指南 - merge，add，log" />
@@ -64,19 +64,19 @@
 
 <meta name="description" content="merge git merge就是合并，指定一个 commit 或者 branch，将其合并到当前 branch 或 commit 来。 从 目标commit 和 当前commit 的分叉点起，将 目标commit 上的 所有commit 一并合并到 当前commit，并自动生成一个新的commit。 ![git merge 示意图](htt&amp;hellip;">
 <link rel="canonical" href="https://imyzt.top/post/git-yuan-li-xiang-jie-ji-shi-yong-zhi-nan-mergeaddlog/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Git 原理详解及实用指南 - merge，add，log","url":"https://imyzt.top/post/git-yuan-li-xiang-jie-ji-shi-yong-zhi-nan-mergeaddlog/","description":"merge git merge就是合并，指定一个 commit 或者 branch，将其合并到当前 branch 或 commit 来。 从 目标commit 和 当前commit 的分叉点起，将 目标commit 上的 所有commit 一并合并到 当前commit，并自动生成一个新的commit。 ![git merge 示意图](htt\u0026hellip;","image":"/post-images/git-yuan-li-xiang-jie-ji-shi-yong-zhi-nan-mergeaddlog.gif","datePublished":"2020-02-18T10:04:17+08:00","dateModified":"2026-09-04T20:43:06+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Git 原理详解及实用指南 - merge，add，log","url":"https://imyzt.top/post/git-yuan-li-xiang-jie-ji-shi-yong-zhi-nan-mergeaddlog/","description":"merge git merge就是合并，指定一个 commit 或者 branch，将其合并到当前 branch 或 commit 来。 从 目标commit 和 当前commit 的分叉点起，将 目标commit 上的 所有commit 一并合并到 当前commit，并自动生成一个新的commit。 ![git merge 示意图](htt\u0026hellip;","image":"https://imyzt.top/post-images/git-yuan-li-xiang-jie-ji-shi-yong-zhi-nan-mergeaddlog.gif","datePublished":"2020-02-18T10:04:17+08:00","dateModified":"2026-09-04T20:43:06+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/git-yuan-li-xiang-jie-ji-shi-yong-zhi-nan-mergeaddlog/","name":"Git 原理详解及实用指南 - merge，add，log","position":2}]}</script>
 <meta property="og:title" content="Git 原理详解及实用指南 - merge，add，log">
 <meta property="og:description" content="merge git merge就是合并，指定一个 commit 或者 branch，将其合并到当前 branch 或 commit 来。 从 目标commit 和 当前commit 的分叉点起，将 目标commit 上的 所有commit 一并合并到 当前commit，并自动生成一个新的commit。 ![git merge 示意图](htt&amp;hellip;">
 <meta property="og:url" content="https://imyzt.top/post/git-yuan-li-xiang-jie-ji-shi-yong-zhi-nan-mergeaddlog/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/post-images/git-yuan-li-xiang-jie-ji-shi-yong-zhi-nan-mergeaddlog.gif">
+<meta property="og:image" content="https://imyzt.top/post-images/git-yuan-li-xiang-jie-ji-shi-yong-zhi-nan-mergeaddlog.gif">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/git-yuan-li-xiang-jie-ji-shi-yong-zhi-nan-mergeaddlog/">
 <meta name="twitter:title" content="Git 原理详解及实用指南 - merge，add，log">
 <meta name="twitter:description" content="merge git merge就是合并，指定一个 commit 或者 branch，将其合并到当前 branch 或 commit 来。 从 目标commit 和 当前commit 的分叉点起，将 目标commit 上的 所有commit 一并合并到 当前commit，并自动生成一个新的commit。 ![git merge 示意图](htt&amp;hellip;">
-<meta name="twitter:image" content="/post-images/git-yuan-li-xiang-jie-ji-shi-yong-zhi-nan-mergeaddlog.gif">
+<meta name="twitter:image" content="https://imyzt.top/post-images/git-yuan-li-xiang-jie-ji-shi-yong-zhi-nan-mergeaddlog.gif">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -230,12 +230,12 @@
 </ol>
 <p><img src="https://imyzt.github.io/post-images/1581992793896.gif" alt="git merge 示意图" /></p>
 <center>图 - git merge 示意图</center>
-<h3 id="heading">特殊情况，如何处理</h3>
-<h5 id="heading-1">放弃合并</h5>
+<h3 id="特殊情况如何处理">特殊情况，如何处理</h3>
+<h5 id="放弃合并">放弃合并</h5>
 <p>当前处于解决冲突的中间状态， 通过 <code>git merge --abort</code> 取消合并，回到merge之前的状态。</p>
-<h5 id="headcommit">HEAD领先于当前commit</h5>
+<h5 id="head领先于当前commit">HEAD领先于当前commit</h5>
 <p>即<strong>合并之前的commit</strong>，这是一个无意义操作，Git什么也不会做。空merge。</p>
-<h5 id="headcommit-1">HEAD落后于当前commit（快速前移）</h5>
+<h5 id="head落后于当前commit快速前移">HEAD落后于当前commit（快速前移）</h5>
 <ol>
 <li>在没有其它分支的情况下，Git会把HEAD指向的branch移动到目标commit。</li>
 <li>当前在HEAD指向master分支，执行 <code>git merge feature1</code> 后的操作如下图所示：<br />
@@ -263,14 +263,14 @@
 </ol>
 </li>
 </ol>
-<h2 id="heading-2">本章命令总结</h2>
+<h2 id="本章命令总结">本章命令总结</h2>
 <ol>
 <li><code>git merge commit/branch</code> 合并某个提交或分支</li>
 <li><code>git merge --abort</code> 放弃当前合并</li>
 <li><code>git add .</code> 添加某个文件改动到git暂存区</li>
 <li>git log 的详细操作 <a href="#log">git log</a></li>
 </ol>
-<h2 id="heading-3">引用声明</h2>
+<h2 id="引用声明">引用声明</h2>
 <p>本文内容来自<a href="https://juejin.im/book/5a124b29f265da431d3c472e">掘金小册-Git 原理详解及实用指南</a>的学习笔记内容，图片等均来自原作者。此处只作为笔记记录。<br />
 请支持原作者<img src="https://imyzt.github.io/post-images/1581900705687.png" alt="购买信息" /></p>
 
@@ -409,6 +409,6 @@
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

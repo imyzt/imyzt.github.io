@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>Tailscale + Cloudflare Tunnel 实战：家庭服务内外网穿透完全指南 | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="Tailscale + Cloudflare Tunnel 实战：家庭服务内外网穿透完全指南" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="Tailscale + Cloudflare Tunnel 实战：家庭服务内外网穿透完全指南 一台闲置旧 Mac + Tailscale + Cloudflare Tunnel，把家里的影音服务同时暴露给外网和局域网，兼顾便利性和安全性。本文记录从零搭建的完整过程，包含踩坑与优化。 文中的 IP、主机名、域名、路径均为示意代称，请按自己的环境替换。 背景 家里有一台闲置&amp;hellip;">
 <link rel="canonical" href="https://imyzt.top/post/tailscale-cloudflare-tunnel-shi-zhanjia-ting-fu-wu-nei-wai-wang-chuan-tou-wan-quan-zhi-nan/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Tailscale + Cloudflare Tunnel 实战：家庭服务内外网穿透完全指南","url":"https://imyzt.top/post/tailscale-cloudflare-tunnel-shi-zhanjia-ting-fu-wu-nei-wai-wang-chuan-tou-wan-quan-zhi-nan/","description":"Tailscale + Cloudflare Tunnel 实战：家庭服务内外网穿透完全指南 一台闲置旧 Mac + Tailscale + Cloudflare Tunnel，把家里的影音服务同时暴露给外网和局域网，兼顾便利性和安全性。本文记录从零搭建的完整过程，包含踩坑与优化。 文中的 IP、主机名、域名、路径均为示意代称，请按自己的环境替换。 背景 家里有一台闲置\u0026hellip;","datePublished":"2026-08-28T21:10:30+08:00","dateModified":"2026-09-24T10:37:26+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Tailscale + Cloudflare Tunnel 实战：家庭服务内外网穿透完全指南","url":"https://imyzt.top/post/tailscale-cloudflare-tunnel-shi-zhanjia-ting-fu-wu-nei-wai-wang-chuan-tou-wan-quan-zhi-nan/","description":"Tailscale + Cloudflare Tunnel 实战：家庭服务内外网穿透完全指南 一台闲置旧 Mac + Tailscale + Cloudflare Tunnel，把家里的影音服务同时暴露给外网和局域网，兼顾便利性和安全性。本文记录从零搭建的完整过程，包含踩坑与优化。 文中的 IP、主机名、域名、路径均为示意代称，请按自己的环境替换。 背景 家里有一台闲置\u0026hellip;","datePublished":"2026-08-28T21:10:30+08:00","dateModified":"2026-09-24T10:37:26+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/tailscale-cloudflare-tunnel-shi-zhanjia-ting-fu-wu-nei-wai-wang-chuan-tou-wan-quan-zhi-nan/","name":"Tailscale + Cloudflare Tunnel 实战：家庭服务内外网穿透完全指南","position":2}]}</script>
 <meta property="og:title" content="Tailscale + Cloudflare Tunnel 实战：家庭服务内外网穿透完全指南">
 <meta property="og:description" content="Tailscale + Cloudflare Tunnel 实战：家庭服务内外网穿透完全指南 一台闲置旧 Mac + Tailscale + Cloudflare Tunnel，把家里的影音服务同时暴露给外网和局域网，兼顾便利性和安全性。本文记录从零搭建的完整过程，包含踩坑与优化。 文中的 IP、主机名、域名、路径均为示意代称，请按自己的环境替换。 背景 家里有一台闲置&amp;hellip;">
 <meta property="og:url" content="https://imyzt.top/post/tailscale-cloudflare-tunnel-shi-zhanjia-ting-fu-wu-nei-wai-wang-chuan-tou-wan-quan-zhi-nan/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/tailscale-cloudflare-tunnel-shi-zhanjia-ting-fu-wu-nei-wai-wang-chuan-tou-wan-quan-zhi-nan/">
 <meta name="twitter:title" content="Tailscale + Cloudflare Tunnel 实战：家庭服务内外网穿透完全指南">
 <meta name="twitter:description" content="Tailscale + Cloudflare Tunnel 实战：家庭服务内外网穿透完全指南 一台闲置旧 Mac + Tailscale + Cloudflare Tunnel，把家里的影音服务同时暴露给外网和局域网，兼顾便利性和安全性。本文记录从零搭建的完整过程，包含踩坑与优化。 文中的 IP、主机名、域名、路径均为示意代称，请按自己的环境替换。 背景 家里有一台闲置&amp;hellip;">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -211,12 +211,12 @@
   
 
   <div class="article-content">
-    <h1 id="tailscale--cloudflare-tunnel-">Tailscale + Cloudflare Tunnel 实战：家庭服务内外网穿透完全指南</h1>
+    <h1 id="tailscale-cloudflare-tunnel-实战家庭服务内外网穿透完全指南">Tailscale + Cloudflare Tunnel 实战：家庭服务内外网穿透完全指南</h1>
 <blockquote>
 <p>一台闲置旧 Mac + Tailscale + Cloudflare Tunnel，把家里的影音服务同时暴露给外网和局域网，兼顾便利性和安全性。本文记录从零搭建的完整过程，包含踩坑与优化。</p>
 <p>文中的 IP、主机名、域名、路径均为示意代称，请按自己的环境替换。</p>
 </blockquote>
-<h2 id="heading">背景</h2>
+<h2 id="背景">背景</h2>
 <p>家里有一台闲置的 MacBook Pro，外挂一块移动硬盘，存放着几百 G 的影视资源。想把它利用起来当家庭影音服务器（Jellyfin），但有几个需求：</p>
 <ul>
 <li><strong>内网</strong>：局域网内任何设备直接访问，无需额外配置</li>
@@ -228,13 +228,13 @@
 局域网设备 ──192.168.x.x:8096────────────────→ 旧Mac（Jellyfin :8096）
 </code></pre>
 <p>核心思路：<strong>访问入口只有 Tailscale 和局域网，公网入口不开</strong>。</p>
-<h2 id="tailscale">一、Tailscale：零配置打通内外网</h2>
+<h2 id="一tailscale零配置打通内外网">一、Tailscale：零配置打通内外网</h2>
 <p>Tailscale 底层是 WireGuard，但相比手动配置 WireGuard，它解决了两个痛点：</p>
 <ol>
 <li><strong>自动 NAT 穿透（打洞）</strong>：两端都能拿到公网 IP 的端口映射，直接 P2P 连，不经过服务器</li>
 <li><strong>DERP 中继兜底</strong>：打洞失败时，自动选择一个就近的中继节点转发，保证永远能连上</li>
 </ol>
-<h3 id="11-">1.1 安装与登录</h3>
+<h3 id="11-安装与登录">1.1 安装与登录</h3>
 <p>macOS 直接装官方 App，CLI 会随 App 一并提供：</p>
 <pre><code class="language-bash">brew install --cask tailscale
 # 或到 https://tailscale.com/download 下载 pkg
@@ -246,7 +246,7 @@
 # 100.x.x.20   phone-android you@  android
 </code></pre>
 <p>登录后被分配一个 <code>100.x.x.x</code> 的私有地址（<code>fd7a:115c:a1e0::/16</code> 也是保留给它的 IPv6 网段）。MagicDNS 域名自动生效，<code>home-mac.tailnet-xxxx.ts.net</code> 就能解析到这台机器。</p>
-<h3 id="12-">1.2 验证连接质量</h3>
+<h3 id="12-验证连接质量">1.2 验证连接质量</h3>
 <pre><code class="language-bash"># 看与某台设备的实际链路
 tailscale ping phone-android
 # pong from phone-android via &lt;peer-public-ip&gt;:&lt;port&gt; in 41ms  ← 直连打洞成功
@@ -261,23 +261,23 @@ tailscale netcheck
 # * PortMapping: UPnP, NAT-PMP, PCP     ← 路由器支持自动端口映射
 </code></pre>
 <p><code>MappingVariesByDestIP: false</code> 表示 NAT 是端无关映射（Endpoint-Independent Mapping），这类 NAT 打洞成功率非常高。这也是我后面实际用时，手机切 5G 也能直连的根本原因。</p>
-<h3 id="13-">1.3 网络切换自动选路</h3>
+<h3 id="13-网络切换自动选路">1.3 网络切换自动选路</h3>
 <p>Tailscale 客户端是<strong>事件驱动</strong>的：切换 Wi-Fi/蜂窝时自动重新做 netcheck 并重选路径，无需任何手动操作。</p>
 <ul>
 <li>手机连家庭 Wi-Fi（同网段）→ 直接走内网 IP 直连，延迟 &lt;5ms</li>
 <li>手机切 5G → 先尝试 UDP 打洞，成功就直连；失败自动退到邻近 DERP 中继</li>
 </ul>
 <p>注意：<strong>不是“切 5G 就一定走中继”</strong>。5G 运营商多为对称 NAT/CGNAT，打洞常常失败，这时候才会走中继，这与家庭宽带（通常支持 UPnP）差别很大。</p>
-<h2 id="cloudflare-tunnel-web-">二、Cloudflare Tunnel：免费反向代理（用于 Web 类服务）</h2>
+<h2 id="二cloudflare-tunnel免费反向代理用于-web-类服务">二、Cloudflare Tunnel：免费反向代理（用于 Web 类服务）</h2>
 <p>如果是 Jellyfin 这类需要长连接的影音服务，Tailscale 的 P2P 直连体验最好。但如果你想给博客、运维后台这些 <strong>HTTP 服务</strong>一个标准域名入口，Cloudflare Tunnel 是更好选择——免费、WebSocket 支持、自带 TLS 结束。</p>
 <blockquote>
 <p>说明：我把 Jellyfin 放在 Tailscale 后面（影音流量走内网直连更高效），而博客/工具站这类用 Cloudflare Tunnel 暴露。两者互补，不冲突。</p>
 </blockquote>
-<h3 id="21--cloudflared">2.1 安装 cloudflared</h3>
+<h3 id="21-安装-cloudflared">2.1 安装 cloudflared</h3>
 <pre><code class="language-bash"># macOS
 brew install cloudflared
 </code></pre>
-<h3 id="22--tunnel">2.2 登录并创建 Tunnel</h3>
+<h3 id="22-登录并创建-tunnel">2.2 登录并创建 Tunnel</h3>
 <pre><code class="language-bash"># 一次登录，拉取证书（token）
 cloudflared tunnel login
 
@@ -297,12 +297,12 @@ cloudflared tunnel create my-tunnel
 # 启动（可配合 launchd 做开机自启）
 cloudflared tunnel run my-tunnel
 </code></pre>
-<h3 id="23--dns">2.3 配置 DNS</h3>
+<h3 id="23-配置-dns">2.3 配置 DNS</h3>
 <p>在 Cloudflare 控制台给域名加一条 CNAME：</p>
 <pre><code>blog.example.com  CNAME  &lt;tunnel-id&gt;.cfargotunnel.com  Proxy: ON
 </code></pre>
 <p>至此外网访问 <code>https://blog.example.com</code> 就直通家里的服务了。</p>
-<h3 id="24-origin-rule--sni-">2.4 踩坑：Origin Rule / SNI 问题</h3>
+<h3 id="24-踩坑origin-rule-sni-问题">2.4 踩坑：Origin Rule / SNI 问题</h3>
 <p>如果 tunnel 的 service 指向的是<strong>别的机器的域名</strong>（比如想让 <code>media.example.com</code> 反代到 Tailscale 节点的 <code>xxx.ts.net</code>），会遇到 <code>HTTP 525 SSL握手失败</code>：</p>
 <pre><code>SSL received a record that exceeded the maximum permissible length
 </code></pre>
@@ -314,8 +314,8 @@ cloudflared tunnel run my-tunnel
 <blockquote>
 <p>实测教训：这个规则走 Cloudflare Rulesets API 创建需要相应权限，我当时的 API Token 只能读写 DNS，<code>403</code> 创建失败，最后是手动在面板加的。<strong>Token 权限比你想的更值得提前规划。</strong></p>
 </blockquote>
-<h2 id="-jellyfin--tailscale">三、实战：把 Jellyfin 同时暴露给局域网和 Tailscale</h2>
-<h3 id="31-docker-">3.1 Docker 部署</h3>
+<h2 id="三实战把-jellyfin-同时暴露给局域网和-tailscale">三、实战：把 Jellyfin 同时暴露给局域网和 Tailscale</h2>
+<h3 id="31-docker-部署">3.1 Docker 部署</h3>
 <p>用 Docker Compose（万恶的 macOS 裸装服务在当前这个时代已经过时了，一切容器化）：</p>
 <pre><code class="language-yaml">services:
   jellyfin:
@@ -335,7 +335,7 @@ cloudflared tunnel run my-tunnel
       - ${HOME}/jellyfin/cache:/cache
       - /Volumes/ExternalDisk/media:/movies
 </code></pre>
-<h3 id="32--tailscale-ip-">3.2 第一次踩坑：只绑定 Tailscale IP 的连锁反应</h3>
+<h3 id="32-第一次踩坑只绑定-tailscale-ip-的连锁反应">3.2 第一次踩坑：只绑定 Tailscale IP 的连锁反应</h3>
 <p>最开始按“只允许 Tailscale 访问”的严要求，我把它绑到了 Tailscale IP 上：</p>
 <pre><code class="language-yaml">ports:
   - &quot;100.x.x.10:8096:8096&quot;
@@ -356,7 +356,7 @@ cloudflared tunnel run my-tunnel
 <blockquote>
 <p>结论：<strong>Tailscale IP 专属绑定适合“只允许 VPN”的敏感服务；家庭影音这类，绑 0.0.0.0 + NAT 天然隔离 + 服务自身认证</strong>是更平衡的方案。别教条。</p>
 </blockquote>
-<h3 id="33-exfat-">3.3 第二个踩坑：exFAT 移动硬盘导致自动扫描失效</h3>
+<h3 id="33-第二个踩坑exfat-移动硬盘导致自动扫描失效">3.3 第二个踩坑：exFAT 移动硬盘导致自动扫描失效</h3>
 <p>我用 launchd 每 60 秒检查一次媒体库目录的 mtime，变了就触发 Jellyfin 的 <code>/Library/Refresh</code>：</p>
 <pre><code class="language-bash">MTIME=$(stat -f %m &quot;/Volumes/ExternalDisk/media&quot;)
 if [ &quot;$MTIME&quot; != &quot;$PREV&quot; ]; then
@@ -383,7 +383,7 @@ curl -X POST http://127.0.0.1:8096/Library/Refresh \
 touch &quot;$MARKER&quot;
 </code></pre>
 <p><code>find -newer</code> 直接比较<strong>文件本身的 mtime</strong>，绕开了 exFAT 父目录 mtime 的所有坑，且 <code>-print -quit</code> 找到第一个就停，开销极小。拷贝大文件中途也会触发一次，无妨，下一轮还能再发现。</p>
-<h3 id="34-">3.4 第三个坑：删除媒体库后的虚影（孤儿条目）</h3>
+<h3 id="34-第三个坑删除媒体库后的虚影孤儿条目">3.4 第三个坑：删除媒体库后的虚影（孤儿条目）</h3>
 <p>用 API 删掉某个媒体库（<code>DELETE /Library/VirtualFolders?name=xxx</code>）之后，条目<strong>并不会被立即清理</strong>——数据库里会残留一堆挂在幽灵文件夹下的孤儿记录。它们在界面里仍然可见。这时候需要：</p>
 <ol>
 <li>查询所有 <code>Path</code> 里含目标路径的条目并逐个 <code>DELETE /Items/{id}</code>；</li>
@@ -399,7 +399,7 @@ while read id; do
   curl -X DELETE &quot;.../Items/$id&quot; -H auth
 done &lt; /tmp/ghost.txt
 </code></pre>
-<h2 id="heading-1">四、最终访问矩阵</h2>
+<h2 id="四最终访问矩阵">四、最终访问矩阵</h2>
 <table>
 <thead>
 <tr>
@@ -431,7 +431,7 @@ done &lt; /tmp/ghost.txt
 </tr>
 </tbody>
 </table>
-<h2 id="heading-2">五、打洞成功率的优化建议</h2>
+<h2 id="五打洞成功率的优化建议">五、打洞成功率的优化建议</h2>
 <p>如果 <code>tailscale ping</code> 频繁走 DERP 中继（延迟 200ms+），按优先级尝试：</p>
 <ol>
 <li><strong>两端都开 IPv6</strong>：国内移动联通电信的 4G/5G 均有原生 IPv6，家庭宽带开 IPv6 后，两端直接 IPv6 直连，<strong>完全不需要打洞</strong>。netcheck 从 <code>IPv6:no</code> 变 <code>IPv6:yes</code> 就是成功信号</li>
@@ -439,7 +439,7 @@ done &lt; /tmp/ghost.txt
 <li><strong>路由器开 Full Cone NAT</strong>（多数国产品牌支持）：全锥形是最友好的 NAT 类型</li>
 <li>打洞注定失败的场景（对称 NAT 对对称 NAT），不如自建近点 <strong>DERP/Peer Relay</strong> 兜底，缩短中继延迟</li>
 </ol>
-<h2 id="heading-3">六、总结</h2>
+<h2 id="六总结">六、总结</h2>
 <ul>
 <li><strong>Tailscale 负责“内”</strong>：家庭内网设备、移动设备的加密访问，P2P 直连体验好</li>
 <li><strong>Cloudflare Tunnel 负责“外”</strong>：给 HTTP 类服务一个标准域名 + HTTPS 入口</li>
@@ -581,6 +581,6 @@ done &lt; /tmp/ghost.txt
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

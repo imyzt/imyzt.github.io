@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>EFK日志系统搭建 | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="EFK日志系统搭建" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="什么是EFK 这里引用一下 ELK 架构之 Elasticsearch 和 Kibana 安装配置 一文对ELK的介绍，详细内容在文中都有介绍，我主要将其从实体机安装转向在Docker-compose服务编排，EFK与ELK大同小异. ELK 是三个开源软&amp;hellip;">
 <link rel="canonical" href="https://imyzt.top/post/efk-ri-zhi-xi-tong-da-jian/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"EFK日志系统搭建","url":"https://imyzt.top/post/efk-ri-zhi-xi-tong-da-jian/","description":"什么是EFK 这里引用一下 ELK 架构之 Elasticsearch 和 Kibana 安装配置 一文对ELK的介绍，详细内容在文中都有介绍，我主要将其从实体机安装转向在Docker-compose服务编排，EFK与ELK大同小异. ELK 是三个开源软\u0026hellip;","datePublished":"2019-02-23T15:26:59+08:00","dateModified":"2026-09-04T20:43:07+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"EFK日志系统搭建","url":"https://imyzt.top/post/efk-ri-zhi-xi-tong-da-jian/","description":"什么是EFK 这里引用一下 ELK 架构之 Elasticsearch 和 Kibana 安装配置 一文对ELK的介绍，详细内容在文中都有介绍，我主要将其从实体机安装转向在Docker-compose服务编排，EFK与ELK大同小异. ELK 是三个开源软\u0026hellip;","datePublished":"2019-02-23T15:26:59+08:00","dateModified":"2026-09-04T20:43:07+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/efk-ri-zhi-xi-tong-da-jian/","name":"EFK日志系统搭建","position":2}]}</script>
 <meta property="og:title" content="EFK日志系统搭建">
 <meta property="og:description" content="什么是EFK 这里引用一下 ELK 架构之 Elasticsearch 和 Kibana 安装配置 一文对ELK的介绍，详细内容在文中都有介绍，我主要将其从实体机安装转向在Docker-compose服务编排，EFK与ELK大同小异. ELK 是三个开源软&amp;hellip;">
 <meta property="og:url" content="https://imyzt.top/post/efk-ri-zhi-xi-tong-da-jian/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/efk-ri-zhi-xi-tong-da-jian/">
 <meta name="twitter:title" content="EFK日志系统搭建">
 <meta name="twitter:description" content="什么是EFK 这里引用一下 ELK 架构之 Elasticsearch 和 Kibana 安装配置 一文对ELK的介绍，详细内容在文中都有介绍，我主要将其从实体机安装转向在Docker-compose服务编排，EFK与ELK大同小异. ELK 是三个开源软&amp;hellip;">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -211,19 +211,19 @@
   
 
   <div class="article-content">
-    <h1 id="efk">什么是EFK</h1>
+    <h1 id="什么是efk">什么是EFK</h1>
 <p>这里引用一下 <a href="https://www.cnblogs.com/xishuai/p/elk-elasticsearch-kibana.html">ELK 架构之 Elasticsearch 和 Kibana 安装配置</a> 一文对ELK的介绍，详细内容在文中都有介绍，我主要将其从实体机安装转向在Docker-compose服务编排，EFK与ELK大同小异.</p>
 <blockquote>
 <p>ELK 是三个开源软件的缩写，分别为：Elasticsearch、Logstash 以及 Kibana，它们都是开源软件。不过现在还新增了一个 Beats，它是一个轻量级的日志收集处理工具（Agent），Beats 占用资源少，适合于在各个服务器上搜集日志后传输给 Logstash，官方也推荐此工具，目前由于原本的 ELK Stack 成员中加入了 Beats 工具所以已改名为 Elastic Stack。</p>
 </blockquote>
-<h1 id="elasticsearch">ElasticSearch搭建</h1>
+<h1 id="elasticsearch搭建">ElasticSearch搭建</h1>
 <p>ElasticSearch的安装需要替换配置文件的以下几个点</p>
 <pre><code>network.host: 0.0.0.0 #所有地址都能够访问  
 http.port: 9200 #端口  
 http.cors.enabled: true 
  http.cors.allow-origin: &quot;*&quot;
 </code></pre>
-<h2 id="heading">问题解决</h2>
+<h2 id="问题解决">问题解决</h2>
 <p>在配置ElasticSearch时容易出现以下几点错误, 在此讲解以下如何解决:</p>
 <ol>
 <li>见图1-[ElasticSearch问题]<br />
@@ -243,13 +243,13 @@ sysctl -p
 </code></pre>
 <p><img src="http://imyzt.top/upload/2019/02/61os9j93kshnvr88rcb91ufbfv.png" alt="ElasticSearch问题" /><br />
 图1-[ElasticSearch问题]</p>
-<h1 id="logstash">Logstash搭建</h1>
+<h1 id="logstash搭建">Logstash搭建</h1>
 <p>Logstash的安装需要替换配置文件的以下几点</p>
 <pre><code>server.port: 5601 
 server.host: &quot;0.0.0.0&quot; 
 elasticsearch.url: &quot;http://elasticsearch:9200&quot;
 </code></pre>
-<h1 id="kibana">Kibana搭建</h1>
+<h1 id="kibana搭建">Kibana搭建</h1>
 <p>配置一个filebeat的服务接收端</p>
 <pre><code>input {
  beats {
@@ -265,7 +265,7 @@ output {
     }
 }
 </code></pre>
-<h1 id="filebeat">filebeat搭建</h1>
+<h1 id="filebeat搭建">filebeat搭建</h1>
 <p>filebeat作为 <code>日志探测器</code> 需要配置一个日志探测配置文件, 可以是log4j的网络传输, 也可以是系统的某个目录.配置文件下图讲解的非常细致<br />
 <img src="http://blog.imyzt.top/upload/2019/02/sv179ptptkg8ppujgiuu8gqhcv.png" alt="filebeat.conf" /></p>
 <p>还需要做如下修改:<br />
@@ -273,7 +273,7 @@ output {
 <img src="http://blog.imyzt.top/upload/2019/02/7rglj7vc94i6tp56sd54tlgelp.png" alt="注释掉es配置" /></p>
 <p>开启默认未开启的 logstash, 指定logstash地址, 指定主机名而非localhost<br />
 <img src="http://blog.imyzt.top/upload/2019/02/2dqcnm00jmgqcqq5vaarpuicfe.png" alt="开启logstash配置" /></p>
-<h1 id="heading-1">容器编排</h1>
+<h1 id="容器编排">容器编排</h1>
 <pre><code>version: '2'
 
 services: 
@@ -459,6 +459,6 @@ networks:
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

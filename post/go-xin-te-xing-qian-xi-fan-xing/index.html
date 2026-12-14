@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>go 新特性浅析（泛型） | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="go 新特性浅析（泛型）" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="Golang在1.18时才支持了泛型，为此新增了两个操作符，|和~。 ~ T： 表示底层类型是T，比如 ~string表示所有基于string创建的自定义类型。 T1 | T2 |&amp;hellip;： 代表或，类型列表之一。 Go的泛型有别于其它语言的方案，在Go语言中泛型叫做Type Parameter(类型参数). Golang的泛型： 1.18才有 只能用在方&amp;hellip;">
 <link rel="canonical" href="https://imyzt.top/post/go-xin-te-xing-qian-xi-fan-xing/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"go 新特性浅析（泛型）","url":"https://imyzt.top/post/go-xin-te-xing-qian-xi-fan-xing/","description":"Golang在1.18时才支持了泛型，为此新增了两个操作符，|和~。 ~ T： 表示底层类型是T，比如 ~string表示所有基于string创建的自定义类型。 T1 | T2 |\u0026hellip;： 代表或，类型列表之一。 Go的泛型有别于其它语言的方案，在Go语言中泛型叫做Type Parameter(类型参数). Golang的泛型： 1.18才有 只能用在方\u0026hellip;","datePublished":"2022-04-12T22:39:39+08:00","dateModified":"2026-09-04T20:43:06+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"go 新特性浅析（泛型）","url":"https://imyzt.top/post/go-xin-te-xing-qian-xi-fan-xing/","description":"Golang在1.18时才支持了泛型，为此新增了两个操作符，|和~。 ~ T： 表示底层类型是T，比如 ~string表示所有基于string创建的自定义类型。 T1 | T2 |\u0026hellip;： 代表或，类型列表之一。 Go的泛型有别于其它语言的方案，在Go语言中泛型叫做Type Parameter(类型参数). Golang的泛型： 1.18才有 只能用在方\u0026hellip;","datePublished":"2022-04-12T22:39:39+08:00","dateModified":"2026-09-04T20:43:06+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/go-xin-te-xing-qian-xi-fan-xing/","name":"go 新特性浅析（泛型）","position":2}]}</script>
 <meta property="og:title" content="go 新特性浅析（泛型）">
 <meta property="og:description" content="Golang在1.18时才支持了泛型，为此新增了两个操作符，|和~。 ~ T： 表示底层类型是T，比如 ~string表示所有基于string创建的自定义类型。 T1 | T2 |&amp;hellip;： 代表或，类型列表之一。 Go的泛型有别于其它语言的方案，在Go语言中泛型叫做Type Parameter(类型参数). Golang的泛型： 1.18才有 只能用在方&amp;hellip;">
 <meta property="og:url" content="https://imyzt.top/post/go-xin-te-xing-qian-xi-fan-xing/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/go-xin-te-xing-qian-xi-fan-xing/">
 <meta name="twitter:title" content="go 新特性浅析（泛型）">
 <meta name="twitter:description" content="Golang在1.18时才支持了泛型，为此新增了两个操作符，|和~。 ~ T： 表示底层类型是T，比如 ~string表示所有基于string创建的自定义类型。 T1 | T2 |&amp;hellip;： 代表或，类型列表之一。 Go的泛型有别于其它语言的方案，在Go语言中泛型叫做Type Parameter(类型参数). Golang的泛型： 1.18才有 只能用在方&amp;hellip;">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -227,7 +227,7 @@ T1 | T2 |&hellip;： 代表<code>或</code>，类型列表之一。</p>
 <li>只能用在方法上,无法使用在结构体上</li>
 <li>泛型下边界需要在类型上使用 <code>~</code> 表达式</li>
 </ol>
-<h1 id="heading">泛型的示例</h1>
+<h1 id="泛型的示例">泛型的示例</h1>
 <pre><code>type myStr string
 
 type customType interface {
@@ -387,6 +387,6 @@ func main() {
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

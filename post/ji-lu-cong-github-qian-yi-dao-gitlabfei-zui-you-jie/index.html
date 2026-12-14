@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>记录从Github迁移到Gitlab(非最优解) | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="记录从Github迁移到Gitlab(非最优解)" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="起因 公司搭建了自己的代码仓库，使用的gitlab，需要将github上面的代码迁移至本地gitlab仓库。 思路 1.在公司代码库建立一个新的代码库 2. 修改本地代码库的git remote地址 3. 提交代码到新的gitlab代码库 操作 因为公司使用git提交流程,需要先设置公司主仓库为上游，然后fetch，merge完成提交。所以还修改了gi&amp;hellip;">
 <link rel="canonical" href="https://imyzt.top/post/ji-lu-cong-github-qian-yi-dao-gitlabfei-zui-you-jie/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"记录从Github迁移到Gitlab(非最优解)","url":"https://imyzt.top/post/ji-lu-cong-github-qian-yi-dao-gitlabfei-zui-you-jie/","description":"起因 公司搭建了自己的代码仓库，使用的gitlab，需要将github上面的代码迁移至本地gitlab仓库。 思路 1.在公司代码库建立一个新的代码库 2. 修改本地代码库的git remote地址 3. 提交代码到新的gitlab代码库 操作 因为公司使用git提交流程,需要先设置公司主仓库为上游，然后fetch，merge完成提交。所以还修改了gi\u0026hellip;","datePublished":"2018-11-29T18:27:48+08:00","dateModified":"2026-09-04T20:43:07+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"记录从Github迁移到Gitlab(非最优解)","url":"https://imyzt.top/post/ji-lu-cong-github-qian-yi-dao-gitlabfei-zui-you-jie/","description":"起因 公司搭建了自己的代码仓库，使用的gitlab，需要将github上面的代码迁移至本地gitlab仓库。 思路 1.在公司代码库建立一个新的代码库 2. 修改本地代码库的git remote地址 3. 提交代码到新的gitlab代码库 操作 因为公司使用git提交流程,需要先设置公司主仓库为上游，然后fetch，merge完成提交。所以还修改了gi\u0026hellip;","datePublished":"2018-11-29T18:27:48+08:00","dateModified":"2026-09-04T20:43:07+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/ji-lu-cong-github-qian-yi-dao-gitlabfei-zui-you-jie/","name":"记录从Github迁移到Gitlab(非最优解)","position":2}]}</script>
 <meta property="og:title" content="记录从Github迁移到Gitlab(非最优解)">
 <meta property="og:description" content="起因 公司搭建了自己的代码仓库，使用的gitlab，需要将github上面的代码迁移至本地gitlab仓库。 思路 1.在公司代码库建立一个新的代码库 2. 修改本地代码库的git remote地址 3. 提交代码到新的gitlab代码库 操作 因为公司使用git提交流程,需要先设置公司主仓库为上游，然后fetch，merge完成提交。所以还修改了gi&amp;hellip;">
 <meta property="og:url" content="https://imyzt.top/post/ji-lu-cong-github-qian-yi-dao-gitlabfei-zui-you-jie/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/ji-lu-cong-github-qian-yi-dao-gitlabfei-zui-you-jie/">
 <meta name="twitter:title" content="记录从Github迁移到Gitlab(非最优解)">
 <meta name="twitter:description" content="起因 公司搭建了自己的代码仓库，使用的gitlab，需要将github上面的代码迁移至本地gitlab仓库。 思路 1.在公司代码库建立一个新的代码库 2. 修改本地代码库的git remote地址 3. 提交代码到新的gitlab代码库 操作 因为公司使用git提交流程,需要先设置公司主仓库为上游，然后fetch，merge完成提交。所以还修改了gi&amp;hellip;">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -211,13 +211,13 @@
   
 
   <div class="article-content">
-    <h2 id="heading">起因</h2>
+    <h2 id="起因">起因</h2>
 <p>公司搭建了自己的代码仓库，使用的gitlab，需要将github上面的代码迁移至本地gitlab仓库。</p>
-<h2 id="heading-1">思路</h2>
+<h2 id="思路">思路</h2>
 <p>1.在公司代码库建立一个新的代码库<br />
 2. 修改本地代码库的git remote地址<br />
 3. 提交代码到新的gitlab代码库</p>
-<h2 id="heading-2">操作</h2>
+<h2 id="操作">操作</h2>
 <blockquote>
 <p>因为公司使用git提交流程,需要先设置公司主仓库为上游，然后fetch，merge完成提交。所以还修改了git upstream地址。</p>
 </blockquote>
@@ -252,7 +252,7 @@ git push origin master # 提交代码到远程仓库
 <ol start="5">
 <li>在gitlab界面提交PR请求.</li>
 </ol>
-<h2 id="heading-3">遇到的问题</h2>
+<h2 id="遇到的问题">遇到的问题</h2>
 <ol>
 <li>在上述第三步操作时，遇到了问题，错误信息如下：</li>
 </ol>
@@ -286,7 +286,7 @@ fatal: refusing to merge unrelated histories
 <p>错误原因：因为我们是在gitlab新建了一个仓库，然后将本地本身是github的代码提交过去，git提示我们不能将两个完全不相干的仓库合并。<br />
 解决方法就是加上·&ndash;allow-unrelated-histories·参数，参数含义是：<strong>强制</strong>将两个不相干的仓库合并。<br />
 <fort clolr='red'>! 此操作风险较大，必须保证gitlab新仓库没有代码，不然合并过程中可能出现冲突</fort></p>
-<h2 id="heading-4">总结</h2>
+<h2 id="总结">总结</h2>
 <p>至此，迁移仓库的不完美解决方案就算完成了。</p>
 <p>上述只是git操作中的沧海一粟，只有通过不断的学习，才能进步。</p>
 
@@ -421,6 +421,6 @@ fatal: refusing to merge unrelated histories
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

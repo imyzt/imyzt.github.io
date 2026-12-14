@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>Linux 删除文件排除xx文件 (rm反向删除) | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="Linux 删除文件排除xx文件 (rm反向删除)" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="rm删除除去指定文件的剩余所有文件 (rm 反向删除） 使用 使用 ls, grep, rm 三个命令完成本次操作. 假如需要删除 /tmp/下面的所有文件, 排除掉 ab.txt 文件 n-tech-admin@findface1:~/tmp$ ls a ab abc abcd abc.txt ab.txt a.txt n-tech-ad...">
 <link rel="canonical" href="https://imyzt.top/post/linux-shan-chu-wen-jian-pai-chu-xx-wen-jian-rm-fan-xiang-shan-chu/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Linux 删除文件排除xx文件 (rm反向删除)","url":"https://imyzt.top/post/linux-shan-chu-wen-jian-pai-chu-xx-wen-jian-rm-fan-xiang-shan-chu/","description":"rm删除除去指定文件的剩余所有文件 (rm 反向删除） 使用 使用 ls, grep, rm 三个命令完成本次操作. 假如需要删除 /tmp/下面的所有文件, 排除掉 ab.txt 文件 n-tech-admin@findface1:~/tmp$ ls a ab abc abcd abc.txt ab.txt a.txt n-tech-ad...","datePublished":"2019-03-13T14:29:04+08:00","dateModified":"2026-09-04T20:43:07+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Linux 删除文件排除xx文件 (rm反向删除)","url":"https://imyzt.top/post/linux-shan-chu-wen-jian-pai-chu-xx-wen-jian-rm-fan-xiang-shan-chu/","description":"rm删除除去指定文件的剩余所有文件 (rm 反向删除） 使用 使用 ls, grep, rm 三个命令完成本次操作. 假如需要删除 /tmp/下面的所有文件, 排除掉 ab.txt 文件 n-tech-admin@findface1:~/tmp$ ls a ab abc abcd abc.txt ab.txt a.txt n-tech-ad...","datePublished":"2019-03-13T14:29:04+08:00","dateModified":"2026-09-04T20:43:07+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/linux-shan-chu-wen-jian-pai-chu-xx-wen-jian-rm-fan-xiang-shan-chu/","name":"Linux 删除文件排除xx文件 (rm反向删除)","position":2}]}</script>
 <meta property="og:title" content="Linux 删除文件排除xx文件 (rm反向删除)">
 <meta property="og:description" content="rm删除除去指定文件的剩余所有文件 (rm 反向删除） 使用 使用 ls, grep, rm 三个命令完成本次操作. 假如需要删除 /tmp/下面的所有文件, 排除掉 ab.txt 文件 n-tech-admin@findface1:~/tmp$ ls a ab abc abcd abc.txt ab.txt a.txt n-tech-ad...">
 <meta property="og:url" content="https://imyzt.top/post/linux-shan-chu-wen-jian-pai-chu-xx-wen-jian-rm-fan-xiang-shan-chu/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/linux-shan-chu-wen-jian-pai-chu-xx-wen-jian-rm-fan-xiang-shan-chu/">
 <meta name="twitter:title" content="Linux 删除文件排除xx文件 (rm反向删除)">
 <meta name="twitter:description" content="rm删除除去指定文件的剩余所有文件 (rm 反向删除） 使用 使用 ls, grep, rm 三个命令完成本次操作. 假如需要删除 /tmp/下面的所有文件, 排除掉 ab.txt 文件 n-tech-admin@findface1:~/tmp$ ls a ab abc abcd abc.txt ab.txt a.txt n-tech-ad...">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -212,7 +212,7 @@
 
   <div class="article-content">
     <p>rm删除除去指定文件的剩余所有文件  (rm 反向删除）</p>
-<h1 id="heading">使用</h1>
+<h1 id="使用">使用</h1>
 <p>使用 <code>ls</code>, <code>grep</code>, <code>rm</code> 三个命令完成本次操作.  假如需要删除 <code>/tmp/</code>下面的所有文件, 排除掉 <code>ab.txt</code> 文件</p>
 <pre><code>n-tech-admin@findface1:~/tmp$ ls
 a  ab  abc  abcd  abc.txt  ab.txt  a.txt
@@ -220,7 +220,7 @@ n-tech-admin@findface1:~/tmp$ rm -rf `ls |grep -v &quot;^ab.txt$&quot;`
 n-tech-admin@findface1:~/tmp$ ls
 ab.txt
 </code></pre>
-<h1 id="heading-1">解析</h1>
+<h1 id="解析">解析</h1>
 <p>其中 grep 的 <code>-v</code> 支持正则表达式, <code>^</code> 开头 <code>$</code> 结尾 用于唯一匹配, <code>-rf</code> 后面的引号是 ` (Esc下面的按键) , 而不是单引号.<br />
 正则稍加改造就可以指定当前目录下所有包含 <code>ab</code> 字眼的文件或文件夹. 以此类推</p>
 
@@ -355,6 +355,6 @@ ab.txt
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

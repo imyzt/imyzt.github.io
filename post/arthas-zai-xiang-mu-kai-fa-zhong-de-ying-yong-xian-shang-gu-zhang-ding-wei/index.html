@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>Arthas在项目开发中的应用 - 线上故障定位 | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="Arthas在项目开发中的应用 - 线上故障定位" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="介绍 Arthas 是Alibaba开源的Java诊断工具，深受开发者喜爱。在线排查问题，无需重启；动态跟踪Java代码；实时监控JVM状态。 Arthas 支持JDK 6+，支持Linux/Mac/Windows，采用命令行交互模式，同时提供丰富的 Tab 自动补全功能，进一步方便进行&amp;hellip;">
 <link rel="canonical" href="https://imyzt.top/post/arthas-zai-xiang-mu-kai-fa-zhong-de-ying-yong-xian-shang-gu-zhang-ding-wei/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Arthas在项目开发中的应用 - 线上故障定位","url":"https://imyzt.top/post/arthas-zai-xiang-mu-kai-fa-zhong-de-ying-yong-xian-shang-gu-zhang-ding-wei/","description":"介绍 Arthas 是Alibaba开源的Java诊断工具，深受开发者喜爱。在线排查问题，无需重启；动态跟踪Java代码；实时监控JVM状态。 Arthas 支持JDK 6+，支持Linux/Mac/Windows，采用命令行交互模式，同时提供丰富的 Tab 自动补全功能，进一步方便进行\u0026hellip;","datePublished":"2021-07-10T16:09:12+08:00","dateModified":"2026-09-04T20:43:06+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Arthas在项目开发中的应用 - 线上故障定位","url":"https://imyzt.top/post/arthas-zai-xiang-mu-kai-fa-zhong-de-ying-yong-xian-shang-gu-zhang-ding-wei/","description":"介绍 Arthas 是Alibaba开源的Java诊断工具，深受开发者喜爱。在线排查问题，无需重启；动态跟踪Java代码；实时监控JVM状态。 Arthas 支持JDK 6+，支持Linux/Mac/Windows，采用命令行交互模式，同时提供丰富的 Tab 自动补全功能，进一步方便进行\u0026hellip;","datePublished":"2021-07-10T16:09:12+08:00","dateModified":"2026-09-04T20:43:06+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/arthas-zai-xiang-mu-kai-fa-zhong-de-ying-yong-xian-shang-gu-zhang-ding-wei/","name":"Arthas在项目开发中的应用 - 线上故障定位","position":2}]}</script>
 <meta property="og:title" content="Arthas在项目开发中的应用 - 线上故障定位">
 <meta property="og:description" content="介绍 Arthas 是Alibaba开源的Java诊断工具，深受开发者喜爱。在线排查问题，无需重启；动态跟踪Java代码；实时监控JVM状态。 Arthas 支持JDK 6+，支持Linux/Mac/Windows，采用命令行交互模式，同时提供丰富的 Tab 自动补全功能，进一步方便进行&amp;hellip;">
 <meta property="og:url" content="https://imyzt.top/post/arthas-zai-xiang-mu-kai-fa-zhong-de-ying-yong-xian-shang-gu-zhang-ding-wei/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/arthas-zai-xiang-mu-kai-fa-zhong-de-ying-yong-xian-shang-gu-zhang-ding-wei/">
 <meta name="twitter:title" content="Arthas在项目开发中的应用 - 线上故障定位">
 <meta name="twitter:description" content="介绍 Arthas 是Alibaba开源的Java诊断工具，深受开发者喜爱。在线排查问题，无需重启；动态跟踪Java代码；实时监控JVM状态。 Arthas 支持JDK 6+，支持Linux/Mac/Windows，采用命令行交互模式，同时提供丰富的 Tab 自动补全功能，进一步方便进行&amp;hellip;">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -211,11 +211,11 @@
   
 
   <div class="article-content">
-    <h1 id="heading">介绍</h1>
+    <h1 id="介绍">介绍</h1>
 <p><img src="https://imyzt.top/post-images/1722136355320.png" alt="" /></p>
 <p>Arthas 是Alibaba开源的Java诊断工具，深受开发者喜爱。在线排查问题，无需重启；动态跟踪Java代码；实时监控JVM状态。<br />
 Arthas 支持JDK 6+，支持Linux/Mac/Windows，采用命令行交互模式，同时提供丰富的 Tab 自动补全功能，进一步方便进行问题的定位和诊断。</p>
-<h2 id="arthas">Arthas能为我们解决哪些问题</h2>
+<h2 id="arthas能为我们解决哪些问题">Arthas能为我们解决哪些问题</h2>
 <ol>
 <li>这个类从哪个 jar 包加载的？为什么会报各种类相关的 Exception？</li>
 <li>我改的代码为什么没有执行到？难道是我没 commit？分支搞错了？</li>
@@ -224,7 +224,7 @@ Arthas 支持JDK 6+，支持Linux/Mac/Windows，采用命令行交互模式，�
 <li>是否有一个全局视角来查看系统的运行状况？</li>
 <li>有什么办法可以监控到JVM的实时运行状态？</li>
 </ol>
-<h2 id="skywalking">与SkyWalking的区别</h2>
+<h2 id="与skywalking的区别">与SkyWalking的区别</h2>
 <p>Skywalking是一个可观测性分析平台（Observability Analysis Platform，OAP）和一个应用性能管理（Application Performance Management，APM）系统。</p>
 <h1 id="quick-start">Quick Start</h1>
 <ol>
@@ -246,10 +246,10 @@ Arthas 支持JDK 6+，支持Linux/Mac/Windows，采用命令行交互模式，�
 <p>执行dashboard，将展示当前进程的信息。如图：<br />
 通过此命令可以查看JVM的堆内存情况，以及活跃线程、JVM基本信息等内容。<br />
 <img src="https://imyzt.top/post-images/1722136372698.png" alt="" /></p>
-<h3 id="jad">jad反编译代码</h3>
+<h3 id="jad反编译代码">jad反编译代码</h3>
 <p>通过jad指令，反编译class<br />
 <img src="https://imyzt.top/post-images/1722136380342.png" alt="" /></p>
-<h3 id="watch">watch方法执行数据观测（查看函数入参和返回值）</h3>
+<h3 id="watch方法执行数据观测查看函数入参和返回值">watch方法执行数据观测（查看函数入参和返回值）</h3>
 <p>通过模拟对入参 *2 的程序，反应watch的强大。</p>
 <p><img src="https://imyzt.top/post-images/1722136387106.png" alt="" /></p>
 <p>通过watch命令，监听方法的一切行为。watch的参数比较多，以下摘抄自官网：</p>
@@ -300,7 +300,7 @@ Arthas 支持JDK 6+，支持Linux/Mac/Windows，采用命令行交互模式，�
 </tbody>
 </table>
 <p><img src="https://imyzt.top/post-images/1722136394130.png" alt="" /></p>
-<h3 id="monitor">monitor方法执行监控（什么时候执行了）</h3>
+<h3 id="monitor方法执行监控什么时候执行了">monitor方法执行监控（什么时候执行了）</h3>
 <table>
 <thead>
 <tr>
@@ -340,20 +340,20 @@ Arthas 支持JDK 6+，支持Linux/Mac/Windows，采用命令行交互模式，�
 <img src="https://imyzt.top/post-images/1722136401218.png" alt="" /></p>
 <p>通过表达式过滤不需要的请求方法调用。<br />
 <img src="https://imyzt.top/post-images/1722136409477.png" alt="" /></p>
-<h3 id="trace">trace方法内部调用路径，输出方法路径上的节点耗时（我调用了谁）</h3>
+<h3 id="trace方法内部调用路径输出方法路径上的节点耗时我调用了谁">trace方法内部调用路径，输出方法路径上的节点耗时（我调用了谁）</h3>
 <p><code>trace top.imyzt.learning.arthas.arthaswebdemo.web.controller.IndexController index</code></p>
 <p>因为代价比较高（这属于skywarking的工作范围），trace默认只支持一层的耗时分析。但官网提供了多层trace的方法，具体见：https://arthas.aliyun.com/doc/trace.html</p>
 <p><img src="https://imyzt.top/post-images/1722136417885.png" alt="" /><br />
 <img src="https://imyzt.top/post-images/1722136422365.png" alt="" /></p>
-<h3 id="stack">stack方法输出当前方法被调用的调用路径（谁调用了我）</h3>
+<h3 id="stack方法输出当前方法被调用的调用路径谁调用了我">stack方法输出当前方法被调用的调用路径（谁调用了我）</h3>
 <p><code>stack top.imyzt.learning.arthas.arthaswebdemo.web.controller.IndexController getResult -n 3</code></p>
 <p><img src="https://imyzt.top/post-images/1722136451605.png" alt="" /></p>
 <p>tt 记录方法请求的信息，方便重做请求和查看结果<br />
 方法执行数据的时空隧道，记录下指定方法每次调用的入参和返回信息，并能对这些不同的时间下调用进行观测<br />
 watch指令复杂，通过tt记录请求的信息后面可以针对性分析</p>
 <p><img src="https://imyzt.top/post-images/1722136456891.png" alt="" /></p>
-<h2 id="2-">2. 进阶操作</h2>
-<h3 id="heading-1">热加载代码</h3>
+<h2 id="2-进阶操作">2. 进阶操作</h2>
+<h3 id="热加载代码">热加载代码</h3>
 <p>首先声明：在生产环境热更新代码是不很不好的行为。<br />
 但是肯定有它使用的场景。</p>
 <p>涉及到几个命令：</p>
@@ -391,14 +391,14 @@ watch指令复杂，通过tt记录请求的信息后面可以针对性分析</p>
 <p><code>redefine /tmp/top/imyzt/learning/arthas/arthaswebdemo/web/controller/IndexController.class</code></p>
 <p>全流程<br />
 <img src="https://imyzt.top/post-images/1722136472731.png" alt="" /></p>
-<h2 id="profilerfire">profiler:fire:图</h2>
+<h2 id="profiler图">profiler🔥图</h2>
 <p>通过 profiler start/stop 获得一份程序的火焰图<br />
 <img src="https://imyzt.top/post-images/1722136500580.png" alt="" /><br />
 <img src="https://imyzt.top/post-images/1722136504657.png" alt="" /></p>
-<h3 id="heading-2">火焰图查看工具</h3>
+<h3 id="火焰图查看工具">火焰图查看工具</h3>
 <p>JDK JMC：https://github.com/openjdk/jmc<br />
 JProfiler(付费)： <a href="https://www.ej-technologies.com/download/jprofiler/files">https://www.ej-technologies.com/download/jprofiler/files</a></p>
-<h3 id="heading-3">如何读懂火焰图？</h3>
+<h3 id="如何读懂火焰图">如何读懂火焰图？</h3>
 <p>如何读懂火焰图? - 阮一峰的网络日志<br />
 使用arthas+jprofiler做复杂链路分析 · Issue #1416 · alibaba/arthas</p>
 <ol start="3">
@@ -406,7 +406,7 @@ JProfiler(付费)： <a href="https://www.ej-technologies.com/download/jprofiler
 </ol>
 <p><a href="https://arthas.aliyun.com/doc/advanced-use.html">https://arthas.aliyun.com/doc/advanced-use.html</a><br />
 <a href="https://arthas.aliyun.com/doc/commands.html">https://arthas.aliyun.com/doc/commands.html</a></p>
-<h1 id="heading-4">常用使用场景分析和讨论</h1>
+<h1 id="常用使用场景分析和讨论">常用使用场景分析和讨论</h1>
 <p>同传统方式进行对比，最大的目的是为了解决目前低效的生产环境问题排查方式。</p>
 <ol>
 <li>通过watch观察方法入参，是否可以客户反馈使用出了问题，但是又不知道小程序发过来的请求具体是啥？</li>
@@ -415,7 +415,7 @@ JProfiler(付费)： <a href="https://www.ej-technologies.com/download/jprofiler
 <li>通过后台异步任务，观察定时周期出现问题的代码，阿里描述：当线上出现偶发的问题，比如需要watch某个条件，而这个条件一天可能才会出现一次时，异步后台任务就派上用场了，详情请参考这里</li>
 </ol>
 <p>以上描述的操作虽然能解决很多问题，但是是否面临着一个更大的问题？</p>
-<h1 id="heading-5">适合生产环境的实践</h1>
+<h1 id="适合生产环境的实践">适合生产环境的实践</h1>
 <ol>
 <li>Web_Console</li>
 </ol>
@@ -433,7 +433,7 @@ JProfiler(付费)： <a href="https://www.ej-technologies.com/download/jprofiler
 <img src="https://imyzt.top/post-images/1722136536317.png" alt="" /><br />
 <img src="https://imyzt.top/post-images/1722136540359.png" alt="" /></p>
 <p>通过上面的操作，虽然免去了去生产环境机器直接操作arthas这种不现实的问题，但是在Web界面操作还有一个问题，就是谁给我们绑定执行 java -jar arthas-boot.jar &ndash;tunnel-server &lsquo;ws://127.0.0.1:7777/ws&rsquo; 这个命令呢&hellip;&hellip;.</p>
-<h1 id="springboot">与SpringBoot集成，更适合生产环境的实践</h1>
+<h1 id="与springboot集成更适合生产环境的实践">与SpringBoot集成，更适合生产环境的实践</h1>
 <ol>
 <li>增加Maven依赖</li>
 </ol>
@@ -467,37 +467,37 @@ arthas.telnet-port=-1
 <img src="https://imyzt.top/post-images/1722136552794.png" alt="" /></p>
 </li>
 </ol>
-<h2 id="heading-6">对性能的影响</h2>
+<h2 id="对性能的影响">对性能的影响</h2>
 <p>通过spring-boot-starter的方式，在应用启动时，就对进程自动完成了attach，对于性能方面的影响是不大的，下面有两个官方的回复，从原理是解释了这个问题。</p>
-<h2 id="heading-7">开发团队回复：</h2>
+<h2 id="开发团队回复">开发团队回复：</h2>
 <p>目前arthas-spring-boot-starter方式是长期启动状态，对程序的性能有什么影响吗？ · Issue #1843 · alibaba/arthas<br />
 是否进行过性能评估，attach之后对原进程性能有多大的影响呢 · Issue #44 · alibaba/arthas</p>
-<h1 id="heading-8">如何记住各种命令</h1>
+<h1 id="如何记住各种命令">如何记住各种命令</h1>
 <p><a href="https://arthas.aliyun.com/doc/idea-plugin.html">https://arthas.aliyun.com/doc/idea-plugin.html</a></p>
-<h1 id="heading-9">遇到的一些坑</h1>
-<h2 id="pid1attach">Pid=1无法Attach</h2>
+<h1 id="遇到的一些坑">遇到的一些坑</h1>
+<h2 id="pid1无法attach">Pid=1无法Attach</h2>
 <p>linux保护机制，jstack无法attach住pid&lt;=5的进程，arthas也无法使用，通用解决方案是使用tini挂载java进程。<br />
 <a href="https://github.com/alibaba/arthas/issues/362">https://github.com/alibaba/arthas/issues/362</a></p>
-<h2 id="arthas-1">Arthas端口问题</h2>
+<h2 id="arthas端口问题">Arthas端口问题</h2>
 <p>应用被Arthas-Boot attch之后，包括应用本身的端口，同时还会监听另外两个端口：<br />
 默认情况下，Arthas的Telnet端口是3658，HTTP端口是8563，这个常常让用户迷惑。在新版本里，在3658端口同时支持Telnet/HTTP协议。<br />
 在浏览器里访问 http://localhost:3658/ 也可以访问到Web Console了。<br />
 在后续的版本里，考虑默认只侦听 3658端口，减少用户的配置项。</p>
 <p>当启动tunnel-server后，8080与7777端口也被监听。</p>
-<h2 id="skywalking-1">与Skywalking的兼容性问题</h2>
+<h2 id="与skywalking的兼容性问题">与Skywalking的兼容性问题</h2>
 <p>java.lang.ClassFormatError: null、skywalking arthas 兼容使用<br />
 当出现这个错误日志java.lang.ClassFormatError: null,通常情况下都是被其他字节码工具修改过与arthas修改字节码不兼容。<br />
 比如: 使用 skywalking V8.1.0 以下版本 无法trace、watch 被skywalking agent 增强过的类, V8.1.0 以上版本可以兼容使用,更多参考skywalking配置 skywalking compatible with other javaagent bytecode processing。</p>
-<h2 id="jvm">JVM版本问题</h2>
+<h2 id="jvm版本问题">JVM版本问题</h2>
 <p><a href="https://github.com/alibaba/arthas/issues/1519">启动Arthas的Java版本和启动应用的Java版本要保持一致</a></p>
-<h1 id="heading-10">推荐文章</h1>
+<h1 id="推荐文章">推荐文章</h1>
 <ol>
 <li>Arthas源码学习-1_慢一拍的coder-CSDN博客</li>
 <li>Arthas Tutorials</li>
 <li><a href="https://mp.weixin.qq.com/s/NZ5k9htzaak-yMR0UdCoZQ">工商银行打造在线诊断平台的探索与实践</a></li>
 </ol>
-<h1 id="arthas-2">Arthas使用到的技术</h1>
-<h2 id="arthas-3">Arthas运行原理</h2>
+<h1 id="arthas使用到的技术">Arthas使用到的技术</h1>
+<h2 id="arthas运行原理">Arthas运行原理</h2>
 <p>tt命令探究</p>
 <ol>
 <li>执行 tt -t top.imyzt.learning.arthas.arthaswebdemo.web.controller.IndexController index</li>
@@ -638,6 +638,6 @@ arthas.telnet-port=-1
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

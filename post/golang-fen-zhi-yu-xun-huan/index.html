@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>golang分支与循环 | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="golang分支与循环" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="if分支语句 普通if resp, err := http.Get(url) if err != nil { log.Fatal(fmt.Sprintf(&amp;quot;请求异常, url: %s&amp;quot;, url)) } else if { } else { } 赋值if var nameList []string if err := json.Unmars...">
 <link rel="canonical" href="https://imyzt.top/post/golang-fen-zhi-yu-xun-huan/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"golang分支与循环","url":"https://imyzt.top/post/golang-fen-zhi-yu-xun-huan/","description":"if分支语句 普通if resp, err := http.Get(url) if err != nil { log.Fatal(fmt.Sprintf(\u0026quot;请求异常, url: %s\u0026quot;, url)) } else if { } else { } 赋值if var nameList []string if err := json.Unmars...","datePublished":"2020-08-13T22:07:59+08:00","dateModified":"2026-09-04T20:43:06+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"golang分支与循环","url":"https://imyzt.top/post/golang-fen-zhi-yu-xun-huan/","description":"if分支语句 普通if resp, err := http.Get(url) if err != nil { log.Fatal(fmt.Sprintf(\u0026quot;请求异常, url: %s\u0026quot;, url)) } else if { } else { } 赋值if var nameList []string if err := json.Unmars...","datePublished":"2020-08-13T22:07:59+08:00","dateModified":"2026-09-04T20:43:06+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/golang-fen-zhi-yu-xun-huan/","name":"golang分支与循环","position":2}]}</script>
 <meta property="og:title" content="golang分支与循环">
 <meta property="og:description" content="if分支语句 普通if resp, err := http.Get(url) if err != nil { log.Fatal(fmt.Sprintf(&amp;quot;请求异常, url: %s&amp;quot;, url)) } else if { } else { } 赋值if var nameList []string if err := json.Unmars...">
 <meta property="og:url" content="https://imyzt.top/post/golang-fen-zhi-yu-xun-huan/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/golang-fen-zhi-yu-xun-huan/">
 <meta name="twitter:title" content="golang分支与循环">
 <meta name="twitter:description" content="if分支语句 普通if resp, err := http.Get(url) if err != nil { log.Fatal(fmt.Sprintf(&amp;quot;请求异常, url: %s&amp;quot;, url)) } else if { } else { } 赋值if var nameList []string if err := json.Unmars...">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -211,8 +211,8 @@
   
 
   <div class="article-content">
-    <h2 id="if">if分支语句</h2>
-<h3 id="if-1">普通if</h3>
+    <h2 id="if分支语句">if分支语句</h2>
+<h3 id="普通if">普通if</h3>
 <pre><code>resp, err := http.Get(url)
 if err != nil {
   log.Fatal(fmt.Sprintf(&quot;请求异常, url: %s&quot;, url))
@@ -220,14 +220,14 @@ if err != nil {
 } else {
 }
 </code></pre>
-<h3 id="if-2">赋值if</h3>
+<h3 id="赋值if">赋值if</h3>
 <pre><code>var nameList []string
 if err := json.Unmarshal([]byte(jsonData), &amp;nameList); err != nil {
   log.Fatal(err)
 }
 </code></pre>
-<h2 id="switch">switch分支语句</h2>
-<h3 id="switch-1">普通switch</h3>
+<h2 id="switch分支语句">switch分支语句</h2>
+<h3 id="普通switch">普通switch</h3>
 <pre><code>func main()  {
 
 	// 普通switch
@@ -242,7 +242,7 @@ if err := json.Unmarshal([]byte(jsonData), &amp;nameList); err != nil {
 		fmt.Println(&quot;default&quot;)
 	}
 </code></pre>
-<h3 id="switch-2">判断switch</h3>
+<h3 id="判断switch">判断switch</h3>
 <p>很神奇，可以代替多个if条件判断</p>
 <pre><code>// 省略变量, 相当于作用于bool类型
 func main() {
@@ -264,7 +264,7 @@ console
 
 age &gt; 10
 </code></pre>
-<h3 id="switch-3">赋值switch</h3>
+<h3 id="赋值switch">赋值switch</h3>
 <pre><code>func main()  {
 
 	switch name := &quot;shenzhen&quot;; name {
@@ -277,7 +277,7 @@ age &gt; 10
 	}
 }
 </code></pre>
-<h3 id="switch-4">带跳出的switch</h3>
+<h3 id="带跳出的switch">带跳出的switch</h3>
 <p>golang的switch case自带一个break<br />
 如果需要向下执行可以使用fallthrough</p>
 <pre><code>func main()  {
@@ -315,13 +315,13 @@ gd2
 深圳3
 广州
 </code></pre>
-<h2 id="for">for循环语句</h2>
+<h2 id="for循环语句">for循环语句</h2>
 <pre><code>for (init; condition; post) {}
 
 Init: 初始化，只执行一次
 condition: bool类型，
 </code></pre>
-<h3 id="for-1">普通for</h3>
+<h3 id="普通for">普通for</h3>
 <pre><code>func main()  {
 
 	for i := 0; i &lt; 5; i ++ {
@@ -329,7 +329,7 @@ condition: bool类型，
 	}
 }
 </code></pre>
-<h3 id="for-2">外部初始化for</h3>
+<h3 id="外部初始化for">外部初始化for</h3>
 <pre><code>func main() {
 	i := 0
 	for i &lt;= 5 {
@@ -338,14 +338,14 @@ condition: bool类型，
 	}
 }
 </code></pre>
-<h3 id="heading">死循环</h3>
+<h3 id="死循环">死循环</h3>
 <pre><code>func main() {
 	for {
 		fmt.Println()
 	}
 }
 </code></pre>
-<h3 id="for-3">for循环中的跳转</h3>
+<h3 id="for循环中的跳转">for循环中的跳转</h3>
 <pre><code>func main() {
 
 	for i := 1; i &lt;= 5; i++ {
@@ -375,7 +375,7 @@ condition: bool类型，
 	}
 }
 </code></pre>
-<h3 id="for-4">for循环实现冒泡</h3>
+<h3 id="for循环实现冒泡">for循环实现冒泡</h3>
 <pre><code>升序冒泡
 func main() {
 
@@ -408,7 +408,7 @@ console:
 5
 22
 </code></pre>
-<h2 id="return">return跳出语句</h2>
+<h2 id="return跳出语句">return跳出语句</h2>
 <pre><code>func main() {
 
 	returnTest(1)
@@ -554,6 +554,6 @@ func returnTest(i uint) {
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>synchronized | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="synchronized" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="synchronized的两种用法 对象锁 包括方法锁(默认锁对象为this当前实例对象)和同步代码块锁(自己指定锁对象) 类锁 指synchronized修饰 static方法 或指定锁对象为 Class对象 对象锁 同步代码块 使用 this 锁定代码块 public class SynchronizedObjec...">
 <link rel="canonical" href="https://imyzt.top/post/synchronized/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"synchronized","url":"https://imyzt.top/post/synchronized/","description":"synchronized的两种用法 对象锁 包括方法锁(默认锁对象为this当前实例对象)和同步代码块锁(自己指定锁对象) 类锁 指synchronized修饰 static方法 或指定锁对象为 Class对象 对象锁 同步代码块 使用 this 锁定代码块 public class SynchronizedObjec...","datePublished":"2019-02-14T18:43:28+08:00","dateModified":"2026-09-04T20:43:07+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"synchronized","url":"https://imyzt.top/post/synchronized/","description":"synchronized的两种用法 对象锁 包括方法锁(默认锁对象为this当前实例对象)和同步代码块锁(自己指定锁对象) 类锁 指synchronized修饰 static方法 或指定锁对象为 Class对象 对象锁 同步代码块 使用 this 锁定代码块 public class SynchronizedObjec...","datePublished":"2019-02-14T18:43:28+08:00","dateModified":"2026-09-04T20:43:07+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/synchronized/","name":"synchronized","position":2}]}</script>
 <meta property="og:title" content="synchronized">
 <meta property="og:description" content="synchronized的两种用法 对象锁 包括方法锁(默认锁对象为this当前实例对象)和同步代码块锁(自己指定锁对象) 类锁 指synchronized修饰 static方法 或指定锁对象为 Class对象 对象锁 同步代码块 使用 this 锁定代码块 public class SynchronizedObjec...">
 <meta property="og:url" content="https://imyzt.top/post/synchronized/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/synchronized/">
 <meta name="twitter:title" content="synchronized">
 <meta name="twitter:description" content="synchronized的两种用法 对象锁 包括方法锁(默认锁对象为this当前实例对象)和同步代码块锁(自己指定锁对象) 类锁 指synchronized修饰 static方法 或指定锁对象为 Class对象 对象锁 同步代码块 使用 this 锁定代码块 public class SynchronizedObjec...">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -211,7 +211,7 @@
   
 
   <div class="article-content">
-    <h1 id="synchronized">synchronized的两种用法</h1>
+    <h1 id="synchronized的两种用法">synchronized的两种用法</h1>
 <ol>
 <li>对象锁</li>
 </ol>
@@ -224,9 +224,9 @@
 <blockquote>
 <p>指synchronized修饰 <strong>static方法</strong> 或指定锁对象为 <strong>Class对象</strong></p>
 </blockquote>
-<h1 id="heading">对象锁</h1>
-<h2 id="heading-1">同步代码块</h2>
-<h3 id="-this-">使用 this 锁定代码块</h3>
+<h1 id="对象锁">对象锁</h1>
+<h2 id="同步代码块">同步代码块</h2>
+<h3 id="使用-this-锁定代码块">使用 this 锁定代码块</h3>
 <pre><code>public class SynchronizedObjectCodeBlock2 implements Runnable {
 
     static SynchronizedObjectCodeBlock2 codeBlock2 = new SynchronizedObjectCodeBlock2();
@@ -270,7 +270,7 @@ Thread-0, lock2 部分执行结束
 Thread-1, lock2 部分执行结束
 finished
 </code></pre>
-<h3 id="-">使用 自定义锁对象</h3>
+<h3 id="使用-自定义锁对象">使用 自定义锁对象</h3>
 <pre><code>public class SynchronizedObjectCodeBlock2 implements Runnable {
 
     static SynchronizedObjectCodeBlock2 codeBlock2 = new SynchronizedObjectCodeBlock2();
@@ -330,8 +330,8 @@ Thread-0, lock2 部分执行结束</strong><br />
 我是lock2, 我叫Thread-1<br />
 Thread-1, lock2 部分执行结束<br />
 finished</p>
-<h2 id="heading-2">方法锁</h2>
-<h3 id="heading-3">代码展示</h3>
+<h2 id="方法锁">方法锁</h2>
+<h3 id="代码展示">代码展示</h3>
 <pre><code>public class SynchronizedObjectMethod3 implements Runnable {
 
     public static void main(String[] args) {
@@ -361,7 +361,7 @@ finished</p>
     }
 }
 </code></pre>
-<h3 id="heading-4">运行结果:</h3>
+<h3 id="运行结果">运行结果:</h3>
 <blockquote>
 <p>使用synchronized修饰一个成员方法, 该方法会根据实例依次执行.<br />
 对象锁的方法修饰符形式, threadName=Thread-0<br />
@@ -369,15 +369,15 @@ Thread-0运行结束<br />
 对象锁的方法修饰符形式, threadName=Thread-1<br />
 Thread-1运行结束</p>
 </blockquote>
-<h1 id="heading-5">类锁</h1>
-<h2 id="heading-6">概念:</h2>
+<h1 id="类锁">类锁</h1>
+<h2 id="概念">概念:</h2>
 <ol>
 <li>只有一个Class对象: Java类可能会有很多个实例对象, 但是只有一个Class对象</li>
 <li>本质: 所谓的类锁, 实质上是Class对象的锁而已</li>
 <li>用法和效果: 类锁只能在同一时刻被同一对象拥有</li>
 </ol>
-<h2 id="heading-7">同步一个全局方法</h2>
-<h3 id="heading-8">代码展示</h3>
+<h2 id="同步一个全局方法">同步一个全局方法</h2>
+<h3 id="代码展示-1">代码展示</h3>
 <pre><code>public class SynchronizedClassStatic4 implements Runnable {
 
     static SynchronizedClassStatic4 instance1 = new SynchronizedClassStatic4();
@@ -415,7 +415,7 @@ Thread-1运行结束</p>
     }
 }
 </code></pre>
-<h3 id="heading-9">运行结果:</h3>
+<h3 id="运行结果-1">运行结果:</h3>
 <blockquote>
 <p>使用synchronized修饰一个全局方法(static修饰), synchronized默认使用类作为锁对象<br />
 我是类锁的第一种形式: static形式, 我叫 Thread-0<br />
@@ -424,8 +424,8 @@ Thread-0运行结束<br />
 Thread-1运行结束<br />
 finished</p>
 </blockquote>
-<h2 id="heading-10">类锁同步一个代码块</h2>
-<h3 id="heading-11">代码展示</h3>
+<h2 id="类锁同步一个代码块">类锁同步一个代码块</h2>
+<h3 id="代码展示-2">代码展示</h3>
 <pre><code>public class SynchronizedClassClass5 implements Runnable {
 
     static SynchronizedClassClass5 instance1 = new SynchronizedClassClass5();
@@ -467,12 +467,12 @@ finished</p>
 
 }
 </code></pre>
-<h3 id="heading-12">运行结果:</h3>
+<h3 id="运行结果-2">运行结果:</h3>
 <blockquote>
-<p>尽管Thread使用的不同的instance对象, 但是使用了*.class类锁之后, 代码也会按照期望值运行.<br />
-类锁的第二种表现形式, synchronized(<em>.class)的形式, 这是Thread-0<br />
+<p>尽管Thread使用的不同的instance对象, 但是使用了<em>.class类锁之后, 代码也会按照期望值运行.<br />
+类锁的第二种表现形式, synchronized(</em>.class)的形式, 这是Thread-0<br />
 Thread-0运行结束<br />
-类锁的第二种表现形式, synchronized(</em>.class)的形式, 这是Thread-1<br />
+类锁的第二种表现形式, synchronized(*.class)的形式, 这是Thread-1<br />
 Thread-1运行结束<br />
 finished</p>
 </blockquote>
@@ -608,6 +608,6 @@ finished</p>
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

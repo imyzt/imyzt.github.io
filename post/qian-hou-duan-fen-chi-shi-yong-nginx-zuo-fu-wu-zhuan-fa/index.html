@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>前后端分离使用NGINX做服务转发 | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="前后端分离使用NGINX做服务转发" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="前言 前后端分离作为现在的大趋势，公司也开始了整合评估现有项目，打算对现有项目做前后端分离配置， 现阶段主要打算使用 NGINX 做前端静态的HTTP请求服务器，还包括对 WebSocket 内容的转发，当然还包括最主要的后台服务的负载均衡。 nginx配置 在nginx.conf中配置了 include /etc/nginx/sites-enabled 所以在 `sites&amp;hellip;">
 <link rel="canonical" href="https://imyzt.top/post/qian-hou-duan-fen-chi-shi-yong-nginx-zuo-fu-wu-zhuan-fa/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"前后端分离使用NGINX做服务转发","url":"https://imyzt.top/post/qian-hou-duan-fen-chi-shi-yong-nginx-zuo-fu-wu-zhuan-fa/","description":"前言 前后端分离作为现在的大趋势，公司也开始了整合评估现有项目，打算对现有项目做前后端分离配置， 现阶段主要打算使用 NGINX 做前端静态的HTTP请求服务器，还包括对 WebSocket 内容的转发，当然还包括最主要的后台服务的负载均衡。 nginx配置 在nginx.conf中配置了 include /etc/nginx/sites-enabled 所以在 `sites\u0026hellip;","datePublished":"2019-02-23T16:37:25+08:00","dateModified":"2026-09-04T20:43:07+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"前后端分离使用NGINX做服务转发","url":"https://imyzt.top/post/qian-hou-duan-fen-chi-shi-yong-nginx-zuo-fu-wu-zhuan-fa/","description":"前言 前后端分离作为现在的大趋势，公司也开始了整合评估现有项目，打算对现有项目做前后端分离配置， 现阶段主要打算使用 NGINX 做前端静态的HTTP请求服务器，还包括对 WebSocket 内容的转发，当然还包括最主要的后台服务的负载均衡。 nginx配置 在nginx.conf中配置了 include /etc/nginx/sites-enabled 所以在 `sites\u0026hellip;","datePublished":"2019-02-23T16:37:25+08:00","dateModified":"2026-09-04T20:43:07+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/qian-hou-duan-fen-chi-shi-yong-nginx-zuo-fu-wu-zhuan-fa/","name":"前后端分离使用NGINX做服务转发","position":2}]}</script>
 <meta property="og:title" content="前后端分离使用NGINX做服务转发">
 <meta property="og:description" content="前言 前后端分离作为现在的大趋势，公司也开始了整合评估现有项目，打算对现有项目做前后端分离配置， 现阶段主要打算使用 NGINX 做前端静态的HTTP请求服务器，还包括对 WebSocket 内容的转发，当然还包括最主要的后台服务的负载均衡。 nginx配置 在nginx.conf中配置了 include /etc/nginx/sites-enabled 所以在 `sites&amp;hellip;">
 <meta property="og:url" content="https://imyzt.top/post/qian-hou-duan-fen-chi-shi-yong-nginx-zuo-fu-wu-zhuan-fa/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/qian-hou-duan-fen-chi-shi-yong-nginx-zuo-fu-wu-zhuan-fa/">
 <meta name="twitter:title" content="前后端分离使用NGINX做服务转发">
 <meta name="twitter:description" content="前言 前后端分离作为现在的大趋势，公司也开始了整合评估现有项目，打算对现有项目做前后端分离配置， 现阶段主要打算使用 NGINX 做前端静态的HTTP请求服务器，还包括对 WebSocket 内容的转发，当然还包括最主要的后台服务的负载均衡。 nginx配置 在nginx.conf中配置了 include /etc/nginx/sites-enabled 所以在 `sites&amp;hellip;">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -211,9 +211,9 @@
   
 
   <div class="article-content">
-    <h1 id="heading">前言</h1>
+    <h1 id="前言">前言</h1>
 <p>前后端分离作为现在的大趋势，公司也开始了整合评估现有项目，打算对现有项目做前后端分离配置， 现阶段主要打算使用 <code>NGINX</code> 做前端静态的HTTP请求服务器，还包括对 <code>WebSocket</code> 内容的转发，当然还包括最主要的后台服务的负载均衡。</p>
-<h1 id="nginx">nginx配置</h1>
+<h1 id="nginx配置">nginx配置</h1>
 <p>在nginx.conf中配置了 <code>include /etc/nginx/sites-enabled</code> 所以在 <code>sites-enabled</code> 下面编写配置信息.</p>
 <pre><code>map $http_upgrade $connection_upgrade {  
 	default upgrade;  
@@ -302,7 +302,7 @@ server {
 }
 
 </code></pre>
-<h1 id="heading-1">总结</h1>
+<h1 id="总结">总结</h1>
 <p>配置中最关键的点在 <code>location  / {}</code> 节点, 其中的 <code>if</code> 判断, 如果是访问的 <code>ip:port/xxx</code> 带了任何内容, 就会转发到 <code>muti_instance_43</code> 中, 如果没有带内容(即访问的首页), 就会将其转发到配置好了的静态首页面.</p>
 
   </div>
@@ -436,6 +436,6 @@ server {
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

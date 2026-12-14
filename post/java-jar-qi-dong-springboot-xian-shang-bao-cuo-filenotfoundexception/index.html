@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>java -jar 启动Springboot线上报错FileNotFoundException | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="java -jar 启动Springboot线上报错FileNotFoundException" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="发现问题 今天在将项目打包放在线上后，遇到了一个问题，错误堆栈如下： java.io.FileNotFoundException: /tmp/tomcat.3411451253170172517.9998/work/Tomcat/localhost/ROOT/upload_95a9f6c4_32ff_4372_a19b_c447216971a3_00000017.tmp (No s...">
 <link rel="canonical" href="https://imyzt.top/post/java-jar-qi-dong-springboot-xian-shang-bao-cuo-filenotfoundexception/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"java -jar 启动Springboot线上报错FileNotFoundException","url":"https://imyzt.top/post/java-jar-qi-dong-springboot-xian-shang-bao-cuo-filenotfoundexception/","description":"发现问题 今天在将项目打包放在线上后，遇到了一个问题，错误堆栈如下： java.io.FileNotFoundException: /tmp/tomcat.3411451253170172517.9998/work/Tomcat/localhost/ROOT/upload_95a9f6c4_32ff_4372_a19b_c447216971a3_00000017.tmp (No s...","datePublished":"2018-11-29T17:03:11+08:00","dateModified":"2026-09-04T20:43:07+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"java -jar 启动Springboot线上报错FileNotFoundException","url":"https://imyzt.top/post/java-jar-qi-dong-springboot-xian-shang-bao-cuo-filenotfoundexception/","description":"发现问题 今天在将项目打包放在线上后，遇到了一个问题，错误堆栈如下： java.io.FileNotFoundException: /tmp/tomcat.3411451253170172517.9998/work/Tomcat/localhost/ROOT/upload_95a9f6c4_32ff_4372_a19b_c447216971a3_00000017.tmp (No s...","datePublished":"2018-11-29T17:03:11+08:00","dateModified":"2026-09-04T20:43:07+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/java-jar-qi-dong-springboot-xian-shang-bao-cuo-filenotfoundexception/","name":"java -jar 启动Springboot线上报错FileNotFoundException","position":2}]}</script>
 <meta property="og:title" content="java -jar 启动Springboot线上报错FileNotFoundException">
 <meta property="og:description" content="发现问题 今天在将项目打包放在线上后，遇到了一个问题，错误堆栈如下： java.io.FileNotFoundException: /tmp/tomcat.3411451253170172517.9998/work/Tomcat/localhost/ROOT/upload_95a9f6c4_32ff_4372_a19b_c447216971a3_00000017.tmp (No s...">
 <meta property="og:url" content="https://imyzt.top/post/java-jar-qi-dong-springboot-xian-shang-bao-cuo-filenotfoundexception/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/java-jar-qi-dong-springboot-xian-shang-bao-cuo-filenotfoundexception/">
 <meta name="twitter:title" content="java -jar 启动Springboot线上报错FileNotFoundException">
 <meta name="twitter:description" content="发现问题 今天在将项目打包放在线上后，遇到了一个问题，错误堆栈如下： java.io.FileNotFoundException: /tmp/tomcat.3411451253170172517.9998/work/Tomcat/localhost/ROOT/upload_95a9f6c4_32ff_4372_a19b_c447216971a3_00000017.tmp (No s...">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -211,7 +211,7 @@
   
 
   <div class="article-content">
-    <h2 id="heading">发现问题</h2>
+    <h2 id="发现问题">发现问题</h2>
 <p>今天在将项目打包放在线上后，遇到了一个问题，错误堆栈如下：</p>
 <pre><code>java.io.FileNotFoundException: /tmp/tomcat.3411451253170172517.9998/work/Tomcat/localhost/ROOT/upload_95a9f6c4_32ff_4372_a19b_c447216971a3_00000017.tmp (No such file or directory)
 	at java.io.FileInputStream.open0(Native Method)
@@ -229,13 +229,13 @@
 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
 	at java.lang.Thread.run(Thread.java:748)
 </code></pre>
-<h2 id="heading-1">分析问题</h2>
+<h2 id="分析问题">分析问题</h2>
 <p>代码逻辑主要是将摄像头传递过来的图片进行保存，在开发机win上面没有问题，并且在Linux线上，<strong>第一次报错</strong>，<strong>第二次不会报错</strong>，成功运行。</p>
-<h2 id="heading-2">寻找解决方案</h2>
+<h2 id="寻找解决方案">寻找解决方案</h2>
 <p>问题比较离奇，遂Google寻找解决方案。</p>
 <p>发现已经有大神遇到过此问题，并且给出了完整的解决方案和错误原理分析。<br />
 链接：<a href="https://blog.csdn.net/superlover_/article/details/80895946">superlovelei</a></p>
-<h2 id="heading-3">解决方案及总结</h2>
+<h2 id="解决方案及总结">解决方案及总结</h2>
 <p>虽然大神已经给出了原因，我再次再做一次表述吧。<br />
 在Linux系统中，通过java -jar 运行的项目，会在操作系统的 <code>/tmp/tomcat...</code> 目录下新建一个目录，上传的文件都会先临时存放在此，而由于linux的系统机制，如果<strong>超过10天</strong>没有操作过此文件目录，会将目录删除，所以如果当前linux主机第一次运行上传相关的程序或者很久（超过10天）没有操作过此临时目录，就会出现报错。</p>
 <p>而通过配置springboot的yml文件，修改server的配置文件，手动指定临时目录（不会被机制删除的路径），此问题就迎刃而解。</p>
@@ -375,6 +375,6 @@
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

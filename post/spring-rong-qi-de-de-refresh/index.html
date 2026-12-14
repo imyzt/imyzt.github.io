@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>Spring容器的的refresh() | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="Spring容器的的refresh()" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="Spring容器的的refresh()【创建刷新】 refresh()源码 public void refresh() throws BeansException, IllegalStateException { synchronized (this.startupShutdownMonitor) { StartupStep contextRefresh ...">
 <link rel="canonical" href="https://imyzt.top/post/spring-rong-qi-de-de-refresh/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Spring容器的的refresh()","url":"https://imyzt.top/post/spring-rong-qi-de-de-refresh/","description":"Spring容器的的refresh()【创建刷新】 refresh()源码 public void refresh() throws BeansException, IllegalStateException { synchronized (this.startupShutdownMonitor) { StartupStep contextRefresh ...","datePublished":"2021-04-10T16:11:13+08:00","dateModified":"2026-09-04T20:43:06+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Spring容器的的refresh()","url":"https://imyzt.top/post/spring-rong-qi-de-de-refresh/","description":"Spring容器的的refresh()【创建刷新】 refresh()源码 public void refresh() throws BeansException, IllegalStateException { synchronized (this.startupShutdownMonitor) { StartupStep contextRefresh ...","datePublished":"2021-04-10T16:11:13+08:00","dateModified":"2026-09-04T20:43:06+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/spring-rong-qi-de-de-refresh/","name":"Spring容器的的refresh()","position":2}]}</script>
 <meta property="og:title" content="Spring容器的的refresh()">
 <meta property="og:description" content="Spring容器的的refresh()【创建刷新】 refresh()源码 public void refresh() throws BeansException, IllegalStateException { synchronized (this.startupShutdownMonitor) { StartupStep contextRefresh ...">
 <meta property="og:url" content="https://imyzt.top/post/spring-rong-qi-de-de-refresh/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/spring-rong-qi-de-de-refresh/">
 <meta name="twitter:title" content="Spring容器的的refresh()">
 <meta name="twitter:description" content="Spring容器的的refresh()【创建刷新】 refresh()源码 public void refresh() throws BeansException, IllegalStateException { synchronized (this.startupShutdownMonitor) { StartupStep contextRefresh ...">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -212,7 +212,7 @@
 
   <div class="article-content">
     <p>Spring容器的的refresh()【创建刷新】</p>
-<h1 id="refresh">refresh()源码</h1>
+<h1 id="refresh源码">refresh()源码</h1>
 <pre><code>public void refresh() throws BeansException, IllegalStateException {
     synchronized (this.startupShutdownMonitor) {
         StartupStep contextRefresh = this.applicationStartup.start(&quot;spring.context.refresh&quot;);
@@ -258,14 +258,14 @@
     }
 }
 </code></pre>
-<h1 id="beanfactory">BeanFactory的创建及预准备工作</h1>
-<h2 id="1-preparerefresh-">1. prepareRefresh(); 刷新前的预处理</h2>
+<h1 id="beanfactory的创建及预准备工作">BeanFactory的创建及预准备工作</h1>
+<h2 id="1-preparerefresh-刷新前的预处理">1. prepareRefresh(); 刷新前的预处理</h2>
 <ol>
 <li>initPropertySources(); 初始化一些属性设置（空），子类可实现后自定义个性化的属性设置方法</li>
 <li>getEnvironment().validateRequiredProperties(); 校验属性的合法等</li>
 <li>this.earlyApplicationEvents = new LinkedHashSet&lt;&gt;(); 保存容器中的一些早期的事件</li>
 </ol>
-<h2 id="2-obtainfreshbeanfactory-beanfactory">2. obtainFreshBeanFactory(); 获取BeanFactory</h2>
+<h2 id="2-obtainfreshbeanfactory-获取beanfactory">2. obtainFreshBeanFactory(); 获取BeanFactory</h2>
 <ol>
 <li>refreshBeanFactory(); 刷新【创建】BeanFactory对象
 <ol>
@@ -283,7 +283,7 @@
 <li>getBeanFactory(); 返回刚才GenericApplicationContext创建的BeanFactory对象</li>
 <li>将创建的BeanFactory【DefaultListableBeanFactory】返回</li>
 </ol>
-<h2 id="3-preparebeanfactorybeanfactory-beanfactorybeanfactory">3. prepareBeanFactory(beanFactory); BeanFactory的预处理工作，对BeanFactory进行一些赋值设置</h2>
+<h2 id="3-preparebeanfactorybeanfactory-beanfactory的预处理工作对beanfactory进行一些赋值设置">3. prepareBeanFactory(beanFactory); BeanFactory的预处理工作，对BeanFactory进行一些赋值设置</h2>
 <ol>
 <li>设置BeanFactory的类加载器、支持表达式解析器&hellip;</li>
 <li>添加部分BeanPostProcessor【ApplicationContextAwareProcessor】</li>
@@ -300,12 +300,12 @@
 </ol>
 </li>
 </ol>
-<h2 id="4-postprocessbeanfactorybeanfactory-beanfactory">4. postProcessBeanFactory(beanFactory); BeanFactory准备工作完成后进行的后置处理工作</h2>
+<h2 id="4-postprocessbeanfactorybeanfactory-beanfactory准备工作完成后进行的后置处理工作">4. postProcessBeanFactory(beanFactory); BeanFactory准备工作完成后进行的后置处理工作</h2>
 <ol>
 <li>子类可以重写此方法在BeanFactory创建并预准备完成以后做进一步的设置。</li>
 </ol>
-<h1 id="beanfactory-1">BeanFactory后面的流程</h1>
-<h2 id="5-invokebeanfactorypostprocessorsbeanfactory-beanfactorybeanfactorypostprocessor">5. invokeBeanFactoryPostProcessors(beanFactory); 注册BeanFactory的后置处理器，执行BeanFactoryPostProcessor方法</h2>
+<h1 id="beanfactory后面的流程">BeanFactory后面的流程</h1>
+<h2 id="5-invokebeanfactorypostprocessorsbeanfactory-注册beanfactory的后置处理器执行beanfactorypostprocessor方法">5. invokeBeanFactoryPostProcessors(beanFactory); 注册BeanFactory的后置处理器，执行BeanFactoryPostProcessor方法</h2>
 <p>源代码位于：PostProcessorRegistrationDelegate#invokeBeanFactoryPostProcessors()</p>
 <p>BeanFactoryPostProcessor:</p>
 <ol>
@@ -318,9 +318,9 @@
 </ol>
 </li>
 </ol>
-<h3 id="beanfactorypostprocessor">执行BeanFactoryPostProcessor方法</h3>
+<h3 id="执行beanfactorypostprocessor方法">执行BeanFactoryPostProcessor方法</h3>
 <p>子接口[BeanDefinitionRegistryPostProcessor]具有最高优先级，其次再执行BeanFactoryPostProcessor的方法</p>
-<h4 id="beandefinitionregistrypostprocessor">先执行BeanDefinitionRegistryPostProcessor的方法</h4>
+<h4 id="先执行beandefinitionregistrypostprocessor的方法">先执行BeanDefinitionRegistryPostProcessor的方法</h4>
 <ol>
 <li>获取所有的BeanDefinitionRegistryPostProcessor</li>
 <li>先执行实现了PriorityOrdered优先级接口的BeanDefinitionRegistryPostProcessor
@@ -339,7 +339,7 @@
 </ol>
 </li>
 </ol>
-<h4 id="beanfactorypostprocessor-1">再执行BeanFactoryPostProcessor的方法</h4>
+<h4 id="再执行beanfactorypostprocessor的方法">再执行BeanFactoryPostProcessor的方法</h4>
 <ol>
 <li>获取所有的BeanFactoryPostProcessor</li>
 <li>先执行实现了PriorityOrdered优先级接口的BeanFactoryPostProcessor
@@ -358,7 +358,7 @@
 </ol>
 </li>
 </ol>
-<h2 id="6-registerbeanpostprocessorsbeanfactory-beanbean">6. registerBeanPostProcessors(beanFactory); 注册Bean的后置处理器，用于拦截Bean的整个创建过程</h2>
+<h2 id="6-registerbeanpostprocessorsbeanfactory-注册bean的后置处理器用于拦截bean的整个创建过程">6. registerBeanPostProcessors(beanFactory); 注册Bean的后置处理器，用于拦截Bean的整个创建过程</h2>
 <p>源代码位于：PostProcessorRegistrationDelegate#registerBeanPostProcessors()</p>
 <p>不同接口类型的BeanPostProcessor，在Bean创建前后的执行时机是不一样的</p>
 <ol>
@@ -395,7 +395,7 @@
 <li>最终注册一个ApplicationListenerDetector；再Bean创建完后检查是否是ApplicationListener，如果是则将其注册到上下文中<br />
 applicationContext.addApplicationListener((ApplicationListener<?>) bean);</li>
 </ol>
-<h2 id="7-initmessagesourcemessagesource">7. initMessageSource();初始化MessageSource组件（做国际化功能，消息绑定，消息解析）</h2>
+<h2 id="7-initmessagesource初始化messagesource组件做国际化功能消息绑定消息解析">7. initMessageSource();初始化MessageSource组件（做国际化功能，消息绑定，消息解析）</h2>
 <p>MessageSource按照区域，取出国际化配置文件中的某个key的值</p>
 <ol>
 <li>getBeanFactory();获取BeanFactory</li>
@@ -408,17 +408,17 @@ applicationContext.addApplicationListener((ApplicationListener<?>) bean);</li>
 <li>把创建好的MessageSource注册到容器中，后续可依赖注入<br />
 <code>beanFactory.registerSingleton(MESSAGE_SOURCE_BEAN_NAME, this.messageSource);</code></li>
 </ol>
-<h2 id="8-initapplicationeventmulticaster">8. initApplicationEventMulticaster();初始化事件派发器</h2>
+<h2 id="8-initapplicationeventmulticaster初始化事件派发器">8. initApplicationEventMulticaster();初始化事件派发器</h2>
 <ol>
 <li>获取BeanFactory</li>
 <li>从BeanFactory中获取ApplicationEventMulticaster的ApplicationEventMulticaster</li>
 <li>将创建的ApplicationEventMulticaster添加到BeanFactory中，后续可依赖注入</li>
 </ol>
-<h2 id="9-onrefresh-">9. onRefresh(); 留给子容器（子类）</h2>
+<h2 id="9-onrefresh-留给子容器子类">9. onRefresh(); 留给子容器（子类）</h2>
 <ol>
 <li>子类重写这个方法，在容器刷新的时候可以自定义逻辑；</li>
 </ol>
-<h2 id="10-registerlistenersapplicationlistener">10. registerListeners();将项目中所有的ApplicationListener注册到容器中</h2>
+<h2 id="10-registerlisteners将项目中所有的applicationlistener注册到容器中">10. registerListeners();将项目中所有的ApplicationListener注册到容器中</h2>
 <ol>
 <li>从applicationListeners属性中拿到之前步骤中所有的ApplicationListener，注册到事件派发器中</li>
 <li>从容器中拿到所有的ApplicationListener，注册到事件派发器中<br />
@@ -426,18 +426,18 @@ applicationContext.addApplicationListener((ApplicationListener<?>) bean);</li>
 <li>派发（调用）之前步骤产生的事件<br />
 <code>getApplicationEventMulticaster().multicastEvent(earlyEvent);</code></li>
 </ol>
-<h2 id="11-finishbeanfactoryinitializationbeanfactory-bean">11. finishBeanFactoryInitialization(beanFactory); 初始化所有剩下的单实例bean</h2>
-<h3 id="111-beanfactorypreinstantiatesingletons---bean">11.1 beanFactory.preInstantiateSingletons(); - 初始化剩下的单实例bean</h3>
-<h4 id="1111-bean">11.1.1 获取容器中的所有bean，依次进行初始化和创建对象</h4>
+<h2 id="11-finishbeanfactoryinitializationbeanfactory-初始化所有剩下的单实例bean">11. finishBeanFactoryInitialization(beanFactory); 初始化所有剩下的单实例bean</h2>
+<h3 id="111-beanfactorypreinstantiatesingletons-初始化剩下的单实例bean">11.1 beanFactory.preInstantiateSingletons(); - 初始化剩下的单实例bean</h3>
+<h4 id="1111-获取容器中的所有bean依次进行初始化和创建对象">11.1.1 获取容器中的所有bean，依次进行初始化和创建对象</h4>
 <pre><code>List&lt;String&gt; beanNames = new ArrayList&lt;&gt;(this.beanDefinitionNames);
 // Trigger initialization of all non-lazy singleton beans...
 for (String beanName : beanNames) {
 </code></pre>
-<h4 id="1112-beanrootbeandefinition">11.1.2 获取bean的定义信息RootBeanDefinition</h4>
+<h4 id="1112-获取bean的定义信息rootbeandefinition">11.1.2 获取bean的定义信息RootBeanDefinition</h4>
 <p><code>RootBeanDefinition bd = getMergedLocalBeanDefinition(beanName);</code></p>
-<h4 id="1113-bean">11.1.3 Bean不是抽象的，是单实例的，不是懒加载的</h4>
+<h4 id="1113-bean不是抽象的是单实例的不是懒加载的">11.1.3 Bean不是抽象的，是单实例的，不是懒加载的</h4>
 <p><code>!bd.isAbstract() &amp;&amp; bd.isSingleton() &amp;&amp; !bd.isLazyInit()</code></p>
-<h5 id="11131-factorybeanfactorybeanbean">11.1.3.1 判断是否是FactoryBean，是否是实现FactoryBean接口的bean</h5>
+<h5 id="11131-判断是否是factorybean是否是实现factorybean接口的bean">11.1.3.1 判断是否是FactoryBean，是否是实现FactoryBean接口的bean</h5>
 <ol>
 <li>如果是，则利用FactoryBean接口的<code>FactoryBean#getObject</code>获取对象</li>
 <li>如果不是，利用<code>getBean(beanName)</code>创建对象<br />
@@ -515,7 +515,7 @@ for (String beanName : beanNames) {
 </ol>
 </li>
 </ol>
-<h1 id="12-finishrefreshbeanfactoryioc">12. finishRefresh();完成BeanFactory的初始化创建工作，IOC容器就创建完成</h1>
+<h1 id="12-finishrefresh完成beanfactory的初始化创建工作ioc容器就创建完成">12. finishRefresh();完成BeanFactory的初始化创建工作，IOC容器就创建完成</h1>
 <ol>
 <li>
 <p>clearResourceCaches(); 清除上下文级别的资源缓存</p>
@@ -539,7 +539,7 @@ for (String beanName : beanNames) {
 <p>publishEvent(new ContextRefreshedEvent(this)); - 发布容器刷新完成事件</p>
 </li>
 </ol>
-<h1 id="heading">总结</h1>
+<h1 id="总结">总结</h1>
 <ol>
 <li>在Spring启动时，先会保存所有注册进来的Bean定义信息
 <ol>
@@ -703,6 +703,6 @@ for (String beanName : beanNames) {
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

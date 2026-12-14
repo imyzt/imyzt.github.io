@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>Spring 异步初始化 | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="Spring 异步初始化" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="在Spring6.2版本后，支持了异步初始化。 什么是异步初始化？见名知意，就是将Spring项目的初始化过程中的Bean通过异步加载的方式提高启动速度。 在业务系统中通常启动不会特别耗时，但也可以将系统启动过程中需要耗时初始化的Bean通过异步将其并行初始化，节省部分启动时间。本文作为学习Why哥文章之后的简单使用记录。 模拟初始化Bean耗时 ABean @S...">
 <link rel="canonical" href="https://imyzt.top/post/spring-yi-bu-chu-shi-hua/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Spring 异步初始化","url":"https://imyzt.top/post/spring-yi-bu-chu-shi-hua/","description":"在Spring6.2版本后，支持了异步初始化。 什么是异步初始化？见名知意，就是将Spring项目的初始化过程中的Bean通过异步加载的方式提高启动速度。 在业务系统中通常启动不会特别耗时，但也可以将系统启动过程中需要耗时初始化的Bean通过异步将其并行初始化，节省部分启动时间。本文作为学习Why哥文章之后的简单使用记录。 模拟初始化Bean耗时 ABean @S...","datePublished":"2024-05-22T21:39:45+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Spring 异步初始化","url":"https://imyzt.top/post/spring-yi-bu-chu-shi-hua/","description":"在Spring6.2版本后，支持了异步初始化。 什么是异步初始化？见名知意，就是将Spring项目的初始化过程中的Bean通过异步加载的方式提高启动速度。 在业务系统中通常启动不会特别耗时，但也可以将系统启动过程中需要耗时初始化的Bean通过异步将其并行初始化，节省部分启动时间。本文作为学习Why哥文章之后的简单使用记录。 模拟初始化Bean耗时 ABean @S...","datePublished":"2024-05-22T21:39:45+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/spring-yi-bu-chu-shi-hua/","name":"Spring 异步初始化","position":2}]}</script>
 <meta property="og:title" content="Spring 异步初始化">
 <meta property="og:description" content="在Spring6.2版本后，支持了异步初始化。 什么是异步初始化？见名知意，就是将Spring项目的初始化过程中的Bean通过异步加载的方式提高启动速度。 在业务系统中通常启动不会特别耗时，但也可以将系统启动过程中需要耗时初始化的Bean通过异步将其并行初始化，节省部分启动时间。本文作为学习Why哥文章之后的简单使用记录。 模拟初始化Bean耗时 ABean @S...">
 <meta property="og:url" content="https://imyzt.top/post/spring-yi-bu-chu-shi-hua/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/spring-yi-bu-chu-shi-hua/">
 <meta name="twitter:title" content="Spring 异步初始化">
 <meta name="twitter:description" content="在Spring6.2版本后，支持了异步初始化。 什么是异步初始化？见名知意，就是将Spring项目的初始化过程中的Bean通过异步加载的方式提高启动速度。 在业务系统中通常启动不会特别耗时，但也可以将系统启动过程中需要耗时初始化的Bean通过异步将其并行初始化，节省部分启动时间。本文作为学习Why哥文章之后的简单使用记录。 模拟初始化Bean耗时 ABean @S...">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -214,7 +214,7 @@
     <p>在Spring6.2版本后，支持了异步初始化。<br />
 什么是异步初始化？见名知意，就是将Spring项目的初始化过程中的Bean通过异步加载的方式提高启动速度。<br />
 在业务系统中通常启动不会特别耗时，但也可以将系统启动过程中需要耗时初始化的Bean通过异步将其并行初始化，节省部分启动时间。本文作为学习Why哥文章之后的简单使用记录。</p>
-<h1 id="bean">模拟初始化Bean耗时</h1>
+<h1 id="模拟初始化bean耗时">模拟初始化Bean耗时</h1>
 <ol>
 <li>ABean</li>
 </ol>
@@ -290,7 +290,7 @@ Seconds       %       Task name
 <li>小结<br />
 可以看到，在常规情况下，A和B Bean是串行初始化的，整个初始化耗时11.5s。</li>
 </ol>
-<h1 id="heading">异步初始化</h1>
+<h1 id="异步初始化">异步初始化</h1>
 <p>在Spring6.2版本中，<code>@Bean</code>注解引入了一个新的属性：<code>bootstrap</code>，默认<code>Bean.Bootstrap.DEFAULT</code>时为串行初始化，当指定为<code>Bean.Bootstrap.BACKGROUND</code>时，Spring会尝试异步初始化该Bean，但是需要配置一个名为<code>bootstrapExecutor</code>的线程池，用作异步初始化时所需的线程。<br />
 只需要将配置类稍作修改，就可以将指定的Bean进行异步初始化：</p>
 <pre><code class="language-java">@Configuration
@@ -326,7 +326,7 @@ Seconds       %       Task name
 6.740055683   100%    
 </code></pre>
 <p>可以看到启动时间从11.5s降为6.7s，效果十分显著，在部分需要依赖外部或已知需要耗时初始化的Bean，可以通过此方法进行优化。“我可以不用，你不能没有”。</p>
-<h1 id="heading-1">参考</h1>
+<h1 id="参考">参考</h1>
 <ol>
 <li><a href="https://mp.weixin.qq.com/s/FVHURjv5QZ3oYW4n8-kpLw">13年过去了，Spring官方竟然真的支持Bean的异步初始化了！</a></li>
 <li><a href="https://github.com/imyzt/learning-technology-code/tree/master/dive-in-springboot-projects/spring-async-startup">博客对应代码</a></li>
@@ -463,6 +463,6 @@ Seconds       %       Task name
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

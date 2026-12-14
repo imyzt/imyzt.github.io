@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>朋友圈存储从 600G 收口到 3G：位图与事件模型改造记录 | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="朋友圈存储从 600G 收口到 3G：位图与事件模型改造记录" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="朋友圈存储从 600G 收口到 3G：位图与事件模型改造记录 简单记录一次朋友圈存储治理：将原本约 600G 的明细模型切换为约 3G 的位图/事件模型，在保持业务结果一致的前提下，完成旧表停写、历史迁移和旧表清理。 下文表名、字段名均为示意代称，不对应线上真实命名。 问题现象 早期的朋友圈可见范围和互动数据，主要通过两张明细表保存： `t_visible_snapshot&amp;hellip;">
 <link rel="canonical" href="https://imyzt.top/post/peng-you-quan-cun-chu-cong-600g-shou-kou-dao-3gwei-tu-yu-shi-jian-mo-xing-gai-zao-ji-lu/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"朋友圈存储从 600G 收口到 3G：位图与事件模型改造记录","url":"https://imyzt.top/post/peng-you-quan-cun-chu-cong-600g-shou-kou-dao-3gwei-tu-yu-shi-jian-mo-xing-gai-zao-ji-lu/","description":"朋友圈存储从 600G 收口到 3G：位图与事件模型改造记录 简单记录一次朋友圈存储治理：将原本约 600G 的明细模型切换为约 3G 的位图/事件模型，在保持业务结果一致的前提下，完成旧表停写、历史迁移和旧表清理。 下文表名、字段名均为示意代称，不对应线上真实命名。 问题现象 早期的朋友圈可见范围和互动数据，主要通过两张明细表保存： `t_visible_snapshot\u0026hellip;","datePublished":"2026-04-21T20:56:40+08:00","dateModified":"2026-09-06T21:36:00+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"朋友圈存储从 600G 收口到 3G：位图与事件模型改造记录","url":"https://imyzt.top/post/peng-you-quan-cun-chu-cong-600g-shou-kou-dao-3gwei-tu-yu-shi-jian-mo-xing-gai-zao-ji-lu/","description":"朋友圈存储从 600G 收口到 3G：位图与事件模型改造记录 简单记录一次朋友圈存储治理：将原本约 600G 的明细模型切换为约 3G 的位图/事件模型，在保持业务结果一致的前提下，完成旧表停写、历史迁移和旧表清理。 下文表名、字段名均为示意代称，不对应线上真实命名。 问题现象 早期的朋友圈可见范围和互动数据，主要通过两张明细表保存： `t_visible_snapshot\u0026hellip;","datePublished":"2026-04-21T20:56:40+08:00","dateModified":"2026-09-06T21:36:00+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/peng-you-quan-cun-chu-cong-600g-shou-kou-dao-3gwei-tu-yu-shi-jian-mo-xing-gai-zao-ji-lu/","name":"朋友圈存储从 600G 收口到 3G：位图与事件模型改造记录","position":2}]}</script>
 <meta property="og:title" content="朋友圈存储从 600G 收口到 3G：位图与事件模型改造记录">
 <meta property="og:description" content="朋友圈存储从 600G 收口到 3G：位图与事件模型改造记录 简单记录一次朋友圈存储治理：将原本约 600G 的明细模型切换为约 3G 的位图/事件模型，在保持业务结果一致的前提下，完成旧表停写、历史迁移和旧表清理。 下文表名、字段名均为示意代称，不对应线上真实命名。 问题现象 早期的朋友圈可见范围和互动数据，主要通过两张明细表保存： `t_visible_snapshot&amp;hellip;">
 <meta property="og:url" content="https://imyzt.top/post/peng-you-quan-cun-chu-cong-600g-shou-kou-dao-3gwei-tu-yu-shi-jian-mo-xing-gai-zao-ji-lu/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/peng-you-quan-cun-chu-cong-600g-shou-kou-dao-3gwei-tu-yu-shi-jian-mo-xing-gai-zao-ji-lu/">
 <meta name="twitter:title" content="朋友圈存储从 600G 收口到 3G：位图与事件模型改造记录">
 <meta name="twitter:description" content="朋友圈存储从 600G 收口到 3G：位图与事件模型改造记录 简单记录一次朋友圈存储治理：将原本约 600G 的明细模型切换为约 3G 的位图/事件模型，在保持业务结果一致的前提下，完成旧表停写、历史迁移和旧表清理。 下文表名、字段名均为示意代称，不对应线上真实命名。 问题现象 早期的朋友圈可见范围和互动数据，主要通过两张明细表保存： `t_visible_snapshot&amp;hellip;">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -211,10 +211,10 @@
   
 
   <div class="article-content">
-    <h1 id="-600g--3g">朋友圈存储从 600G 收口到 3G：位图与事件模型改造记录</h1>
+    <h1 id="朋友圈存储从-600g-收口到-3g位图与事件模型改造记录">朋友圈存储从 600G 收口到 3G：位图与事件模型改造记录</h1>
 <p>简单记录一次朋友圈存储治理：将原本约 600G 的明细模型切换为约 3G 的位图/事件模型，在保持业务结果一致的前提下，完成旧表停写、历史迁移和旧表清理。</p>
 <p>下文表名、字段名均为示意代称，不对应线上真实命名。</p>
-<h2 id="heading">问题现象</h2>
+<h2 id="问题现象">问题现象</h2>
 <p>早期的朋友圈可见范围和互动数据，主要通过两张明细表保存：</p>
 <ul>
 <li><code>t_visible_snapshot_v1</code>（发布前可见明细）</li>
@@ -228,8 +228,8 @@
 <li>读写链路长期维护 old/new 两套模型，查询和排障复杂。</li>
 </ul>
 <p>问题的本质不是 SQL 不够快，而是用明细行表达集合的成本太高。</p>
-<h2 id="heading-1">新模型设计</h2>
-<h3 id="1-">1. 可见关系改为位图</h3>
+<h2 id="新模型设计">新模型设计</h2>
+<h3 id="1-可见关系改为位图">1. 可见关系改为位图</h3>
 <p>新模型使用 <code>t_visible_bitmap</code> 保存可见关系，核心字段可理解为：</p>
 <ul>
 <li><code>bitmap_before</code>：创建时可见客户集合</li>
@@ -239,7 +239,7 @@
 <pre><code class="language-text">touched = bitmap_before - bitmap_pending
 </code></pre>
 <p>这样无需在“发布后明细表”中重复保存完整客户明细。</p>
-<h3 id="2-">2. 点赞、评论改为事件表</h3>
+<h3 id="2-点赞评论改为事件表">2. 点赞、评论改为事件表</h3>
 <p>点赞和评论统一写入 <code>t_interact_event</code>，独立保存朋友圈、客户、互动类型和互动时间。</p>
 <p>新旧模型对比如下：</p>
 <table>
@@ -278,7 +278,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="heading-2">改造过程</h2>
+<h2 id="改造过程">改造过程</h2>
 <p>本次按“先切读、再切写、后清理”的顺序推进：</p>
 <ol>
 <li>将页面、接口、报表查询切换到位图和事件模型。</li>
@@ -286,8 +286,8 @@
 <li>分批把历史明细转换为位图和事件，按批次记录进度并校验结果。</li>
 <li>确认代码、配置、数据库对象和运行日志不再依赖旧表后，删除旧表索引及表本体。</li>
 </ol>
-<h2 id="heading-3">结果验证</h2>
-<h3 id="heading-4">存储空间</h3>
+<h2 id="结果验证">结果验证</h2>
+<h3 id="存储空间">存储空间</h3>
 <table>
 <thead>
 <tr>
@@ -320,7 +320,7 @@
 </tbody>
 </table>
 <p>业务主承载空间由约 <code>600G</code> 收口到约 <code>3G</code>，减少约 <code>597G</code>。旧索引清理阶段先释放约 <code>300G</code>，旧表清理后完成剩余空间回收。</p>
-<h3 id="heading-5">业务一致性</h3>
+<h3 id="业务一致性">业务一致性</h3>
 <p>抽样验证了以下结果：</p>
 <ul>
 <li>创建时可见客户集合一致。</li>
@@ -329,7 +329,7 @@
 <li>点赞、评论数量和互动时间保持可查询。</li>
 </ul>
 <p>因此，这次改造不是简单删除历史数据，而是用新的数据模型无损替代旧模型。</p>
-<h2 id="heading-6">总结</h2>
+<h2 id="总结">总结</h2>
 <p>朋友圈这次优化的关键，不是清理了多少行数据，而是改变了数据表达方式：</p>
 <pre><code class="language-text">明细行集合 -&gt; 位图集合
 重复明细   -&gt; 差集计算
@@ -468,6 +468,6 @@
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>Redis LUA基本使用 | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="Redis LUA基本使用" />
@@ -64,7 +64,7 @@
 
 <meta name="description" content="EVAL LUA redis.call 通过EVAL指令，使用 redis.call 执行LUA脚本，3指定的是，前三个参数是KEYS的，然后后面的是ARGV的。 LUA索引从1开始。 127.0.0.1:6379&amp;gt; EVAL &amp;quot;return redis.call(’SET', KEYS[2], ARGV[3])&amp;quot; 3 1 2 3 4 5 6 127.0.0.1...">
 <link rel="canonical" href="https://imyzt.top/post/redis-lua-ji-ben-shi-yong/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Redis LUA基本使用","url":"https://imyzt.top/post/redis-lua-ji-ben-shi-yong/","description":"EVAL LUA redis.call 通过EVAL指令，使用 redis.call 执行LUA脚本，3指定的是，前三个参数是KEYS的，然后后面的是ARGV的。 LUA索引从1开始。 127.0.0.1:6379\u0026gt; EVAL \u0026quot;return redis.call(’SET', KEYS[2], ARGV[3])\u0026quot; 3 1 2 3 4 5 6 127.0.0.1...","image":"https://redis.io/images/redis-white.png","datePublished":"2020-06-14T12:02:04+08:00","dateModified":"2026-09-04T20:43:06+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Redis LUA基本使用","url":"https://imyzt.top/post/redis-lua-ji-ben-shi-yong/","description":"EVAL LUA redis.call 通过EVAL指令，使用 redis.call 执行LUA脚本，3指定的是，前三个参数是KEYS的，然后后面的是ARGV的。 LUA索引从1开始。 127.0.0.1:6379\u0026gt; EVAL \u0026quot;return redis.call(’SET', KEYS[2], ARGV[3])\u0026quot; 3 1 2 3 4 5 6 127.0.0.1...","image":"https://redis.io/images/redis-white.png","datePublished":"2020-06-14T12:02:04+08:00","dateModified":"2026-09-04T20:43:06+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/redis-lua-ji-ben-shi-yong/","name":"Redis LUA基本使用","position":2}]}</script>
 <meta property="og:title" content="Redis LUA基本使用">
 <meta property="og:description" content="EVAL LUA redis.call 通过EVAL指令，使用 redis.call 执行LUA脚本，3指定的是，前三个参数是KEYS的，然后后面的是ARGV的。 LUA索引从1开始。 127.0.0.1:6379&amp;gt; EVAL &amp;quot;return redis.call(’SET', KEYS[2], ARGV[3])&amp;quot; 3 1 2 3 4 5 6 127.0.0.1...">
@@ -248,7 +248,7 @@
 &quot;d&quot;
 </code></pre>
 <h1 id="script">SCRIPT</h1>
-<h2 id="script-1">SCRIPT作用</h2>
+<h2 id="script作用">SCRIPT作用</h2>
 <p>在开发过程中，如果LUA脚本比较长，是会有一定的网络开销的。可以事先将LUA脚本缓存到redis服务器上，还可以防止脚本暴露在程序中被篡改。</p>
 <ol>
 <li>可以通过 <code>SCRIPT LOAD </code>指令将LUA脚本缓存到服务端，服务端返回一个RSA加密后的串。</li>
@@ -261,20 +261,20 @@
 127.0.0.1:6379&gt; get a
 &quot;c&quot;
 </code></pre>
-<h2 id="script-2">SCRIPT基础指令</h2>
-<h3 id="script-exists-">SCRIPT EXISTS 检查是否存在脚本</h3>
+<h2 id="script基础指令">SCRIPT基础指令</h2>
+<h3 id="script-exists-检查是否存在脚本">SCRIPT EXISTS 检查是否存在脚本</h3>
 <pre><code>127.0.0.1:6379&gt; SCRIPT EXISTS fcd2612e1ca113b83fdfbc2a88493d3b231a32ad
 1) (integer) 1
 127.0.0.1:6379&gt; SCRIPT EXISTS fcd2612e1ca113b83fdfbc2a88493d3b231a32adaaa
 1) (integer) 0
 </code></pre>
-<h3 id="script-flush-">SCRIPT FLUSH 清空所有脚本</h3>
+<h3 id="script-flush-清空所有脚本">SCRIPT FLUSH 清空所有脚本</h3>
 <pre><code>127.0.0.1:6379&gt; SCRIPT FLUSH
 OK
 127.0.0.1:6379&gt; SCRIPT EXISTS fcd2612e1ca113b83fdfbc2a88493d3b231a32ad
 1) (integer) 0
 </code></pre>
-<h3 id="script-kill-">SCRIPT KILL 杀死当前正在运行的脚本</h3>
+<h3 id="script-kill-杀死当前正在运行的脚本">SCRIPT KILL 杀死当前正在运行的脚本</h3>
 <p>loop.lua</p>
 <pre><code>local i=0
 while true
@@ -425,6 +425,6 @@ OK
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

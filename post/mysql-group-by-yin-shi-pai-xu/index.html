@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>MySQL GROUP BY 隐式排序 | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="MySQL GROUP BY 隐式排序" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="前言 在MySQL的老版本（MySQL5.7及以前）中， GROUP BY xxx 等同于 GROUP BY xxx ORDER BY xxx，在 GROUP BY 的同时，会自带排序的效果。包括也可以手动排序 GROUP BY xxx DESC，等同于 GROUP BY xxx ORDER BY xxx DESC。 MySQL8.0 版本删除了隐式排序，包括显示排序也报&amp;hellip;">
 <link rel="canonical" href="https://imyzt.top/post/mysql-group-by-yin-shi-pai-xu/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"MySQL GROUP BY 隐式排序","url":"https://imyzt.top/post/mysql-group-by-yin-shi-pai-xu/","description":"前言 在MySQL的老版本（MySQL5.7及以前）中， GROUP BY xxx 等同于 GROUP BY xxx ORDER BY xxx，在 GROUP BY 的同时，会自带排序的效果。包括也可以手动排序 GROUP BY xxx DESC，等同于 GROUP BY xxx ORDER BY xxx DESC。 MySQL8.0 版本删除了隐式排序，包括显示排序也报\u0026hellip;","datePublished":"2024-07-17T23:33:42+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"MySQL GROUP BY 隐式排序","url":"https://imyzt.top/post/mysql-group-by-yin-shi-pai-xu/","description":"前言 在MySQL的老版本（MySQL5.7及以前）中， GROUP BY xxx 等同于 GROUP BY xxx ORDER BY xxx，在 GROUP BY 的同时，会自带排序的效果。包括也可以手动排序 GROUP BY xxx DESC，等同于 GROUP BY xxx ORDER BY xxx DESC。 MySQL8.0 版本删除了隐式排序，包括显示排序也报\u0026hellip;","datePublished":"2024-07-17T23:33:42+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/mysql-group-by-yin-shi-pai-xu/","name":"MySQL GROUP BY 隐式排序","position":2}]}</script>
 <meta property="og:title" content="MySQL GROUP BY 隐式排序">
 <meta property="og:description" content="前言 在MySQL的老版本（MySQL5.7及以前）中， GROUP BY xxx 等同于 GROUP BY xxx ORDER BY xxx，在 GROUP BY 的同时，会自带排序的效果。包括也可以手动排序 GROUP BY xxx DESC，等同于 GROUP BY xxx ORDER BY xxx DESC。 MySQL8.0 版本删除了隐式排序，包括显示排序也报&amp;hellip;">
 <meta property="og:url" content="https://imyzt.top/post/mysql-group-by-yin-shi-pai-xu/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/mysql-group-by-yin-shi-pai-xu/">
 <meta name="twitter:title" content="MySQL GROUP BY 隐式排序">
 <meta name="twitter:description" content="前言 在MySQL的老版本（MySQL5.7及以前）中， GROUP BY xxx 等同于 GROUP BY xxx ORDER BY xxx，在 GROUP BY 的同时，会自带排序的效果。包括也可以手动排序 GROUP BY xxx DESC，等同于 GROUP BY xxx ORDER BY xxx DESC。 MySQL8.0 版本删除了隐式排序，包括显示排序也报&amp;hellip;">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -211,10 +211,10 @@
   
 
   <div class="article-content">
-    <h1 id="heading">前言</h1>
+    <h1 id="前言">前言</h1>
 <p>在MySQL的老版本（MySQL5.7及以前）中， <code>GROUP BY xxx</code> 等同于 <code>GROUP BY xxx ORDER BY xxx</code>，在 <code>GROUP BY</code> 的同时，会自带排序的效果。包括也可以手动排序 <code>GROUP BY xxx DESC</code>，等同于 <code>GROUP BY xxx ORDER BY xxx DESC</code>。</p>
 <p>MySQL8.0 版本删除了隐式排序，包括显示排序也报错。在升级到MySQL8.0之后，由于缺少了隐式排序，可能会造成查询结果返回的顺序不稳定，造成结果不满足预期。</p>
-<h1 id="heading-1">问题现象</h1>
+<h1 id="问题现象">问题现象</h1>
 <ol>
 <li>aliyun PolarDB MySQL 版 8.0.1.1.40版本，在DMS查询时，<strong>返回的顺序稳定</strong>。</li>
 <li>在程序JDBC查询时（连接的集群地址），返回的结果多次查询顺序不一致。</li>
@@ -231,14 +231,14 @@
 <p>有了上述的结论，通过进一步咨询aliyun的工程师，最终定位到问题是因为其中有台从库开启了并行查询，导致了返回顺序会存在多次查询不一致的问题。</p>
 <p><img src="https://imyzt.github.io/post-images/1721489241076.jpeg" alt="" /><br />
 <img src="https://imyzt.github.io/post-images/1721489235249.jpeg" alt="" /></p>
-<h1 id="heading-2">总结</h1>
+<h1 id="总结">总结</h1>
 <p>虽然最终定位到了原因是并行查询导致的问题，但是我还是认为，既然aliyun的版本公告中已经说明了加回了 <code>GROUP BY</code> 隐式排序功能，那么不管是并行查询还是什么原因，就算是在 MySQL Server层进行汇总排序，也需要保证最终结果和预期一致，否则会造成使用方的预期不满足。<br />
 其次，对于隐式排序肯定不能进行依赖，还是回归到程序上，不论什么情况肯定不能依赖于约定俗成的一些功能，应该强依赖自己写下的指令，比如手动指定 <code>ORDER BY</code>  比事后去分析还是好很多。但整个过程还是学习到不少东西，还是有一定收获的。</p>
-<h1 id="heading-3">扩展</h1>
-<h2 id="heading-4">旧版本为什么会有排序？</h2>
+<h1 id="扩展">扩展</h1>
+<h2 id="旧版本为什么会有排序">旧版本为什么会有排序？</h2>
 <p>因为要对数据进行分组的话，本身也会对分组前的数据进行排序，降低数据复杂度，所以原始数据本身就已经有序了。<br />
 其次，如果是 <code>GROUP BY</code> 的一个索引字段，那么索引字段本身是 B+ Trree，本身也是有序的，且平时 <code>GROUP BY</code>的字段大概率是有索引的（否则效率太低了），所以绝大部分情况下，旧版本的 <code>GROUP BY</code> 就为我们保留了排序。</p>
-<h2 id="heading-5">为什么要删除隐式排序？</h2>
+<h2 id="为什么要删除隐式排序">为什么要删除隐式排序？</h2>
 <p>会造成预期外的结果，比如没有明确指定</p>
 
   </div>
@@ -372,6 +372,6 @@
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

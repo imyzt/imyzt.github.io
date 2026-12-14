@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>Java New Future CDS | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="Java New Future CDS" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="什么是CDS？CDS即 Class-Data Sharing，类数据共享功能，该功能可以减少Java应用程序的启动时间和内存占用。 类数据共享功能有助于减少多个Java虚拟机之间的启动时间和内存占用，从JDK12开始，默认的CDS归档文件和JDK二进制文件预先打包，我是用的JDK为OpenJDK `OpenJDK 64-Bit Server VM Zulu17.42+19-CA (build&amp;hellip;">
 <link rel="canonical" href="https://imyzt.top/post/java-new-future-cds/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Java New Future CDS","url":"https://imyzt.top/post/java-new-future-cds/","description":"什么是CDS？CDS即 Class-Data Sharing，类数据共享功能，该功能可以减少Java应用程序的启动时间和内存占用。 类数据共享功能有助于减少多个Java虚拟机之间的启动时间和内存占用，从JDK12开始，默认的CDS归档文件和JDK二进制文件预先打包，我是用的JDK为OpenJDK `OpenJDK 64-Bit Server VM Zulu17.42+19-CA (build\u0026hellip;","datePublished":"2024-06-01T23:06:04+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Java New Future CDS","url":"https://imyzt.top/post/java-new-future-cds/","description":"什么是CDS？CDS即 Class-Data Sharing，类数据共享功能，该功能可以减少Java应用程序的启动时间和内存占用。 类数据共享功能有助于减少多个Java虚拟机之间的启动时间和内存占用，从JDK12开始，默认的CDS归档文件和JDK二进制文件预先打包，我是用的JDK为OpenJDK `OpenJDK 64-Bit Server VM Zulu17.42+19-CA (build\u0026hellip;","datePublished":"2024-06-01T23:06:04+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/java-new-future-cds/","name":"Java New Future CDS","position":2}]}</script>
 <meta property="og:title" content="Java New Future CDS">
 <meta property="og:description" content="什么是CDS？CDS即 Class-Data Sharing，类数据共享功能，该功能可以减少Java应用程序的启动时间和内存占用。 类数据共享功能有助于减少多个Java虚拟机之间的启动时间和内存占用，从JDK12开始，默认的CDS归档文件和JDK二进制文件预先打包，我是用的JDK为OpenJDK `OpenJDK 64-Bit Server VM Zulu17.42+19-CA (build&amp;hellip;">
 <meta property="og:url" content="https://imyzt.top/post/java-new-future-cds/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/java-new-future-cds/">
 <meta name="twitter:title" content="Java New Future CDS">
 <meta name="twitter:description" content="什么是CDS？CDS即 Class-Data Sharing，类数据共享功能，该功能可以减少Java应用程序的启动时间和内存占用。 类数据共享功能有助于减少多个Java虚拟机之间的启动时间和内存占用，从JDK12开始，默认的CDS归档文件和JDK二进制文件预先打包，我是用的JDK为OpenJDK `OpenJDK 64-Bit Server VM Zulu17.42+19-CA (build&amp;hellip;">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -221,8 +221,8 @@
   <div class="article-content">
     <p>什么是CDS？CDS即 <code>Class-Data Sharing</code>，类数据共享功能，该功能可以减少Java应用程序的启动时间和内存占用。</p>
 <p>类数据共享功能有助于减少多个Java虚拟机之间的启动时间和内存占用，从JDK12开始，默认的CDS归档文件和JDK二进制文件预先打包，我是用的JDK为OpenJDK <code>OpenJDK 64-Bit Server VM Zulu17.42+19-CA (build 17.0.7+7-LTS, mixed mode, sharing)</code>，是支持CDS的。</p>
-<h1 id="heading">使用</h1>
-<h2 id="heading-1">训练应用程序</h2>
+<h1 id="使用">使用</h1>
+<h2 id="训练应用程序">训练应用程序</h2>
 <ol>
 <li>首先初始化一个标准的SpringBoot应用，使用 <code>SpringBoot-3.3.0</code> + <code>Java17</code></li>
 </ol>
@@ -304,10 +304,10 @@ Started Java12NewFuturesCdsApplication in <strong>2.262 seconds</strong> (proces
 <p>对比不使用CDS缓存的启动日志：<br />
 Started Java12NewFuturesCdsApplication in <strong>4.464 seconds</strong> (process running for 5.341)</p>
 <p>可以看出来，尽管只是一个空项目，但是相同配置情况下启动速度都有倍增。</p>
-<h1 id="heading-2">结语</h1>
+<h1 id="结语">结语</h1>
 <p>从上面的测试可以看出来，项目的启动速度是有成本的效率增长的，但同时也存在弊端，就是每次应用程序发生变更时，需要冲洗进行jsa文件的训练。</p>
 <p>不管是native-jar还是CDS，都是Java在云原生时代解决应用启动过程慢的探索，在应用的自动扩容领域，还是有不少的应用场景。</p>
-<h1 id="heading-3">参考</h1>
+<h1 id="参考">参考</h1>
 <ol>
 <li><a href="https://mp.weixin.qq.com/s/pRzztgb_lnob552QM_3ixA">Spring Boot 3.3.0 新特性| 使用 CDS 优化启动时间</a></li>
 <li><a href="https://www.cnblogs.com/use-D/p/17206585.html">CDS即Class-Data Sharing</a></li>
@@ -444,6 +444,6 @@ Started Java12NewFuturesCdsApplication in <strong>4.464 seconds</strong> (proces
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

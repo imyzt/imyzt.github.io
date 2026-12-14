@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>搭建docker私有仓库 | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="搭建docker私有仓库" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="前言 之前就有在公司内网搭建过私有docker仓库，这次接着看这个课程。 将搭建docker仓库的过程记录下来。 下载镜像 首选， 我们从 [docker仓库官网][1] 将docker官方提供的私有仓库的镜像找到, 然后通过 pull 命令下载下来。 在仓库首页搜索 regisrty，第一个就是官方提供的镜像。 找到 tag:2 ，将其复制到命令行界面。 $...">
 <link rel="canonical" href="https://imyzt.top/post/da-jian-docker-si-you-cang-ku/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"搭建docker私有仓库","url":"https://imyzt.top/post/da-jian-docker-si-you-cang-ku/","description":"前言 之前就有在公司内网搭建过私有docker仓库，这次接着看这个课程。 将搭建docker仓库的过程记录下来。 下载镜像 首选， 我们从 [docker仓库官网][1] 将docker官方提供的私有仓库的镜像找到, 然后通过 pull 命令下载下来。 在仓库首页搜索 regisrty，第一个就是官方提供的镜像。 找到 tag:2 ，将其复制到命令行界面。 $...","datePublished":"2019-04-12T16:23:29+08:00","dateModified":"2026-09-04T20:43:07+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"搭建docker私有仓库","url":"https://imyzt.top/post/da-jian-docker-si-you-cang-ku/","description":"前言 之前就有在公司内网搭建过私有docker仓库，这次接着看这个课程。 将搭建docker仓库的过程记录下来。 下载镜像 首选， 我们从 [docker仓库官网][1] 将docker官方提供的私有仓库的镜像找到, 然后通过 pull 命令下载下来。 在仓库首页搜索 regisrty，第一个就是官方提供的镜像。 找到 tag:2 ，将其复制到命令行界面。 $...","datePublished":"2019-04-12T16:23:29+08:00","dateModified":"2026-09-04T20:43:07+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/da-jian-docker-si-you-cang-ku/","name":"搭建docker私有仓库","position":2}]}</script>
 <meta property="og:title" content="搭建docker私有仓库">
 <meta property="og:description" content="前言 之前就有在公司内网搭建过私有docker仓库，这次接着看这个课程。 将搭建docker仓库的过程记录下来。 下载镜像 首选， 我们从 [docker仓库官网][1] 将docker官方提供的私有仓库的镜像找到, 然后通过 pull 命令下载下来。 在仓库首页搜索 regisrty，第一个就是官方提供的镜像。 找到 tag:2 ，将其复制到命令行界面。 $...">
 <meta property="og:url" content="https://imyzt.top/post/da-jian-docker-si-you-cang-ku/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/da-jian-docker-si-you-cang-ku/">
 <meta name="twitter:title" content="搭建docker私有仓库">
 <meta name="twitter:description" content="前言 之前就有在公司内网搭建过私有docker仓库，这次接着看这个课程。 将搭建docker仓库的过程记录下来。 下载镜像 首选， 我们从 [docker仓库官网][1] 将docker官方提供的私有仓库的镜像找到, 然后通过 pull 命令下载下来。 在仓库首页搜索 regisrty，第一个就是官方提供的镜像。 找到 tag:2 ，将其复制到命令行界面。 $...">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -211,9 +211,9 @@
   
 
   <div class="article-content">
-    <h1 id="heading">前言</h1>
+    <h1 id="前言">前言</h1>
 <p>之前就有在公司内网搭建过私有docker仓库，这次接着看这个课程。 将搭建docker仓库的过程记录下来。</p>
-<h1 id="heading-1">下载镜像</h1>
+<h1 id="下载镜像">下载镜像</h1>
 <p>首选， 我们从 [docker仓库官网][1] 将docker官方提供的私有仓库的镜像找到, 然后通过 <code>pull</code> 命令下载下来。<br />
 在仓库首页搜索 <code>regisrty</code>，第一个就是官方提供的镜像。 找到 tag:2 ，将其复制到命令行界面。</p>
 <pre><code>$ docker pull registry:2
@@ -226,7 +226,7 @@ b4541f6d3db6: Pull complete
 Digest: sha256:3b00e5438ebd8835bcfa7bf5246445a6b57b9a50473e89c02ecc8e575be3ebb5
 Status: Downloaded newer image for registry:2
 </code></pre>
-<h1 id="heading-2">启动镜像</h1>
+<h1 id="启动镜像">启动镜像</h1>
 <p>完成镜像的下载之后, 肯定是要运行起来, docker官方给我们提供了启动命令. 通过运行下面的命令, 我们就能够看到私有仓库是运行起来了.</p>
 <pre><code>$ docker run -d -p 5000:5000 --restart always --name registry registry:2
 dc8e14fcb2028bd1c354750a4647c139ac62d0662651bd3c974cbfd4667a9577
@@ -235,7 +235,7 @@ dc8e14fcb2028bd1c354750a4647c139ac62d0662651bd3c974cbfd4667a9577
 $ docker ps|grep registry
 dc8e14fcb202        registry:2                   &quot;/entrypoint.sh /etc…&quot;   47 seconds ago      Up 47 seconds       0.0.0.0:5000-&gt;5000/tcp   registry
 </code></pre>
-<h1 id="heading-3">推送镜像</h1>
+<h1 id="推送镜像">推送镜像</h1>
 <p>完成上面的操作，一个基本的本地私有的镜像仓库就算搭建完成了， 我们可以通过推送一个镜像到仓库中来测试是否成功。</p>
 <ul>
 <li>首先, 我们查看本地镜像, 找一个较小的alpine版本的jre试一下.</li>
@@ -280,12 +280,12 @@ $ docker pull localhost:5000/openjdk:8-jre-alpine3.9
 Digest: sha256:922d65ba63c3cccb58c0a03e8bdfa86161c60c2aeb33db85d952d99c54f9662b
 Status: Image is up to date for localhost:5000/openjdk:8-jre-alpine3.9
 </code></pre>
-<h1 id="heading-4">仓库页面</h1>
+<h1 id="仓库页面">仓库页面</h1>
 <p>有了上面的操作，我们这只算是完成了一个最基本的仓库功能。 它还没有页面。 在操作上还不是特别符合私有仓库的易用性。所以开源界有很多对 docker registry 做了界面开发， 其中非常不错的一个就是 VMware的 [harbor][2], 不过目前已经由 [goharbor][3] 组织负责维护了. 可以通过访问前面的链接, 下载 [Harbor offline installer][4] 版本. 下载速度还是非常不错的</p>
 <p>下载完成后对压缩包进行解压. 然后进入harbor的目录修改它的配置文件 <code>harbor.cfg</code>, 将 <code>hostname</code> 修改为你想要配置的地址.其它参数上面都加上了注释, 可以具体去看.<br />
 下图我展示了我的配置.</p>
 <p>![harbor.cfg配置][5]</p>
-<h2 id="harbor">安装harbor</h2>
+<h2 id="安装harbor">安装harbor</h2>
 <p><font color='#EE3D11'>[Warning] 用Linux安装</font>，在安装过程中会踩无数的坑。我再次记录几个。</p>
 <p>首先我们将 docker-compose.yml 文件中的所有 <code>volumes</code> 目录前面都加上 <strong>.</strong>(当前目录), 防止文件乱窜，然后修改 <code>harbor.cfg</code> 的 <code>secretkey_path=./data</code>（设置当前目录）<br />
 接下来运行目录下面的 <code>install.sh</code> 文件. 你会收到各种错误。。。</p>
@@ -319,12 +319,12 @@ Now you should be able to visit the admin portal at http://harbor.mooc.com:10001
 For more details, please visit https://github.com/goharbor/harbor .
 
 </code></pre>
-<h2 id="harbor-1">查看Harbor界面</h2>
+<h2 id="查看harbor界面">查看Harbor界面</h2>
 <p>完成上面的步骤, 我们就可以去访问Harbor的界面了. 默认用户名/密码: admin/Harbor12345</p>
-<h3 id="heading-5">创建用户</h3>
+<h3 id="创建用户">创建用户</h3>
 <p>首先, 我们尝试着创建一个用户. 如图:</p>
 <p>![创建用户][6]</p>
-<h3 id="heading-6">推送镜像</h3>
+<h3 id="推送镜像-1">推送镜像</h3>
 <p>然后, 我们通过对前面使用的openjdk再次打包, 对内容进行发布.推送到刚创建的harbor仓库中..</p>
 <pre><code>$ docker tag openjdk:8-jre-alpine3.9 harbor.mooc.com:800/micro-service/openjdk:8-jre-alpine3.9
 
@@ -473,6 +473,6 @@ $ docker push harbor.mooc.com:800/micro-service/openjdk:8-jre-alpine3.9
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

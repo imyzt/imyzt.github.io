@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>MCP初体验，Trae接入MySQL MCP Server | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="MCP初体验，Trae接入MySQL MCP Server" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="关于 MCP 是什么就不在此赘述，可以看这篇文章：模型上下文协议（MCP） ，目前 Trae 已经支持 MCP，网上还没有什么教程，本文记录下自己安装的过程。 1. 首先安装 Trae 海外版 [https://www.trae.ai/](https://www.trae&amp;hellip;">
 <link rel="canonical" href="https://imyzt.top/post/mcp-chu-ti-yan-trae-jie-ru-mysql-mcp-server/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"MCP初体验，Trae接入MySQL MCP Server","url":"https://imyzt.top/post/mcp-chu-ti-yan-trae-jie-ru-mysql-mcp-server/","description":"关于 MCP 是什么就不在此赘述，可以看这篇文章：模型上下文协议（MCP） ，目前 Trae 已经支持 MCP，网上还没有什么教程，本文记录下自己安装的过程。 1. 首先安装 Trae 海外版 [https://www.trae.ai/](https://www.trae\u0026hellip;","datePublished":"2025-06-07T10:55:12+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"MCP初体验，Trae接入MySQL MCP Server","url":"https://imyzt.top/post/mcp-chu-ti-yan-trae-jie-ru-mysql-mcp-server/","description":"关于 MCP 是什么就不在此赘述，可以看这篇文章：模型上下文协议（MCP） ，目前 Trae 已经支持 MCP，网上还没有什么教程，本文记录下自己安装的过程。 1. 首先安装 Trae 海外版 [https://www.trae.ai/](https://www.trae\u0026hellip;","datePublished":"2025-06-07T10:55:12+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/mcp-chu-ti-yan-trae-jie-ru-mysql-mcp-server/","name":"MCP初体验，Trae接入MySQL MCP Server","position":2}]}</script>
 <meta property="og:title" content="MCP初体验，Trae接入MySQL MCP Server">
 <meta property="og:description" content="关于 MCP 是什么就不在此赘述，可以看这篇文章：模型上下文协议（MCP） ，目前 Trae 已经支持 MCP，网上还没有什么教程，本文记录下自己安装的过程。 1. 首先安装 Trae 海外版 [https://www.trae.ai/](https://www.trae&amp;hellip;">
 <meta property="og:url" content="https://imyzt.top/post/mcp-chu-ti-yan-trae-jie-ru-mysql-mcp-server/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/mcp-chu-ti-yan-trae-jie-ru-mysql-mcp-server/">
 <meta name="twitter:title" content="MCP初体验，Trae接入MySQL MCP Server">
 <meta name="twitter:description" content="关于 MCP 是什么就不在此赘述，可以看这篇文章：模型上下文协议（MCP） ，目前 Trae 已经支持 MCP，网上还没有什么教程，本文记录下自己安装的过程。 1. 首先安装 Trae 海外版 [https://www.trae.ai/](https://www.trae&amp;hellip;">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -219,19 +219,19 @@
   <div class="article-content">
     <p>关于 <code>MCP</code> 是什么就不在此赘述，可以看这篇文章：<a href="https://docs.trae.com.cn/ide/model-context-protocol">模型上下文协议（MCP）<br />
 </a>，目前 <code>Trae</code> 已经支持 <code>MCP</code>，网上还没有什么教程，本文记录下自己安装的过程。</p>
-<h1 id="1--trae-">1. 首先安装 Trae 海外版</h1>
+<h1 id="1-首先安装-trae-海外版">1. 首先安装 Trae 海外版</h1>
 <p><a href="https://www.trae.ai/">https://www.trae.ai/</a></p>
-<h1 id="2--chat----">2. 在 <code>Chat</code> 中通过 <code>@</code> 唤起: <code>添加智能体</code></h1>
+<h1 id="2-在-chat-中通过-唤起-添加智能体">2. 在 <code>Chat</code> 中通过 <code>@</code> 唤起: <code>添加智能体</code></h1>
 <p>按照下面的步骤添加一个 <code>MCP Server</code>，此处以 <code>MySQL MCP Server</code> 为例。</p>
 <p><img src="https://imyzt.top/post-images/1749265319195.png" alt="" /><br />
 <img src="https://imyzt.top/post-images/1749265326233.png" alt="" /><br />
 <img src="https://imyzt.top/post-images/1749265331930.png" alt="" /><br />
 <img src="https://imyzt.top/post-images/1749265337881.png" alt="" /></p>
-<h1 id="3--mysql-mcp-server--github-page-">3. 根据 MySQL MCP Server 的 Github Page 页面安装依赖</h1>
+<h1 id="3-根据-mysql-mcp-server-的-github-page-页面安装依赖">3. 根据 MySQL MCP Server 的 Github Page 页面安装依赖</h1>
 <p>安装完成后，点击上图预览，即可打开Github查看该MCP Server的安装教程。<br />
 <img src="https://imyzt.top/post-images/1749265511011.png" alt="" /></p>
 <p>官方使用 <code>pip install mysql-mcp-server</code> 进行安装，但我安装老是失败，通过搜索issue，发现也有类似的情况， <a href="https://github.com/designcomputer/mysql_mcp_server/issues/33">issue</a> 建议使用 <code>uv pip install mysql-mcp-server</code> 进行安装，我切换为 <code>uv</code> 之后就安装成功了。</p>
-<h1 id="4--mcp-server">4. 配置 MCP Server</h1>
+<h1 id="4-配置-mcp-server">4. 配置 MCP Server</h1>
 <p><img src="https://imyzt.top/post-images/1749265854609.png" alt="" /><br />
 点击编辑按钮，因为我们使用的是 <code>uv</code> 安装的 <code>MySQL MCP Server</code>，所以需要将下面的JSON替换掉官方的默认JSON，然后替换自己的数据库信息。</p>
 <pre><code class="language-json">{
@@ -254,7 +254,7 @@
   }
 }
 </code></pre>
-<h1 id="5-mcp">5. 使用MCP</h1>
+<h1 id="5-使用mcp">5. 使用MCP</h1>
 <p>配置上面的信息后，就可以在 Chat 中和 MCP 进行对话了，他会协助我们查询数据库。</p>
 <p><img src="https://imyzt.top/post-images/1749266042790.png" alt="" /></p>
 <p><img src="https://imyzt.top/post-images/1749266277703.png" alt="" /></p>
@@ -390,6 +390,6 @@
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

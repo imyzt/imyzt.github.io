@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>Neo4j 常用命令 一 | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="Neo4j 常用命令 一" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="WHERE 可以类似于SQL的写法来实现，首先通过match将节点查询出来(n,m)，然后通过WHERE将数据 match (n:Lianhuachi),(m:Lianhuachi) where n.name = '去种田的向凹凸' and m.name = &amp;quot;向云朵&amp;quot; return id(n),n.name,id(m),m.name match...">
 <link rel="canonical" href="https://imyzt.top/post/neo4j-chang-yong-ming-ling/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Neo4j 常用命令 一","url":"https://imyzt.top/post/neo4j-chang-yong-ming-ling/","description":"WHERE 可以类似于SQL的写法来实现，首先通过match将节点查询出来(n,m)，然后通过WHERE将数据 match (n:Lianhuachi),(m:Lianhuachi) where n.name = '去种田的向凹凸' and m.name = \u0026quot;向云朵\u0026quot; return id(n),n.name,id(m),m.name match...","datePublished":"2024-05-08T23:08:23+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Neo4j 常用命令 一","url":"https://imyzt.top/post/neo4j-chang-yong-ming-ling/","description":"WHERE 可以类似于SQL的写法来实现，首先通过match将节点查询出来(n,m)，然后通过WHERE将数据 match (n:Lianhuachi),(m:Lianhuachi) where n.name = '去种田的向凹凸' and m.name = \u0026quot;向云朵\u0026quot; return id(n),n.name,id(m),m.name match...","datePublished":"2024-05-08T23:08:23+08:00","dateModified":"2026-09-04T20:43:05+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/neo4j-chang-yong-ming-ling/","name":"Neo4j 常用命令 一","position":2}]}</script>
 <meta property="og:title" content="Neo4j 常用命令 一">
 <meta property="og:description" content="WHERE 可以类似于SQL的写法来实现，首先通过match将节点查询出来(n,m)，然后通过WHERE将数据 match (n:Lianhuachi),(m:Lianhuachi) where n.name = '去种田的向凹凸' and m.name = &amp;quot;向云朵&amp;quot; return id(n),n.name,id(m),m.name match...">
 <meta property="og:url" content="https://imyzt.top/post/neo4j-chang-yong-ming-ling/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/neo4j-chang-yong-ming-ling/">
 <meta name="twitter:title" content="Neo4j 常用命令 一">
 <meta name="twitter:description" content="WHERE 可以类似于SQL的写法来实现，首先通过match将节点查询出来(n,m)，然后通过WHERE将数据 match (n:Lianhuachi),(m:Lianhuachi) where n.name = '去种田的向凹凸' and m.name = &amp;quot;向云朵&amp;quot; return id(n),n.name,id(m),m.name match...">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -225,7 +225,7 @@ return id(n),n.name,id(m),m.name
 <pre><code class="language-cql">match (n:Lianhuachi {name: &quot;去种田的向凹凸&quot;}),(m:Lianhuachi {name: &quot;向云朵&quot;})
 return id(n),n.name,id(m),m.name
 </code></pre>
-<h1 id="delete-">DELETE-删除节点</h1>
+<h1 id="delete-删除节点">DELETE-删除节点</h1>
 <ul>
 <li>删除节点（如果节点存在关系时，是无法删除的）</li>
 </ul>
@@ -236,31 +236,31 @@ return id(n),n.name,id(m),m.name
 </ul>
 <pre><code class="language-cql">match (n: Person {name: &quot;小红&quot;})-[r]-&gt;(m: Person {name: &quot;小明&quot;}) delete r
 </code></pre>
-<h1 id="remove-">REMOVE-删除属性</h1>
-<h2 id="studentperson1">首先，在student和person标签创建1一个节点</h2>
+<h1 id="remove-删除属性">REMOVE-删除属性</h1>
+<h2 id="首先在student和person标签创建1一个节点">首先，在student和person标签创建1一个节点</h2>
 <pre><code class="language-cql">create (n:student:person {name: &quot;张三&quot;, age: 18}) return n
 </code></pre>
-<h2 id="heading">查询节点</h2>
+<h2 id="查询节点">查询节点</h2>
 <p><code>MATCH (n:person) where n.name = &quot;张三&quot; RETURN n LIMIT 25</code><br />
 <img src="https://imyzt.github.io/post-images/1715301497013.png" alt="" /><br />
 <code>MATCH (n:student) RETURN n LIMIT 25</code><br />
 <img src="https://imyzt.github.io/post-images/1715301490854.png" alt="" /></p>
-<h2 id="heading-1">删除标签中的节点</h2>
+<h2 id="删除标签中的节点">删除标签中的节点</h2>
 <p><code>MATCH (n:person) where n.name = &quot;张三&quot; remove n</code></p>
-<h2 id="heading-2">删除标签中节点的属性</h2>
+<h2 id="删除标签中节点的属性">删除标签中节点的属性</h2>
 <p>删除前，age=18 <code>MATCH (n:student) where n.name = &quot;张三&quot; return n</code><br />
 <img src="https://imyzt.github.io/post-images/1715301732611.png" alt="" /><br />
 删除后，age无了 <code>MATCH (n:student) where n.name = &quot;张三&quot; remove n.age return n</code><br />
 <img src="https://imyzt.github.io/post-images/1715301781763.png" alt="" /></p>
-<h2 id="heading-3">修改标签中节点的属性</h2>
+<h2 id="修改标签中节点的属性">修改标签中节点的属性</h2>
 <p>修改后，age回来了 <code>MATCH (n:student) where n.name = &quot;张三&quot; set n.age=18 return n</code><br />
 <img src="https://imyzt.github.io/post-images/1715301862819.png" alt="" /><br />
 给榜首增加一个属性 <code>match (n:Lianhuachi {name: &quot;我是野农&quot;}) set n.title = '虾米榜榜首' return n</code><br />
 <img src="https://imyzt.github.io/post-images/1719409420804.png" alt="" /></p>
-<h1 id="order-by---">ORDER BY - 排序</h1>
+<h1 id="order-by-排序">ORDER BY - 排序</h1>
 <p>补充测试数据<br />
 <code>create (n:student {name: &quot;张三&quot;, age: 18}),(m:student {name: &quot;李四&quot;, age: 22}) return n,m</code></p>
-<h2 id="heading-4">排序</h2>
+<h2 id="排序">排序</h2>
 <p><code>match (n:student) return id(n), n.name,n.age order by n.age desc </code></p>
 <table>
 <thead>
@@ -273,17 +273,17 @@ return id(n),n.name,id(m),m.name
 <tbody>
 <tr>
 <td>120</td>
-<td>&ldquo;李四&rdquo;</td>
+<td>“李四”</td>
 <td>22</td>
 </tr>
 <tr>
 <td>119</td>
-<td>&ldquo;张三&rdquo;</td>
+<td>“张三”</td>
 <td>18</td>
 </tr>
 </tbody>
 </table>
-<h1 id="null---null">NULL - NULL属性</h1>
+<h1 id="null-null属性">NULL - NULL属性</h1>
 <p>查询<code>name</code>属性不为空的节点<br />
 <code>match (n:student) where n.name is not null return n.name,n.label</code></p>
 <table>
@@ -295,11 +295,11 @@ return id(n),n.name,id(m),m.name
 </thead>
 <tbody>
 <tr>
-<td>&ldquo;张三&rdquo;</td>
+<td>“张三”</td>
 <td>null</td>
 </tr>
 <tr>
-<td>&ldquo;李四&rdquo;</td>
+<td>“李四”</td>
 <td>null</td>
 </tr>
 </tbody>
@@ -315,11 +315,11 @@ return id(n),n.name,id(m),m.name
 </thead>
 <tbody>
 <tr>
-<td>&ldquo;张三&rdquo;</td>
+<td>“张三”</td>
 <td>null</td>
 </tr>
 <tr>
-<td>&ldquo;李四&rdquo;</td>
+<td>“李四”</td>
 <td>null</td>
 </tr>
 </tbody>
@@ -328,12 +328,12 @@ return id(n),n.name,id(m),m.name
 <code>match (n:student)  where n.name='张三' set n.sex='男' return n.name,n.sex,n.age</code><br />
 查询结果：<code>match (n:student) return n</code><br />
 <img src="https://imyzt.github.io/post-images/1715526279128.png" alt="" /></p>
-<h1 id="in---">IN - 查询多个</h1>
+<h1 id="in-查询多个">IN - 查询多个</h1>
 <p>查询<code>name</code>等于张三或李四的人：<br />
 <code>match (n:student) where n.name in [&quot;张三&quot;, &quot;李四&quot;] return n</code></p>
-<h1 id="heading-5">索引</h1>
+<h1 id="索引">索引</h1>
 <p><a href="https://neo4j.com/docs/cypher-manual/current/indexes/search-performance-indexes/managing-indexes/">官方文档</a></p>
-<h2 id="heading-6">旧版本</h2>
+<h2 id="旧版本">旧版本</h2>
 <ul>
 <li>
 <p>创建索引：<br />
@@ -344,7 +344,7 @@ return id(n),n.name,id(m),m.name
 <code>drop index on :节点(属性)</code></p>
 </li>
 </ul>
-<h2 id="5">新版本(5或更高版本)</h2>
+<h2 id="新版本5或更高版本">新版本(5或更高版本)</h2>
 <ul>
 <li>
 <p>创建索引：<br />
@@ -379,44 +379,44 @@ return id(n),n.name,id(m),m.name
 <tbody>
 <tr>
 <td>1</td>
-<td>&ldquo;index_343aff4e&rdquo;</td>
-<td>&ldquo;ONLINE&rdquo;</td>
+<td>“index_343aff4e”</td>
+<td>“ONLINE”</td>
 <td>100</td>
-<td>&ldquo;LOOKUP&rdquo;</td>
-<td>&ldquo;NODE&rdquo;</td>
+<td>“LOOKUP”</td>
+<td>“NODE”</td>
 <td>null</td>
 <td>null</td>
-<td>&ldquo;token-lookup-1.0&rdquo;</td>
+<td>“token-lookup-1.0”</td>
 <td>null</td>
-<td>&ldquo;2024-05-18T13:26:33.878000000Z&rdquo;</td>
+<td>“2024-05-18T13:26:33.878000000Z”</td>
 <td>571</td>
 </tr>
 <tr>
 <td>3</td>
-<td>&ldquo;index_a302cc54&rdquo;</td>
-<td>&ldquo;ONLINE&rdquo;</td>
+<td>“index_a302cc54”</td>
+<td>“ONLINE”</td>
 <td>100</td>
-<td>&ldquo;RANGE&rdquo;</td>
-<td>&ldquo;NODE&rdquo;</td>
-<td>[&ldquo;person&rdquo;]</td>
-<td>[&ldquo;name&rdquo;]</td>
-<td>&ldquo;range-1.0&rdquo;</td>
+<td>“RANGE”</td>
+<td>“NODE”</td>
+<td>[“person”]</td>
+<td>[“name”]</td>
+<td>“range-1.0”</td>
 <td>null</td>
 <td>null</td>
 <td>0</td>
 </tr>
 <tr>
 <td>2</td>
-<td>&ldquo;index_f7700477&rdquo;</td>
-<td>&ldquo;ONLINE&rdquo;</td>
+<td>“index_f7700477”</td>
+<td>“ONLINE”</td>
 <td>100</td>
-<td>&ldquo;LOOKUP&rdquo;</td>
-<td>&ldquo;RELATIONSHIP&rdquo;</td>
+<td>“LOOKUP”</td>
+<td>“RELATIONSHIP”</td>
 <td>null</td>
 <td>null</td>
-<td>&ldquo;token-lookup-1.0&rdquo;</td>
+<td>“token-lookup-1.0”</td>
 <td>null</td>
-<td>&ldquo;2024-05-10T00:48:00.395000000Z&rdquo;</td>
+<td>“2024-05-10T00:48:00.395000000Z”</td>
 <td>67</td>
 </tr>
 </tbody>
@@ -558,6 +558,6 @@ return id(n),n.name,id(m),m.name
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

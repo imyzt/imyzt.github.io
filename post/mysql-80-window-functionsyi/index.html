@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>MySQL 8.0 window functions（一） | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="MySQL 8.0 window functions（一）" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="什么是window functions window functions（开窗函数），主要是用来解决聚合函数执行后丢失原有结果的问题。 通过使用window functions可以同时携带原有结果并且具有聚合后的结果。 目前，MySQL8.0已经支持开窗函数了。喜大普奔 [MySQL8.0 - Window Functions](https://dev.mysql.com/doc&amp;hellip;">
 <link rel="canonical" href="https://imyzt.top/post/mysql-80-window-functionsyi/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"MySQL 8.0 window functions（一）","url":"https://imyzt.top/post/mysql-80-window-functionsyi/","description":"什么是window functions window functions（开窗函数），主要是用来解决聚合函数执行后丢失原有结果的问题。 通过使用window functions可以同时携带原有结果并且具有聚合后的结果。 目前，MySQL8.0已经支持开窗函数了。喜大普奔 [MySQL8.0 - Window Functions](https://dev.mysql.com/doc\u0026hellip;","datePublished":"2020-11-29T16:53:55+08:00","dateModified":"2026-09-04T20:43:06+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"MySQL 8.0 window functions（一）","url":"https://imyzt.top/post/mysql-80-window-functionsyi/","description":"什么是window functions window functions（开窗函数），主要是用来解决聚合函数执行后丢失原有结果的问题。 通过使用window functions可以同时携带原有结果并且具有聚合后的结果。 目前，MySQL8.0已经支持开窗函数了。喜大普奔 [MySQL8.0 - Window Functions](https://dev.mysql.com/doc\u0026hellip;","datePublished":"2020-11-29T16:53:55+08:00","dateModified":"2026-09-04T20:43:06+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/mysql-80-window-functionsyi/","name":"MySQL 8.0 window functions（一）","position":2}]}</script>
 <meta property="og:title" content="MySQL 8.0 window functions（一）">
 <meta property="og:description" content="什么是window functions window functions（开窗函数），主要是用来解决聚合函数执行后丢失原有结果的问题。 通过使用window functions可以同时携带原有结果并且具有聚合后的结果。 目前，MySQL8.0已经支持开窗函数了。喜大普奔 [MySQL8.0 - Window Functions](https://dev.mysql.com/doc&amp;hellip;">
 <meta property="og:url" content="https://imyzt.top/post/mysql-80-window-functionsyi/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/mysql-80-window-functionsyi/">
 <meta name="twitter:title" content="MySQL 8.0 window functions（一）">
 <meta name="twitter:description" content="什么是window functions window functions（开窗函数），主要是用来解决聚合函数执行后丢失原有结果的问题。 通过使用window functions可以同时携带原有结果并且具有聚合后的结果。 目前，MySQL8.0已经支持开窗函数了。喜大普奔 [MySQL8.0 - Window Functions](https://dev.mysql.com/doc&amp;hellip;">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -211,20 +211,20 @@
   
 
   <div class="article-content">
-    <h1 id="window-functions">什么是window functions</h1>
+    <h1 id="什么是window-functions">什么是window functions</h1>
 <p>window functions（开窗函数），主要是用来解决聚合函数执行后丢失原有结果的问题。<br />
 通过使用window functions可以同时携带原有结果并且具有聚合后的结果。</p>
 <p>目前，MySQL8.0已经支持开窗函数了。喜大普奔</p>
 <p><a href="https://dev.mysql.com/doc/refman/8.0/en/window-functions.html">MySQL8.0 - Window Functions</a></p>
-<h1 id="heading">知识点复习</h1>
-<h2 id="group-by">group by是分组函数</h2>
+<h1 id="知识点复习">知识点复习</h1>
+<h2 id="group-by是分组函数">group by是分组函数</h2>
 <p>group by则只保留参与分组的字段和聚合函数的结果</p>
-<h2 id="sum">sum()等聚合函数</h2>
+<h2 id="sum等聚合函数">sum()等聚合函数</h2>
 <p>avg()、sum()、min()、max()</p>
 <p>求平均、求和、求最大最小等</p>
-<h2 id="partition-by">partition by是分析函数</h2>
+<h2 id="partition-by是分析函数">partition by是分析函数</h2>
 <p>partition by相比较于group by，能够在保留全部数据的基础上，只对其中某些字段做分组排序</p>
-<h1 id="heading-1">样例数据准备</h1>
+<h1 id="样例数据准备">样例数据准备</h1>
 <p>通过创建一个测试数据表，里面包含员工编号、员工姓名、部门和薪资数据。</p>
 <pre><code>
 CREATE TABLE `t_window_func` (
@@ -246,13 +246,13 @@ INSERT INTO test_db.t_window_func (id, name, dept, salary) VALUES (8, '员工8',
 INSERT INTO test_db.t_window_func (id, name, dept, salary) VALUES (9, '员工9', '部门3', 18000);
 </code></pre>
 <p><img src="http://blog.imyzt.top/upload/2020/11/q6mkoi9kbogdkqo18m8148qoc8.png" alt="表数据" /></p>
-<h1 id="heading-2">开窗函数与排名函数结合</h1>
+<h1 id="开窗函数与排名函数结合">开窗函数与排名函数结合</h1>
 <p>窗口函数只要有以下几个：<br />
 row_number()，rank()，dense_rank()，NTILE()，PERCENT_RANK()</p>
 <p>下面将每种介绍一个场景进行测试</p>
-<h2 id="row-number">row_number()</h2>
+<h2 id="row_number">row_number()</h2>
 <p>显示结果集的行号，<strong>当遇到相同数据时，会直接顺序编号</strong>。</p>
-<h3 id="heading-3">分别统计每个部门薪资排名</h3>
+<h3 id="分别统计每个部门薪资排名">分别统计每个部门薪资排名</h3>
 <p>通过对每个部门分区，对结果集进行汇总，展示在<code>salaryRank</code>这一列，在没有开窗函数之前，实现此功能可是不简单。</p>
 <pre><code>select
 name, dept, salary, 
@@ -260,7 +260,7 @@ name, dept, salary,
 from t_window_func
 </code></pre>
 <p><img src="http://blog.imyzt.top/upload/2020/11/7f8tgcu962hgrp53fjkec0aoa8.png" alt="结果集" /></p>
-<h3 id="heading-4">统计每个部门薪资排名最高的前两个人</h3>
+<h3 id="统计每个部门薪资排名最高的前两个人">统计每个部门薪资排名最高的前两个人</h3>
 <pre><code>select *
 from (select name,
              dept,
@@ -271,18 +271,18 @@ from (select name,
 where salaryRank &lt;= 2
 </code></pre>
 <p><img src="http://blog.imyzt.top/upload/2020/11/0hoie1p7isj9uophfhtsrhjrtb.png" alt="结果集" /></p>
-<h2 id="rankdense-rank">rank()、dense_rank()</h2>
-<h3 id="heading-5">区别</h3>
+<h2 id="rankdense_rank">rank()、dense_rank()</h2>
+<h3 id="区别">区别</h3>
 <p>rank()用于对结果记录生成序号，dense_rank()和rank()功能相同，当遇到排序字段数据相同时，两者的处理方式不同。</p>
 <ul>
 <li>rank(): 跳跃排序，当第1、2行结果相同时，第1、2行排序为1，<strong>第3行排序为3</strong></li>
 <li>dense_rank(): 不跳跃排序，当第1、2行结果相同时，第1、2行排序为1，<strong>第3行排序为2</strong></li>
 </ul>
-<h3 id="heading-6">数据准备</h3>
+<h3 id="数据准备">数据准备</h3>
 <p>首先往表中插入一条数据，使<code>部门3</code>有两个薪资一样的员工。</p>
 <pre><code>INSERT INTO test_db.t_window_func (id, name, dept, salary) VALUES (10, '员工10', '部门3', 17000);
 </code></pre>
-<h3 id="heading-7">统计每个部门的排名</h3>
+<h3 id="统计每个部门的排名">统计每个部门的排名</h3>
 <pre><code>select name,
        dept,
        rank() over (partition by dept order by salary desc )       salaryRank,
@@ -293,20 +293,20 @@ from t_window_func;
 <h2 id="ntile">ntile()</h2>
 <p>函数ntile(group_num)主要用于数据分组，将所有记录分成group_num个组，每组序号一样。<br />
 当数据不足以整除时，会把不够除的余数分给第一组。</p>
-<h3 id="ntile-1">普通ntile()分组</h3>
+<h3 id="普通ntile分组">普通ntile()分组</h3>
 <pre><code>select
 name, dept, ntile(3) over (order by salary desc)
 from t_window_func;
 </code></pre>
 <p><img src="http://blog.imyzt.top/upload/2020/11/tu8da9840ej8qoqf6m8gm3i0go.png" alt="结果集" /></p>
-<h3 id="partition-by-1">结合partition by分区分组</h3>
+<h3 id="结合partition-by分区分组">结合partition by分区分组</h3>
 <p>针对部门，进行分区分2组。</p>
 <pre><code>select
 name, dept, ntile(2) over (partition by dept order by salary desc)
 from t_window_func;
 </code></pre>
 <p><img src="http://blog.imyzt.top/upload/2020/11/46engtn98cjgdpdrh4ftoflain.png" alt="结果集" /></p>
-<h2 id="cume-dist">cume_dist()</h2>
+<h2 id="cume_dist">cume_dist()</h2>
 <p>计算某个值在一组有序的数据中累计的分布<br />
 计算方法为：<strong>相对位置/总行数,返回值为(0,1]</strong> <br />
 <strong>注意：对于重复值，计算的时候，取重复值的最后一行的位置</strong></p>
@@ -317,7 +317,7 @@ from t_window_func;
 from t_window_func;
 </code></pre>
 <p><img src="http://blog.imyzt.top/upload/2020/11/6tsgjemm7che8pfdhufa10h85r.png" alt="结果集" /></p>
-<h2 id="percent-rank">percent_rank()</h2>
+<h2 id="percent_rank">percent_rank()</h2>
 <p>和cume_dist() 的不同点在于计算分布结果的方法<br />
 计算方法为：<strong>（相对位置-1）/（总行数-1）</strong> <br />
 <strong>注意：对于重复值，计算的时候，取重复值的第一行的位</strong></p>
@@ -328,7 +328,7 @@ from t_window_func;
 from t_window_func;
 </code></pre>
 <p><img src="http://blog.imyzt.top/upload/2020/11/4781raij6qhssrncu929g346aq.png" alt="结果集" /></p>
-<h1 id="window">同一个window被多次使用</h1>
+<h1 id="同一个window被多次使用">同一个window被多次使用</h1>
 <pre><code>select name,
              dept,
              salary,
@@ -339,10 +339,10 @@ from t_window_func;
 window w as (partition by dept order by salary desc )
 </code></pre>
 <p><img src="http://blog.imyzt.top/upload/2020/11/3pqcnolh46hfoo7qo83g6gsvnd.png" alt="结果集" /></p>
-<h1 id="sum-1">窗口函数和sum()等聚合函数结合</h1>
+<h1 id="窗口函数和sum等聚合函数结合">窗口函数和sum()等聚合函数结合</h1>
 <p>下面通过sum()函数演示具体的效果，对于avg()等聚合函数效果均相同。</p>
-<h2 id="sum-2">sum()</h2>
-<h3 id="heading-8">分部门求和</h3>
+<h2 id="sum">sum()</h2>
+<h3 id="分部门求和">分部门求和</h3>
 <pre><code>select id,
        name,
        dept,
@@ -359,7 +359,7 @@ from t_window_func
 group by dept;
 </code></pre>
 <p><img src="http://blog.imyzt.top/upload/2020/11/sucgkgtr1sj82qdc5e2om28vfj.png" alt="结果集" /></p>
-<h3 id="heading-9">分部门阶段性累计求和</h3>
+<h3 id="分部门阶段性累计求和">分部门阶段性累计求和</h3>
 <p><strong>上述窗口函数当over中加入了order by之后，结果集大不相同。(order by DESC|ASC)也影响结果</strong></p>
 <ul>
 <li>over(order by # desc)</li>
@@ -381,7 +381,7 @@ from t_window_func;
 from t_window_func;
 </code></pre>
 <p><img src="http://blog.imyzt.top/upload/2020/11/pbr47c6f50gn8q1ougnrmfnsvm.png" alt="order by desc" /></p>
-<h3 id="heading-10">求总和</h3>
+<h3 id="求总和">求总和</h3>
 <p>over() 中不包含 partition by 和 order by 时，对所有结果集进行求和。</p>
 <pre><code>select id,
        name,
@@ -522,6 +522,6 @@ from t_window_func;
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

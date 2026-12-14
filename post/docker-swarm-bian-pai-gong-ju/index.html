@@ -53,7 +53,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.4.0">
   <title>docker swarm编排工具 | imyzt&#39;s blog</title>
   
 <meta property="og:title" content="docker swarm编排工具" />
@@ -62,19 +62,19 @@
 
 <meta name="description" content="Swarm介绍 Swarm 是 Docker 公司在 2014 年 12 月初发布的一套较为简单的工具,用来管理 Docker 集群,它将一群 Docker 宿主机变成一个单一的,虚拟的主机。Swarm 使用标准的 Docker API接口作为其前端访问入口,换言之,各种形式的 Docker Client(docker client in go, docker_py,docker 等)均可以直&amp;hellip;">
 <link rel="canonical" href="https://imyzt.top/post/docker-swarm-bian-pai-gong-ju/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"docker swarm编排工具","url":"https://imyzt.top/post/docker-swarm-bian-pai-gong-ju/","description":"Swarm介绍 Swarm 是 Docker 公司在 2014 年 12 月初发布的一套较为简单的工具,用来管理 Docker 集群,它将一群 Docker 宿主机变成一个单一的,虚拟的主机。Swarm 使用标准的 Docker API接口作为其前端访问入口,换言之,各种形式的 Docker Client(docker client in go, docker_py,docker 等)均可以直\u0026hellip;","datePublished":"2019-05-06T10:39:01+08:00","dateModified":"2026-09-04T20:43:06+08:00","author":{"@type":"Person","name":"imyzt's blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"imyzt's blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"docker swarm编排工具","url":"https://imyzt.top/post/docker-swarm-bian-pai-gong-ju/","description":"Swarm介绍 Swarm 是 Docker 公司在 2014 年 12 月初发布的一套较为简单的工具,用来管理 Docker 集群,它将一群 Docker 宿主机变成一个单一的,虚拟的主机。Swarm 使用标准的 Docker API接口作为其前端访问入口,换言之,各种形式的 Docker Client(docker client in go, docker_py,docker 等)均可以直\u0026hellip;","datePublished":"2019-05-06T10:39:01+08:00","dateModified":"2026-09-04T20:43:06+08:00","author":{"@type":"Person","name":"imyzt","url":"https://imyzt.top/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://imyzt.top/images/avatar.png"},"name":"imyzt's blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://imyzt.top","name":"imyzt's blog","position":1},{"@type":"ListItem","item":"https://imyzt.top/post/docker-swarm-bian-pai-gong-ju/","name":"docker swarm编排工具","position":2}]}</script>
 <meta property="og:title" content="docker swarm编排工具">
 <meta property="og:description" content="Swarm介绍 Swarm 是 Docker 公司在 2014 年 12 月初发布的一套较为简单的工具,用来管理 Docker 集群,它将一群 Docker 宿主机变成一个单一的,虚拟的主机。Swarm 使用标准的 Docker API接口作为其前端访问入口,换言之,各种形式的 Docker Client(docker client in go, docker_py,docker 等)均可以直&amp;hellip;">
 <meta property="og:url" content="https://imyzt.top/post/docker-swarm-bian-pai-gong-ju/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="imyzt's blog">
-<meta property="og:image" content="/images/avatar.png">
+<meta property="og:image" content="https://imyzt.top/images/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://imyzt.top/post/docker-swarm-bian-pai-gong-ju/">
 <meta name="twitter:title" content="docker swarm编排工具">
 <meta name="twitter:description" content="Swarm介绍 Swarm 是 Docker 公司在 2014 年 12 月初发布的一套较为简单的工具,用来管理 Docker 集群,它将一群 Docker 宿主机变成一个单一的,虚拟的主机。Swarm 使用标准的 Docker API接口作为其前端访问入口,换言之,各种形式的 Docker Client(docker client in go, docker_py,docker 等)均可以直&amp;hellip;">
-<meta name="twitter:image" content="/images/avatar.png">
+<meta name="twitter:image" content="https://imyzt.top/images/avatar.png">
 </head>
 <body class="shred-theme shred-motion">
 
@@ -211,11 +211,11 @@
   
 
   <div class="article-content">
-    <h1 id="swarm">Swarm介绍</h1>
+    <h1 id="swarm介绍">Swarm介绍</h1>
 <p>Swarm 是 Docker 公司在 2014 年 12 月初发布的一套较为简单的工具,用来管理 Docker 集群,它将一群 Docker 宿主机变成一个单一的,虚拟的主机。Swarm 使用标准的 Docker API接口作为其前端访问入口,换言之,各种形式的 Docker Client(docker client in go, docker_py,docker 等)均可以直接与 Swarm 通信。Swarm 几乎全部用 Go 语言来完成开发。<br />
 Swarm deamon 只是一个调度器(Scheduler)加路由器(router),Swarm 自己不运行容器,它只是接受 docker 客户端发送过来的请求,调度适合的节点来运行容器,这意味着,即使Swarm 由于某些原因挂掉了,集群中的节点也会照常运行,当 Swarm 重新恢复运行之后,它会收集重建集群信息。下面是 Swarm 的结构图:<br />
 <img src="http://blog.imyzt.top/upload/2019/05/umrounlfd2hpeqc5dm7pqhib6p.png" alt="swarm架构图" /></p>
-<h1 id="heading">环境准备</h1>
+<h1 id="环境准备">环境准备</h1>
 <ol>
 <li>三台服务器或者虚拟机</li>
 </ol>
@@ -225,8 +225,8 @@ Swarm deamon 只是一个调度器(Scheduler)加路由器(router),Swarm 自己�
 <ol start="2">
 <li>安装了docker</li>
 </ol>
-<h1 id="heading-1">搭建集群</h1>
-<h2 id="manager">初始化一个manager节点</h2>
+<h1 id="搭建集群">搭建集群</h1>
+<h2 id="初始化一个manager节点">初始化一个manager节点</h2>
 <blockquote>
 <p>docker提供了init命令用于初始化一个集群, 从输出信息中可以得到对应的work节点的token</p>
 </blockquote>
@@ -239,7 +239,7 @@ To add a worker to this swarm, run the following command:
 
 To add a manager to this swarm, run 'docker swarm join-token manager' and follow the instructions.
 </code></pre>
-<h2 id="heading-2">在其他服务器输入命令</h2>
+<h2 id="在其他服务器输入命令">在其他服务器输入命令</h2>
 <p>在上一步的输出中, 已经包含了其他节点加入该集群的命令.只需要输入即可.</p>
 <pre><code>n-tech-admin@server02:~$ docker swarm join --token SWMTKN-1-44a0imbc65z7o9fbfj89mxs4xfu7w3pmtfo7s50mt3ues809mr-0xhunq3plzdyhyhebswxuuds8 192.168.10.45:2377
 This node joined a swarm as a worker.
@@ -247,7 +247,7 @@ This node joined a swarm as a worker.
 n-tech-admin@server03:~$ docker swarm join --token SWMTKN-1-44a0imbc65z7o9fbfj89mxs4xfu7w3pmtfo7s50mt3ues809mr-0xhunq3plzdyhyhebswxuuds8 192.168.10.45:2377
 This node joined a swarm as a worker.
 </code></pre>
-<h2 id="docker-network">查看docker network</h2>
+<h2 id="查看docker-network">查看docker network</h2>
 <p>创建集群之后, 我们可以看到network增加了<code>docker_gwbridge</code>和<code>ingress</code>两个网络.<br />
 swarm的ingress连接的是ingress网络, 该网络需要通过docker_gwbridge网桥, 借助于docker daemon网桥跟主机进行连接.</p>
 <pre><code>n-tech-admin@server01:~$ docker network ls
@@ -258,7 +258,7 @@ eb06b54c7e76        host                         host                local
 tbsdc0m2p1le        ingress                      overlay             swarm
 f4e8f15f758b        none                         null                local
 </code></pre>
-<h2 id="heading-3">高可用</h2>
+<h2 id="高可用">高可用</h2>
 <p>docker默认支持高可用, 通过选举将work节点挑选为manager节点. 只需要配置所有节点为manager节点即可.<br />
 首先可以通过docker node ls查看所有的节点信息.可以看到默认情况下<code>MANAGER STATUS</code>只有server01是一个Leader节点.  其他节点都是普通节点.</p>
 <pre><code>n-tech-admin@server01:~$ docker node ls
@@ -279,7 +279,7 @@ wpx3o9mcpuq79ujpumykjkgt7 *   server01            Ready               Active    
 1bz3t5imxc9evv4poh9o3o65l     server02            Ready               Active              Reachable           18.09.0
 nuwhcuajlf71q4x23syi7tx06     server03            Ready               Active              Reachable           18.02.0-ce
 </code></pre>
-<h2 id="heading-4">创建服务</h2>
+<h2 id="创建服务">创建服务</h2>
 <p>我们在 <code>manager</code>创建一个linux服务, 提供一个shell命令让他运行.<br />
 通过执行 <code>service ls</code>命令, 可以看到刚才运行服务已经成功了.</p>
 <p>还可以通过 <code>service inspect 服务名</code> 查看服务的详细信息<br />
@@ -309,7 +309,7 @@ n6svunal14gc        nginx               replicated          1/1                 
 ruzuc9hqpyv6        test01              replicated          1/1                 alpine:latest       
 
 </code></pre>
-<h2 id="heading-5">修改服务</h2>
+<h2 id="修改服务">修改服务</h2>
 <p>我们发现, nginx没有对外端口, 我们可以通过 update 命令将nginx对外暴露一个端口<br />
 然后我们通过浏览器访问 server01, server02, server03三个服务器, 发现都能够得到正确的响应, 这是因为docker通过虚拟IP的方式帮我们访问到最终提供服务的nginx容器.</p>
 <pre><code>n-tech-admin@server01:~$ docker service update --publish-add 9967:80 nginx 
@@ -318,7 +318,7 @@ overall progress: 1 out of 1 tasks
 1/1: running   [==================================================&gt;] 
 verify: Service converged
 </code></pre>
-<h2 id="heading-6">服务扩展</h2>
+<h2 id="服务扩展">服务扩展</h2>
 <p>docker为我们提供了 scale 命令, 可以对服务进行扩容, 我们通过 service scale nginx=3, 将nginx容器扩容到三个, 然后通过ls命令可以看到 <code>REPLICAS</code> 已经变成了3/3.</p>
 <pre><code>n-tech-admin@server01:~$ docker service scale nginx=3
 nginx scaled to 3
@@ -334,7 +334,7 @@ n6svunal14gc        nginx               replicated          3/3                 
 ruzuc9hqpyv6        test01              replicated          1/1                 alpine:latest       
 
 </code></pre>
-<h2 id="heading-7">服务间应用连通性</h2>
+<h2 id="服务间应用连通性">服务间应用连通性</h2>
 <p>通过上面, 我们创建了 test01 服务和 nginx 服务, 然后我们通过 <code>exec -it</code> 登录到 alpine 的 test01 服务, 通过 <code> ping nginx</code> 发现不能连通, 说明默认模式下创建的服务, <strong>不具备服务之间的连通性</strong>.</p>
 <p>那么, 既然问题提出了, 下面就来说一下怎么解决.</p>
 <p>首先, 我们创建一个 network, driver使用 overlay, 名字叫做 local-overlay. 如下</p>
@@ -395,7 +395,7 @@ index.html           100% |*****************************************************
 / # 
 
 </code></pre>
-<h2 id="heading-8">剔除集群中服务器</h2>
+<h2 id="剔除集群中服务器">剔除集群中服务器</h2>
 <p>如果想要移除集群中某一个服务器, 首先需要判断它是否是一台管理节点, 如果是管理节点, 首先需要将其降级为普通节点, 然后再执行删除命令</p>
 <pre><code>降级
 docker node demote 节点的id
@@ -458,12 +458,12 @@ ID                  NAME                MODE                REPLICAS            
 wp7qiu0nbfol        test_nginx          replicated          1/1                 nginx:latest        *:9967-&gt;80/tcp
 
 </code></pre>
-<h1 id="heading-9">网络模式</h1>
+<h1 id="网络模式">网络模式</h1>
 <p>docker 集群模式下默认使用 <code>vip</code> 模式, 可以显示的指定使用 <code>dnsrr</code>模式. 如在 stack 下, 可以在 deploy 子节点指定 <code>endpoint_mode: dnsrr</code> 来修改网络模式.</p>
 <p>vip: vip模式中每个服务都有一个固定的ip<br />
 dnsrr: dnsrr模式是没有固定ip的, 通过dns服务解析</p>
 <p>查看服务的模式可以通过 <code>docker service inspect 服务名</code>, 然后找到 <code>EndpointSpec</code>节点即可查看.</p>
-<h1 id="heading-10">总结</h1>
+<h1 id="总结">总结</h1>
 <p>通篇说了很多, 总结下来也就那么几个命令.</p>
 <pre><code>docker swarm
 docker network
@@ -603,6 +603,6 @@ docker stack
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: shred-theme · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>
